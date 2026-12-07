@@ -1,0 +1,161 @@
+/* MIP 662 practice sites: the shared Colorado State University brand layer.
+
+   GENERATED. Do not hand-edit. Rebuilt by scratchpad/style/mkbrand.py, which lifts these
+   rules verbatim out of plot-lab/css/style.css so that every site stays identical to Plot
+   Lab, which is the reference implementation. Edit Plot Lab, then regenerate.
+
+   Brand sourcing is Plot Lab's, reproduced here: brand.colostate.edu/web-guidelines,
+   /color and /typography, read 2026-11-17. CSU Green header and footer, colours only from
+   the brand palette, text only in the pairings the brand's accessibility chart approves,
+   Poppins for body and Bodoni Moda for large headings. Light only, because the approved
+   pairings are defined on light backgrounds.
+
+   Load this BEFORE the site's own stylesheet. */
+
+:root {
+  --csu-green: #1E4D2B;   /* Colorado State Green */
+  --csu-gold: #C8C372;    /* Colorado State Gold */
+  --oval-green: #006144;
+  --slate: #105456;       /* Stalwart Slate */
+  --purple: #7E5475;      /* Powered Purple */
+  --red: #E56A54;         /* Flower Trial Red, used for borders and marks, never small text on white */
+  --orange: #D9782D;      /* Aggie Orange */
+  --lovers-lane: #82C503;
+  --energy-green: #CFFC00;
+  --black80: #59595B;     /* 80% Black */
+  --gray: #CCCCCC;
+  --tan: #E3CDB1;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fg: #000000;
+  --muted: var(--black80);
+  --line: var(--gray);
+  --accent: var(--csu-green);
+  --accent-soft: var(--tan);       /* text on it is always CSU Green (AA) */
+  --ok: var(--oval-green);
+  --ok-soft: var(--oval-green);    /* text on it is white (AAA) */
+  --warn: var(--purple);
+  --warn-soft: var(--tan);
+  --bad: var(--red);
+  --bad-soft: #ffffff;
+  --term: var(--csu-green);
+  --term-fg: #ffffff;
+  --code-bg: #000000;
+  --code-fg: #ffffff;
+  --font-display: "Bodoni Moda", "Minion Pro", Georgia, serif;
+  --font-body: "Poppins", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+code, .mono, pre { font-family: var(--font-mono); font-variant-ligatures: none; }
+code { font-size: 0.86em; background: #fff; color: #000; border: 1px solid var(--gray); padding: 0 4px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; color: var(--csu-green); }
+h1, h2 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-variation-settings: "opsz" 10; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.eyebrow { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; }
+.top { background: var(--csu-green); color: #fff; }
+.top-inner { max-width: 1320px; margin: 0 auto; padding: 14px max(16px, 3vw); display: flex; align-items: center; gap: 15px; min-height: 76px; }
+.top a { color: #fff; text-decoration: none; }
+.signature { display: flex; align-items: center; }
+.signature img { display: block; height: 44px; width: auto; }
+.signature img.wide { height: 40px; }
+.sig-text { font: 600 1.05rem/1.15 var(--font-body); letter-spacing: 0.01em; }
+.divider { width: 2px; align-self: stretch; background: #fff; margin: 0; }
+.identifier { display: grid; }
+.identifier .brand-name { font: 600 1.1rem/1.2 var(--font-body); }
+.identifier .brand-sub { font-size: 0.8rem; color: var(--csu-gold); }
+.lessonbar { background: #fff; border-bottom: 1px solid var(--gray); }
+.lessonbar-inner { max-width: 1320px; margin: 0 auto; padding: 8px max(16px, 3vw); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.lessonbar .label { color: var(--black80); }
+.tools { display: flex; flex-wrap: wrap; gap: 4px; }
+.tool { font: 600 0.8rem var(--font-mono); min-width: 30px; text-align: center; padding: 4px 9px; border-radius: 999px; color: var(--csu-green); text-decoration: none; border: 1px solid var(--csu-green); background: #fff; }
+.tool:hover { background: var(--tan); }
+.tool.done { background: var(--oval-green); border-color: var(--oval-green); color: #fff; }
+.tool.on { background: var(--csu-gold); border-color: var(--csu-green); color: var(--csu-green); box-shadow: inset 0 0 0 1px var(--csu-green); }
+@media (max-width: 640px) { .signature img { height: 34px; } .identifier .brand-name { font-size: 1rem; } }
+.page { max-width: 1320px; margin: 0 auto; padding: 24px max(16px, 3vw) 56px; display: grid; gap: 18px; }
+.intro { display: grid; gap: 8px; max-width: 80ch; }
+.prose { display: grid; gap: 10px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.prose pre { background: var(--code-bg); color: var(--code-fg); padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; margin: 0; }
+.prose pre code { background: none; padding: 0; color: inherit; border: 0; }
+.prose table { border-collapse: collapse; font-size: 0.88rem; }
+.prose th, .prose td { border-bottom: 1px solid var(--line); padding: 4px 10px 4px 0; text-align: left; vertical-align: top; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn { border-color: var(--csu-green); color: var(--csu-green); font-weight: 500; }
+.btn:hover { background: var(--tan); }
+.btn.primary { background: var(--csu-green); border-color: var(--csu-green); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: var(--oval-green); }
+.btn.ghost { background: none; }
+.btn.small { font-size: 0.8rem; padding: 4px 10px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.linkish { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.grid { border-collapse: collapse; width: 100%; }
+.grid th, .grid td { border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; text-align: left; vertical-align: top; }
+.grid th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.real { background: var(--oval-green); color: #fff; }
+.tag.example { background: var(--csu-gold); color: var(--csu-green); }
+.foot { background: var(--csu-green); color: #fff; font-size: 0.84rem; margin-top: 24px; }
+.foot-inner { max-width: 1320px; margin: 0 auto; padding: 24px max(16px, 3vw) 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.foot a { color: #fff; text-decoration: none; }
+.foot .wordmark img { display: block; height: 34px; width: auto; }
+.foot .wordmark .sig-text { font-size: 1rem; }
+.foot p { max-width: 70ch; }
+
+/* ---------------------------------------------------------------- aliases
+   The four other sites were each built on their own token names. These map those names onto
+   the CSU palette above, so their layout rules need no editing and keep working.
+
+   Dark panes: Plot Lab keeps code panes near black with its accent colours on top, which is
+   what .editor does there. Terminals and molecular viewers follow the same rule here, so
+   --term-bg is black rather than CSU Green. The colours used as text on those dark panes are
+   chosen for contrast on black and are outside the brand's approved pairings chart, which
+   covers text on white. */
+:root {
+  /* linux-practice */
+  --f-display: var(--font-display);
+  --f-body: var(--font-body);
+  --f-mono: var(--font-mono);
+  --good: var(--ok);
+  --good-soft: var(--tan);
+  --amber: var(--orange);
+  --star: var(--csu-gold);
+  --term-bg: var(--code-bg);
+  --term-dim: var(--gray);
+  --term-ok: var(--energy-green);
+  --term-err: var(--red);
+  --term-prompt: var(--csu-gold);
+  --term-path: var(--csu-gold);
+  --term-dir: var(--lovers-lane);
+  /* bindcraft-visualizer */
+  --font-head: var(--font-display);
+  --glow: none;
+  --glow-sm: none;
+  --term-accent: var(--orange);
+  --term-line: var(--gray);
+  /* the categorical swatch palette the viewers use, remapped to brand hues that stay
+     distinguishable from one another */
+  --sw-teal: var(--slate);
+  --sw-amber: var(--orange);
+  --sw-grey: var(--black80);
+  --sw-red: var(--red);
+  --sw-purple: var(--purple);
+  --sw-green: var(--oval-green);
+}
+

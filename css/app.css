@@ -1,59 +1,10 @@
-/* Layout: a single reading column for track lists, and a two-pane bench
-   (lesson panel + terminal) for scenarios. */
-:root {
-  --bg: #f3f5f7;
-  --surface: #ffffff;
-  --fg: #17212b;
-  --muted: #56636f;
-  --line: #d6dde3;
-  --accent: #1d6b7a;
-  --accent-soft: #dcecef;
-  --amber: #a35f00;
-  --good: #1f7a4d;
-  --good-soft: #dff2e8;
-  --star: #c98a00;
-  --term-bg: #0f1b24;
-  --term-fg: #d5e2ea;
-  --term-dim: #7d93a3;
-  --term-ok: #7fd1a8;
-  --term-err: #ff8f80;
-  --term-prompt: #79c3d6;
-  --term-path: #e8b562;
-  --term-dir: #79c3d6;
-  --f-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1419;
-    --surface: #141e25;
-    --fg: #dfe7ec;
-    --muted: #93a3ae;
-    --line: #26343e;
-    --accent: #6cc0d1;
-    --accent-soft: #183039;
-    --amber: #e8b562;
-    --good: #7fd1a8;
-    --good-soft: #163428;
-    --star: #e8b562;
-    --term-bg: #081016;
-    color-scheme: dark;
-  }
-}
-
+/* linux-practice: the track list and the two pane bench (lesson panel + terminal).
+   Colours, fonts and the page chrome come from css/brand.css, the shared Colorado
+   State University layer, which is loaded first. Do not define colours here. */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); }
-a { color: var(--accent); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
-h2 { font-size: 1.4rem; font-weight: 700; }
-h3 { font-size: 1.1rem; font-weight: 500; }
 p { margin: 0; }
-code { font-family: var(--f-mono); font-size: .88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
 button, .btn {
   font: 500 14px var(--f-body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
   padding: 7px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
@@ -70,12 +21,6 @@ input[type="text"] { font: 15px var(--f-body); padding: 7px 10px; border: 1px so
 .stars .off { color: var(--line); }
 
 /* top bar */
-.topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.15rem var(--f-display); color: var(--fg); text-decoration: none; }
-.brand-mark { font-family: var(--f-mono); font-size: 13px; background: var(--term-bg); color: var(--term-path); padding: 3px 7px; border-radius: 5px; }
-.host { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
-.footer { color: var(--muted); font-size: 13px; padding-block: 28px; }
 .loading { padding-block: 48px; color: var(--muted); }
 
 /* home */
@@ -148,7 +93,7 @@ a.scen:hover { border-color: var(--accent); }
 .t-ok { color: var(--term-ok); }
 .t-dim { color: var(--term-dim); }
 /* The header and footer bars of top and htop. */
-.t-hl { color: var(--term-bg, #0b0f14); background: var(--term-ok); }
+.t-hl { color: var(--term-bg, var(--code-bg)); background: var(--term-ok); }
 .t-dir { color: var(--term-dir); font-weight: 600; }
 .t-exe { color: var(--term-ok); font-weight: 600; }
 .inrow { display: flex; align-items: baseline; }

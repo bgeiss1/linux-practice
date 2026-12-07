@@ -8,26 +8,31 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin">
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#/">
-        <span class="brand-mark" aria-hidden="true">$_</span>
-        <span>Linux Practice <span class="muted">Instructor</span></span>
-      </a>
-      <nav class="admin-nav" id="nav" aria-label="Dashboard"></nav>
+  <header class="top">
+    <div class="top-inner">
+      <a class="signature" href="https://www.colostate.edu/"><img src="img/csu-signature-reversed.svg" alt="Colorado State University" onerror="this.outerHTML='<span class=&quot;sig-text&quot;>Colorado State University</span>'"></a>
+      <span class="divider" aria-hidden="true"></span>
+      <a class="identifier" href="#/"><span class="brand-name">Linux Practice</span><span class="brand-sub">MIP 662 &middot; instructor dashboard</span></a>
     </div>
   </header>
+  <nav class="lessonbar" aria-label="Dashboard">
+    <div class="lessonbar-inner"><nav class="admin-nav" id="nav"></nav></div>
+  </nav>
   <main id="app" class="wrap" aria-live="polite">
     <p class="loading">Loading scenarios…</p>
   </main>
-  <footer class="wrap footer">
-    Drafts and files you load here stay in this browser. Only Publish changes what students see.
-    <a href="./">Open the student site</a>
+  <footer class="foot">
+    <div class="foot-inner">
+      <a class="wordmark" href="https://www.colostate.edu/"><img src="img/csu-wordmark-reversed.svg" alt="Colorado State University" onerror="this.outerHTML='<span class=&quot;sig-text&quot;>Colorado State University</span>'"></a>
+      <div class="foot-note">Drafts and files you load here stay in this browser. Only Publish changes what students see.
+    <a href="./">Open the student site</a></div>
+    </div>
   </footer>
   <script type="module" src="js/admin.js"></script>
 </body>

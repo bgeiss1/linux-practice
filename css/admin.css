@@ -30,9 +30,8 @@ button.icon { padding: 4px 9px; }
 .small { font-size: 13px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .good-text { color: var(--good); }
-.bad-text { color: #c0392b; }
+.bad-text { color: var(--bad); }
 .warn-text { color: var(--amber); }
-@media (prefers-color-scheme: dark) { .bad-text { color: var(--term-err); } }
 
 .scen-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .scen-table th { text-align: left; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
@@ -58,7 +57,7 @@ button.icon { padding: 4px 9px; }
 .badge { font: 600 11px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
 .badge.new { color: var(--good); border-color: var(--good); }
 .badge.changed { color: var(--amber); border-color: var(--amber); }
-.badge.bad { color: #c0392b; border-color: #c0392b; }
+.badge.bad { color: var(--bad); border-color: var(--bad); }
 
 /* editor */
 .editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -73,7 +72,7 @@ button.icon { padding: 4px 9px; }
 @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
 .field { display: grid; gap: 5px; min-width: 0; }
 .help { font-size: 13px; color: var(--muted); }
-.field-err { font-size: 13px; color: #c0392b; min-height: 0; }
+.field-err { font-size: 13px; color: var(--bad); min-height: 0; }
 .field-err:empty { display: none; }
 fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 10px; margin: 0; min-width: 0; }
 legend { padding: 0 6px; }
@@ -98,7 +97,7 @@ legend { padding: 0 6px; }
 .pickers { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
 
 .flash { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 24px #0003; z-index: 10; max-width: calc(100vw - 32px); }
-.flash.bad { background: #c0392b; color: #fff; }
+.flash.bad { background: var(--bad); color: #fff; }
 .card > button, fieldset > button, .card > .btn { justify-self: start; }
 
 /* lessons */
