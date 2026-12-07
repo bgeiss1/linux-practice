@@ -16,8 +16,11 @@ cp -R engine scenarios tutorials "$out/"
 
 # styles, without the dashboard's own sheets or the classic theme's notes
 mkdir -p "$out/css/classic"
-cp css/app.css css/theme-cyber.css "$out/css/"
+cp css/brand.css css/app.css css/theme-cyber.css "$out/css/"
 cp css/classic/app.css "$out/css/classic/"
+
+# brand artwork, if present
+if [ -d img ]; then cp -R img "$out/"; fi
 
 # every script except the dashboard's
 mkdir -p "$out/js"
@@ -38,7 +41,7 @@ for bad in admin.html js/admin.js js/admin-core.js css/admin.css css/classic/adm
   if [ -e "$out/$bad" ]; then echo "build_pages: $bad leaked into $out" >&2; exit 1; fi
 done
 # and refuse one that is missing something the page needs
-for need in index.html js/app.js engine/shell.js scenarios/tracks.json css/app.css; do
+for need in index.html js/app.js engine/shell.js scenarios/tracks.json css/brand.css css/app.css; do
   if [ ! -e "$out/$need" ]; then echo "build_pages: $need missing from $out" >&2; exit 1; fi
 done
 
