@@ -76,7 +76,6 @@
   ],
   "hints": [
     "The flag is `--diffusion_samples 3`. It goes after the input file.",
-    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server --diffusion_samples 3\"",
     "Samples are numbered from zero, so three samples are model_0, model_1 and model_2."
   ],
   "solution": [

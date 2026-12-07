@@ -7,6 +7,7 @@ import { Cluster } from './cluster.js';
 import { fromLibrary } from './library.js';
 import { evaluate } from './checks.js';
 import { BINARY } from './commands/archive.js';
+import { signalFromScreen } from './commands/procs.js';
 
 export const TIERS = {
   1: { name: 'Guided', maxHints: 3, gated: false, coach: 'all' },
@@ -16,7 +17,7 @@ export const TIERS = {
 };
 
 // Coach messages that explain something rather than react to a mistake.
-const INFO_COACH = new Set(['sbatch-ok', 'cat-sbatch', 'less', 'tail-f', 'srun-in', 'exit-job', 'exit', 'smi-host', 'cut-d', 'editor-nano']);
+const INFO_COACH = new Set(['sbatch-ok', 'cat-sbatch', 'less', 'tail-f', 'srun-in', 'exit-job', 'exit', 'smi-host', 'cut-d', 'editor-nano', 'htop']);
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -169,6 +170,8 @@ export class Session {
       gpusBusy: Number(machine.gpusBusy ?? 2),
       jobRules: machine.jobRules ?? [],
       liveJobs: !!machine.liveJobs,
+      pythonRules: machine.pythonRules ?? [],
+      processes: (machine.processes ?? []).map((p) => ({ ...p, pid: p.pid === undefined ? undefined : Number(p.pid) })),
     });
     this.shell = new Shell({ vfs, user, cwd: vfs.resolve(machine.cwd ?? '~', home, home), cluster });
     this.machines = { cluster: this.shell };
@@ -212,6 +215,13 @@ export class Session {
   save(path, text, machine = 'cluster') {
     (this.machines[machine] ?? this.shell).saveEdit(path, text);
     return { newlyDone: this.updateTasks(), complete: this.complete };
+  }
+
+  // A signal sent from inside top or htop (F9 / k), then what changed.
+  signal(pid, sig, machine = 'cluster') {
+    const r = signalFromScreen(this.machines[machine] ?? this.shell, pid, sig);
+    r.coach = r.coach.filter((c) => this.coachAllowed(c.key));
+    return { ...r, newlyDone: this.updateTasks(), complete: this.complete };
   }
 
   // Answers go in the answer box on the page, not the terminal, because there is

@@ -140,6 +140,52 @@ and conda environment active at submission, and with only the GPUs, memory and t
 for. Its output becomes the log, and it ends as COMPLETED, FAILED (last command failed),
 OUT_OF_MEMORY or TIMEOUT. mdrun saves a checkpoint before a TIMEOUT so `-cpi` can continue.
 
+#### Python scripts
+
+Students' own Python scripts don't really run. `python3 FILE.py` checks the script's imports
+against what the server's only Python can import: the standard library and nothing else, which
+is what /usr/bin/python3 on bgeissgpu-01 actually has. No module and no environment adds to it
+(see `packagesFor` in engine/commands/python.js). A missing import prints a real-looking
+`ModuleNotFoundError` traceback. A script that only prints string literals, numbers or `sys.argv[N]` prints for
+real. Anything else needs a `pythonRules` entry in `machines.cluster`:
+
+```json
+"pythonRules": [{
+  "match": "count_residues.py",
+  "args": 1, "usage": "usage: count_residues.py [-h] fasta", "help": "longer -h text",
+  "inputs": [1], "outDir": 2,
+  "out": "$1: 1 sequence(s), 226 residues\n",
+  "creates": { "$2/a.fasta": ">a\nMK\n" },
+  "error": { "line": 8, "type": "KeyError", "message": "'pLDDT'" }
+}]
+```
+
+Every key but `match` is optional. Too few arguments gives an argparse-style usage error;
+`inputs` are argument numbers that must be existing files (else `FileNotFoundError` pointing at
+the script's `open(` line); `outDir` must be an existing folder; `$1`, `$2` are the script's
+arguments; `error` makes it crash with a traceback at that line. A script starting with
+`#!/usr/bin/env python3` runs as `./script.py` once it is `chmod +x`. Rules also apply inside
+`liveJobs` batch jobs, so `sbatch --wrap="python script.py"` writes `out` to the log.
+
+#### Running processes
+
+`"processes"` in `machines.cluster` starts programs that are already running when the
+scenario opens, for `htop`, `ps` and `kill` practice:
+
+```json
+"processes": [
+  { "pid": "{{pid}}", "command": "python train_loop.py", "cpu": 99.8, "memGB": 6, "ignoresTerm": true },
+  { "pid": 29874, "user": "mlee", "command": "python plot_scores.py", "cpu": 97 }
+]
+```
+
+Every key but `command` is optional. `user` defaults to the student (anyone else's process
+can't be killed: "Operation not permitted"). `ignoresTerm` makes a plain `kill` do nothing, so
+it takes `kill -9`. `tty` defaults to `"?"` (started from a terminal that has since closed), so
+plain `ps` doesn't list it but `ps ux`, `ps -u student` and `htop` do. `startStep` is how many
+minutes ago it started, as a negative number. A Python file with a `while True:` loop, started with `python3 FILE &`, also stays in the list until it is killed (see `dummy_spin.py` in Free play). The list also holds the system daemons, a
+process for every running Slurm job, the student's login shell, and anything they start with `&`.
+
 #### Binary files
 
 `{ "binary": "what it is", "meta": { ... } }` makes a binary file such as a GROMACS .tpr or
@@ -184,14 +230,15 @@ Tasks complete in order and stay complete. Pick checks that look at the outcome.
 | `{ "exists": path }`, `notExists`, `isDir`, `isFile`, `executable` | the path is in that state |
 | `{ "fileContains": { "path": p, "text": t } }` | the file contains the text |
 | `{ "dirHas": { "path": p, "names": [...], "only": true } }` | the folder has those entries (and only those) |
-| `{ "moduleLoaded": "anaconda" }`, `{ "condaEnv": "proteinmpnn" }` | environment state |
+| `{ "moduleLoaded": "proteinmpnn" }` | environment state |
 | `{ "inInteractiveJob": 1 }`, `{ "inInteractiveJob": { "gpus": 2, "memGB": 64 } }`, `{ "notInInteractiveJob": true }` | inside an `srun --pty` job with at least that much, or not |
 | `{ "jobSubmitted": { "name": "mpnn", "gpus": 1, "memGB": 32, "timeMin": 60, "partition": "gpu", "array": 4, "dependency": true, "after": "rfd" } }` | the student submitted a batch job like that (every key optional; numbers are minimums; `after` names the job it waits for) |
 | `{ "jobState": { "name": "mpnn", "state": "CD" } }` | same keys, plus the state: PD, R, CD, F, TO, OOM, CA |
+| `{ "processGone": "score.py" }`, `{ "processRunning": "score.py" }` | none / at least one of the student's processes has that text in its command line; `{ "processRunning": { "match": "plot.py", "user": "mlee" } }` looks at someone else's |
 | `{ "archiveHas": { "path": p, "names": ["run/a.pdb"], "gz": true, "only": false } }` | p is a tar archive holding those files |
 | `{ "isCompressed": path }`, `{ "modeIs": { "path": p, "mode": "755" } }` | gzip'd file; exact permissions |
 | `{ "laptop": { ...any check... } }` | the check passes on the laptop instead (`~` = /Users/student there) |
-| `{ "ran": "ls", "flags": "a", "arg": "~/x", "argHas": "..", "lineHas": "*.pdb", "ok": true, "inDir": "~/x" }` | the student ran that command (all keys but `ran` optional; `lineHas` checks the line as typed, before wildcards expand) |
+| `{ "ran": "ls", "flags": "a", "arg": "~/x", "argHas": "..", "lineHas": "*.pdb", "ok": true, "inDir": "~/x", "times": 2 }` | the student ran that command (all keys but `ran` optional; `lineHas` checks the line as typed, before wildcards expand; `times` means at least that many times) |
 | `{ "answer": "value" }` | the student typed that value in the answer box under the task (case doesn't matter; numbers match by value, so 017 = 17). The box appears only while that task is current. There is no `answer` command in the terminal, so hints should say "type it in the answer box". Use this only when the result can't be checked another way; if running the command is the whole point, use `ran` instead |
 | `{ "all": [...] }`, `{ "any": [...] }`, `{ "not": {...} }` | combine checks |
 

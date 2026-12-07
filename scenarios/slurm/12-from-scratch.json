@@ -1,7 +1,7 @@
 {
   "id": "slurm-12-from-scratch",
   "track": "slurm",
-  "order": 12,
+  "order": 15,
   "tier": 4,
   "title": "Write the whole job",
   "story": "Write fold.sh from scratch. It should predict {{seq}}.fasta with Boltz-2 (module boltz-2, command `boltz predict {{seq}}.fasta --out_dir results --use_msa_server`). Boltz-2 needs 1 GPU, at least 32 GB of memory and about an hour. Submit it, and when it is done read the confidence file it wrote.",
@@ -53,9 +53,7 @@
     }
   ],
   "hints": [
-    "Start from `#!/bin/bash`, then #SBATCH lines for --gres, --mem and --time, then the module load and the command.",
-    "`nano fold.sh` to write it, `sbatch fold.sh` to submit it.",
-    "complex_plddt and iptm are in the confidence JSON. There is no separate log of scores."
+    "Start from `#!/bin/bash`, then #SBATCH lines for --gres, --mem and --time, then the module load and the command."
   ],
   "solution": [
     {

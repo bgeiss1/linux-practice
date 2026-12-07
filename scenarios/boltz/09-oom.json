@@ -93,8 +93,7 @@
     }
   ],
   "hints": [
-    "`sacct` says OUT_OF_MEMORY and `seff JOBID` shows it used all 16 GB. Submit again with more: `sbatch --mem=48G fold_big.sh`.",
-    "A flag on the sbatch command line beats the #SBATCH line inside the script, so you do not have to edit the file to try a bigger number."
+    "`sacct` says OUT_OF_MEMORY and `seff JOBID` shows it used all 16 GB. Submit again with more: `sbatch --mem=48G fold_big.sh`."
   ],
   "solution": [
     "sbatch fold_big.sh",

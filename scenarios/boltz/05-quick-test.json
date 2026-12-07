@@ -76,7 +76,6 @@
   ],
   "hints": [
     "`--recycling_steps 1` and `--diffusion_samples 1` make the cheapest run Boltz will do.",
-    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir test_out --use_msa_server --diffusion_samples 1 --recycling_steps 1\"",
     "A test run is about whether the command is right, not whether the structure is good."
   ],
   "solution": [

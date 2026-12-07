@@ -78,9 +78,7 @@
     }
   ],
   "hints": [
-    "Each chain is its own record. The header is the chain letter and the entity type, like `>A|protein`.",
-    "sbatch --gres=gpu:1 --mem=48G --wrap=\"module load boltz-2 && boltz predict complex.fasta --out_dir out --use_msa_server\"",
-    "iptm scores the interface between chains. A confident single chain with a poor iptm means the fold is fine and the binding is not."
+    "Each chain is its own record. The header is the chain letter and the entity type, like `>A|protein`."
   ],
   "solution": [
     "sbatch --gres=gpu:1 --mem=48G --wrap=\"module load boltz-2 && boltz predict complex.fasta --out_dir out --use_msa_server\"",

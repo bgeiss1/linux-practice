@@ -1,4 +1,4 @@
-// gmx (GROMACS 2024.4, from `module load gromacs`), following the classic
+// gmx (GROMACS 2026.4, from `module load gromacs`), following the classic
 // lysozyme-in-water tutorial: pdb2gmx, editconf, solvate, grompp, genion,
 // mdrun, energy. The files carry what later steps need the same way real ones
 // do: a .gro file's second line is its atom count, and topol.top lists every
@@ -10,7 +10,7 @@ import { ONE } from '../library.js';
 import { pick, readDashArgs, write, useResources, hasGpu } from './common.js';
 import { chainsOf } from './mpnn.js';
 
-const VERSION = '2024.4';
+const VERSION = '2026.4';
 const PREFIX = `/opt/modules/gromacs/${VERSION}`;
 
 const FORCE_FIELDS = [

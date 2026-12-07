@@ -90,9 +90,7 @@
     }
   ],
   "hints": [
-    "`for f in designs/*.fasta; do ... ; done`, with one sbatch inside the loop.",
-    "for f in designs/*.fasta; do sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict $f --out_dir out --use_msa_server\"; done",
-    "Four separate jobs means Slurm can start them on four cards. One job folding four sequences would use one card for four times as long."
+    "`for f in designs/*.fasta; do ... ; done`, with one sbatch inside the loop."
   ],
   "solution": [
     "for f in designs/*.fasta; do sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict $f --out_dir out --use_msa_server\"; done",

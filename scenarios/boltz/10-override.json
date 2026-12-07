@@ -76,9 +76,7 @@
     }
   ],
   "hints": [
-    "Without `--override` Boltz finds the finished prediction and skips it.",
-    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server --diffusion_samples 3 --output_format pdb --override\"",
-    "mmCIF is the default and the better format to keep. PDB is for tools that still cannot read mmCIF."
+    "Without `--override` Boltz finds the finished prediction and skips it."
   ],
   "solution": [
     "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server --diffusion_samples 3 --output_format pdb --override\"",

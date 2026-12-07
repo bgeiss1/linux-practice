@@ -1,0 +1,80 @@
+{
+  "id": "python-03-which-python",
+  "track": "python",
+  "order": 3,
+  "tier": 2,
+  "title": "No module named Bio",
+  "story": "A colleague sent you two versions of the same script. `gc_content.py` uses Biopython, which bgeissgpu-01's Python does not have, and `gc_content_stdlib.py` uses nothing but the standard library. Try the first one, read what it says, then get the GC content of {{gene}} out of genes.fasta.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "gene": [
+      "nsp5",
+      "nsp12",
+      "ns3",
+      "ns5"
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "files": {
+        "~/{{project}}/gc_content.py": "\"\"\"GC content of every sequence in a FASTA file, with Biopython.\"\"\"\nimport sys\nfrom Bio import SeqIO\nfrom Bio.SeqUtils import gc_fraction\n\nfor record in SeqIO.parse(sys.argv[1], \"fasta\"):\n    print(f\"{record.id}\\t{len(record.seq)} bp\\tGC {gc_fraction(record.seq) * 100:.1f}%\")\n",
+        "~/{{project}}/gc_content_stdlib.py": "\"\"\"GC content of every sequence in a FASTA file, standard library only.\"\"\"\nimport sys\n\n\ndef records(path):\n    name, seq = None, []\n    for line in open(path):\n        line = line.strip()\n        if line.startswith(\">\"):\n            if name:\n                yield name, \"\".join(seq)\n            name, seq = line[1:], []\n        elif line:\n            seq.append(line)\n    if name:\n        yield name, \"\".join(seq)\n\n\nfor name, seq in records(sys.argv[1]):\n    gc = sum(seq.upper().count(b) for b in \"GC\") / len(seq) * 100\n    print(f\"{name}\\t{len(seq)} bp\\tGC {gc:.1f}%\")\n",
+        "~/{{project}}/genes.fasta": ">{{gene}}\nATGGCTAGCAAGGAGATCGTTCTGAAAGCCGCTGGTGAGCTGAAAGCAGCCGTTGCGGAACTGAAGCAGCGT\n>ctrl\nATGAAACGCATTAGCACCACCATTACCACCACCATCACCATTACCACAGGTAACGGTGCGGGCTGA\n"
+      },
+      "pythonRules": [
+        {
+          "match": "gc_content_stdlib.py",
+          "args": 1,
+          "usage": "usage: gc_content_stdlib.py FASTA",
+          "inputs": [
+            1
+          ],
+          "out": "{{gene}}\t72 bp\tGC 55.6%\nctrl\t66 bp\tGC 51.5%\n"
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "text": "Run gc_content.py on genes.fasta and read the error",
+      "check": {
+        "ran": "python3",
+        "argHas": "gc_content.py",
+        "ok": false
+      }
+    },
+    {
+      "text": "Get the same numbers from the standard-library version",
+      "check": {
+        "ran": "python3",
+        "argHas": "gc_content_stdlib.py",
+        "ok": true
+      }
+    },
+    {
+      "text": "Type the GC content of {{gene}} (the number only)",
+      "check": {
+        "answer": "55.6"
+      }
+    }
+  ],
+  "hints": [
+    "`ModuleNotFoundError: No module named 'Bio'` means this Python has no Biopython, and there is no module or conda environment here that adds it. Look at what else is in the folder with `ls`.",
+    "python3 gc_content_stdlib.py genes.fasta, then type 55.6."
+  ],
+  "solution": [
+    "python3 gc_content.py genes.fasta",
+    "python3 gc_content_stdlib.py genes.fasta",
+    {
+      "answer": "55.6"
+    }
+  ]
+}

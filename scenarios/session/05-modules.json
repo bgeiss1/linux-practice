@@ -37,7 +37,6 @@
   ],
   "hints": [
     "`module avail` lists everything installed. `module list` shows what you have loaded.",
-    "`module avail`, then `module load {{env}}`.",
     "Run `module avail`, then `module load {{env}}`, then `module list` to check."
   ],
   "solution": [

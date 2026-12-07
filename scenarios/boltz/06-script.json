@@ -76,7 +76,6 @@
   ],
   "hints": [
     "`cat fold.sh`. Every `#SBATCH` line is an option you would otherwise type.",
-    "`sbatch fold.sh`, then `squeue --me` until it is gone.",
     "The job's output lands in fold-JOBID.out, named by the --output line."
   ],
   "solution": [
