@@ -27,13 +27,16 @@ jobs:
           node-version: 22
       - run: npm test
 
-  deploy:
+  # Build and deploy are separate jobs on purpose. deploy-pages has repeatedly
+  # failed with "Found 0 artifact(s)" moments after upload-pages-artifact
+  # reported success, which is a read-after-write delay on GitHub's side. The job
+  # boundary gives the artifact time to appear, and it means a failed deploy can
+  # be re-run on its own without uploading a second artifact, which is what
+  # breaks `gh run rerun --failed` on a single-job workflow.
+  build:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: NOINDEX=1 bash tools/build_pages.sh _site
@@ -41,5 +44,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
