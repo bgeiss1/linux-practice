@@ -9,8 +9,8 @@
     "title": "Asking for more than the node has",
     "parts": [
       {
-        "code": "sinfo -N -l",
-        "note": "The node's real cores, memory and state on one line. bgeissgpu-01 has 64 cores, 8 GPUs and 188 GB, of which Slurm reserves 16 GB for the system, so a job can ask for at most 174 GB."
+        "code": "sinfo -o \"%P %m %c\"",
+        "note": "Ask sinfo for the memory and core columns. bgeissgpu-01 reports 193106 MB and 64 CPUs. Slurm keeps 16 GB of that for the system, so a job can ask for at most 174 GB."
       },
       {
         "code": "#SBATCH --mem=256G",
@@ -92,11 +92,11 @@
     }
   ],
   "hints": [
-    "`sinfo -N -l` prints the node's cores, memory and state on one line."
+    "`sinfo -o \"%P %m %c\"` adds the memory and core columns. `man sinfo` shows the format."
   ],
   "solution": [
     "sbatch {{jname}}.sh",
-    "sinfo -N -l",
+    "sinfo -o \"%P %m %c\"",
     "cat {{jname}}.sh",
     {
       "nano": "{{jname}}.sh",
