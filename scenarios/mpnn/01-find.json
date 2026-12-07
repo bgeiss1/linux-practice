@@ -28,7 +28,7 @@
       }
     },
     {
-      "text": "Type the name of the command it provides",
+      "text": "Type the name of the command that runs ProteinMPNN itself, not the helper",
       "check": {
         "answer": "proteinmpnn"
       }

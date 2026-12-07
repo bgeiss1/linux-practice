@@ -14,7 +14,7 @@ const INTERACTIVE = [
 const BATCH = [
   { code: '#!/bin/bash', note: 'The script runs with bash.' },
   { code: '#SBATCH --job-name=fold', note: 'The name you see in `squeue` and `sacct`.' },
-  { code: '#SBATCH --partition=gpu', note: 'Which queue. `gpu` allows 2 days; `short` allows 1 hour.' },
+  { code: '#SBATCH --partition=compute', note: 'Which queue. bgeissgpu-01 has one, `compute`, and it is the default, so you can leave this out.' },
   { code: '#SBATCH --gres=gpu:1', note: 'One GPU. Leave it out and the job gets none.' },
   { code: '#SBATCH --mem=32G', note: 'Up to 32 GB of RAM.' },
   { code: '#SBATCH --time=02:00:00', note: 'Stop the job after 2 hours, finished or not.' },
@@ -24,8 +24,8 @@ const BATCH = [
 const OPTIONS = [
   ['--gres=gpu:N', 'N GPUs', 'No GPU. GPU tools stop with "No CUDA GPUs are available".', 'Waits until N GPUs are free, and holds GPUs classmates could use.'],
   ['--mem=NG', 'N GB of RAM', 'The default: 16 GB for each GPU, or 4 GB with no GPU. Bigger jobs die with OUT_OF_MEMORY.', 'Waits longer, and that memory sits unused. There\'s only about 20 GB per GPU when all 8 are busy.'],
-  ['--time=HH:MM:SS', 'A time limit', 'The default (1 hour here). Longer jobs die with TIMEOUT.', 'Allowed up to the partition limit, but short jobs can start sooner.'],
-  ['--partition=NAME', 'A queue', 'The default queue, gpu.', 'Asking `short` for over 1 hour leaves the job pending forever (PartitionTimeLimit).'],
+  ['--time=HH:MM:SS', 'A time limit', 'The default (1 hour here). Longer jobs die with TIMEOUT.', 'compute has no limit of its own, so this is the only thing that stops a runaway job.'],
+  ['--partition=NAME', 'A queue', 'The only queue, compute, which is also the default.', 'There is nothing else to pick on this machine.'],
   ['--cpus-per-task=N', 'N CPU cores', '1 core. Fine for most GPU tools.', 'Cores sit idle unless the program uses threads.'],
   ['--job-name=NAME', 'A label', 'The script name.', 'Nothing bad; it just helps you find the job.'],
 ];
@@ -44,7 +44,7 @@ const ERRORS = [
   ['RuntimeError: No CUDA GPUs are available', 'You asked for no GPU.', 'Add `--gres=gpu:1`.'],
   ['State OUT_OF_MEMORY in sacct', 'The job used more than `--mem`.', 'Raise `--mem`. `seff JOBID` shows how much it used.'],
   ['State TIMEOUT', 'The job ran past `--time`.', 'Raise `--time`, within the partition limit.'],
-  ['Pending with reason (PartitionTimeLimit)', '`--time` is longer than the partition allows.', 'Shorten `--time`, or pick the `gpu` partition.'],
+  ['Pending with reason (Resources)', 'The GPUs you asked for are busy.', 'Wait, or ask for fewer GPUs.'],
   ['Requested node configuration is not available', 'You asked for more than bgeissgpu-01 can give one job (8 GPUs, about 174 GB).', 'Ask for less.'],
   ['Pending with reason (Resources)', 'Not enough is free right now.', 'Wait, or ask for less if you can.'],
 ];

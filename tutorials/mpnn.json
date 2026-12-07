@@ -71,7 +71,7 @@
             "name": "proteinmpnn",
             "stands": "run ProteinMPNN",
             "syntax": "proteinmpnn --pdb_path IN.pdb --out_folder OUT [OPTIONS]",
-            "what": "Designs sequences for the backbone in IN.pdb and writes them to OUT/seqs/IN.fa. Activate the proteinmpnn environment first, or Python can't find its packages."
+            "what": "Designs sequences for the backbone in IN.pdb and writes them to OUT/seqs/IN.fa. Load the proteinmpnn module first, or the command is not on your PATH."
           }
         },
         {

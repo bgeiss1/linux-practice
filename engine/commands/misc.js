@@ -101,7 +101,7 @@ export function python(ctx) {
   }
   const arg = ctx.args[0];
   if (!arg) {
-    ctx.out('(practice site: there is no interactive Python here. Run a script: python SCRIPT.py)\n', 'dim');
+    ctx.out('(practice site: there is no interactive Python here. Run a script: python3 SCRIPT.py)\n', 'dim');
     return 0;
   }
   if (arg === '-c') {

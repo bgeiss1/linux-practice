@@ -4,7 +4,7 @@
   "order": 10,
   "tier": 3,
   "title": "Which Python is this?",
-  "story": "bgeissgpu-01 runs Ubuntu, where the system Python is `python3` and plain `python` does not exist at all. A module brings its own Python along. Load {{env}}, then find out which python3 you are getting.",
+  "story": "bgeissgpu-01 runs Ubuntu, where the system Python is `python3` and plain `python` does not exist at all. People expect a module to bring its own Python along. Load {{env}} and find out whether it does.",
   "vars": {
     "env": [
       "proteinmpnn",
@@ -26,20 +26,47 @@
       }
     },
     {
-      "text": "Type the full path of python",
+      "text": "Ask where python3 comes from",
       "check": {
-        "answer": "/opt/apps/envs/{{env}}/bin/python3"
+        "ran": "which",
+        "argHas": "python3"
+      }
+    },
+    {
+      "text": "Type the full path it printed",
+      "check": {
+        "answer": "/usr/bin/python3"
       }
     }
   ],
   "hints": [
-    "`module load {{env}}`, then `which python`."
+    "`module load {{env}}`, then `which python3`. Note the 3: there is no `python` here.",
+    "The answer is the same before and after the module load. Type the path `which python3` printed."
   ],
   "solution": [
     "module load {{env}}",
-    "which python",
+    "which python3",
     {
-      "answer": "/opt/apps/envs/{{env}}/bin/python3"
+      "answer": "/usr/bin/python3"
     }
-  ]
+  ],
+  "lesson": {
+    "title": "One Python, and a module does not replace it",
+    "parts": [
+      {
+        "code": "which python3",
+        "note": "Shows which python3 you are getting. On bgeissgpu-01 it is always /usr/bin/python3."
+      },
+      {
+        "code": "which python",
+        "note": "Answers `which: no python in (...)`. There is no `python` on this machine, only `python3`."
+      },
+      {
+        "code": "python3 -c \"import numpy\"",
+        "note": "Fails. The system Python has the standard library and nothing else."
+      }
+    ],
+    "why": "Loading a module puts that tool's own commands on your PATH, but it does not change what `python3` can import. The modules here ship whole programs, not Python packages for you to import.",
+    "without": "Expect `module load {{env}}` to give you a Python with that tool's packages in it and your own scripts will fail with ModuleNotFoundError. If you need numpy or Biopython, make a virtual environment."
+  }
 }

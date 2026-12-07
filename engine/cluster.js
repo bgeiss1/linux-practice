@@ -115,7 +115,7 @@ export class Cluster {
       id: spec.id ?? this.nextJobId++,
       name: spec.name ?? 'job',
       user: spec.user ?? this.user,
-      partition: spec.partition ?? 'gpu',
+      partition: spec.partition ?? 'compute',
       state: spec.state ?? 'PD',
       gpus: spec.gpus ?? 0,
       memGB: spec.memGB ?? defaultMemGB(spec.gpus ?? 0),

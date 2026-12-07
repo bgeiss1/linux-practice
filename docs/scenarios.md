@@ -76,7 +76,7 @@ Keys are paths (`~` is the home folder). A key ending in `/` is a folder.
 | `{ "archive": { "gz": true, "files": { "run/a.pdb": { "lib": "pdb:small" } } } }` | a .tar.gz (or .tar with `"gz": false`) holding those files, for `tar -tzf` / `tar -xzf` |
 | `{ "repeat": { "n": 40, "text": "step {{n}}: ok\n", "before": "...", "after": "...", "insert": { "at": 12, "text": "WARNING ...\n" } } }` | a long file: `text` repeated `n` times with `{{n}}` = 1..n, plus an optional line dropped in at position `at` |
 
-Other `cluster` settings: `cwd`, `modules` (preloaded), `conda` (active env), `gpusBusy`
+Other `cluster` settings: `cwd`, `modules` (preloaded), `gpusBusy`
 (GPUs other users hold: 1, 2, 4 or 5; default 2), `jobs` (the student's existing jobs, e.g.
 `{ "id": 47911, "name": "af2", "gpus": 1, "state": "PD", "reason": "PartitionTimeLimit" }`),
 and `jobRules`, which decide what happens when a script is submitted:
@@ -110,13 +110,11 @@ Documents and Downloads. `scp` works only there.
 Each tool has a stand-in in `engine/tools/` that takes the real command line, prints
 output close to the real tool's, and writes small outputs with the real file names:
 
-- `colabfold_batch IN OUT` (module colabfold): FASTA file or folder in; ranked PDBs,
-  scores, log.txt and NAME.done.txt out. A `:` in a sequence folds a complex.
-- `chai-lab fold IN.fasta OUT` (conda env chai): headers like `>protein|name=X` and
+- `chai-lab fold IN.fasta OUT` (module chai-1): headers like `>protein|name=X` and
   `>ligand|name=Y` (SMILES on the next line); `pred.model_idx_N.cif` out. OUT must be empty.
-- `python /opt/ProteinMPNN/protein_mpnn_run.py` and its `helper_scripts/` (conda env
-  proteinmpnn): reads real chains from the PDB; writes `OUT/seqs/NAME.fa`. Runs on a CPU.
-- `rfd4-generate inputs=X.yaml out_dir=DIR` (conda env rfd4): YAML specs with `input` and
+- `proteinmpnn` and `proteinmpnn-helper` (module proteinmpnn): reads real chains from the
+  PDB; writes `OUT/seqs/NAME.fa`. Runs on a CPU.
+- `rfd4-generate inputs=X.yaml out_dir=DIR` (module rfd4): YAML specs with `input` and
   `contig`; designs in `DIR/inference_samples/`. The real tool's sample file names and log
   lines aren't documented, so these are stand-ins.
 - `gmx` (module gromacs): pdb2gmx, editconf, solvate, grompp, genion, mdrun and energy, as
@@ -136,7 +134,7 @@ running the tools themselves, so their answers match.
 
 With `"liveJobs": true` in `machines.cluster`, a submitted script that no `jobRules` entry
 matches really runs when the job ends: in the folder it was submitted from, with the modules
-and conda environment active at submission, and with only the GPUs, memory and time it asked
+active at submission, and with only the GPUs, memory and time it asked
 for. Its output becomes the log, and it ends as COMPLETED, FAILED (last command failed),
 OUT_OF_MEMORY or TIMEOUT. mdrun saves a checkpoint before a TIMEOUT so `-cpi` can continue.
 
@@ -165,7 +163,7 @@ Every key but `match` is optional. Too few arguments gives an argparse-style usa
 the script's `open(` line); `outDir` must be an existing folder; `$1`, `$2` are the script's
 arguments; `error` makes it crash with a traceback at that line. A script starting with
 `#!/usr/bin/env python3` runs as `./script.py` once it is `chmod +x`. Rules also apply inside
-`liveJobs` batch jobs, so `sbatch --wrap="python script.py"` writes `out` to the log.
+`liveJobs` batch jobs, so `sbatch --wrap="python3 script.py"` writes `out` to the log.
 
 #### Running processes
 

@@ -122,7 +122,7 @@
     }
   ],
   "hints": [
-    "A for loop in the script runs ProteinMPNN once per file: `for f in backbones/*.pdb; do python ... --pdb_path $f --pdb_path_chains B ...; done`. Or parse the folder and use the jsonl helpers."
+    "A for loop in the script runs ProteinMPNN once per file: `for f in backbones/*.pdb; do proteinmpnn --pdb_path $f --pdb_path_chains B ...; done`. Or parse the folder and use the jsonl helpers."
   ],
   "solution": [
     {

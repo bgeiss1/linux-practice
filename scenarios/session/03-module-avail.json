@@ -4,32 +4,32 @@
   "order": 3,
   "tier": 1,
   "title": "What software is installed?",
-  "story": "Shared software on bgeissgpu-01 comes as modules. Your project needs {{mod.0}}. Find out which version is installed.",
+  "story": "Shared software on bgeissgpu-01 comes as modules, and nothing is on your PATH until you load one. Your project needs {{mod.0}}. Find out which version is installed.",
   "vars": {
     "mod": [
       [
         "rosetta",
-        "3.14"
+        "1.0.0"
       ],
       [
         "boltz-2",
-        "1.5.5"
+        "2.2.0"
       ],
       [
-        "alphafold",
-        "2.3.2"
+        "chai-1",
+        "0.6.1"
       ],
       [
-        "pyrosetta",
-        "2025.03"
+        "proteinmpnn",
+        "1.0.1"
       ],
       [
-        "cuda",
-        "12.8"
+        "haddock",
+        "2026.11.0"
       ],
       [
-        "boltz-2",
-        "2025.06"
+        "openmm",
+        "8.6.1"
       ]
     ]
   },
