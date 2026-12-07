@@ -3,7 +3,7 @@
 
 export const PROGRESS_FORMAT = 'linux-practice-progress';
 
-export const emptyProgress = () => ({ done: {}, phrases: {}, lessons: {} });
+export const emptyProgress = () => ({ done: {}, lessons: {} });
 
 export function progressFile(progress, saved = new Date()) {
   return JSON.stringify({ format: PROGRESS_FORMAT, version: 1, saved: saved.toISOString(), ...progress }, null, 2) + '\n';
@@ -20,12 +20,11 @@ export function readProgressFile(text) {
   }
   if (data?.format !== PROGRESS_FORMAT) throw new Error("That file isn't a Linux Practice progress file.");
   const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
-  return { done: obj(data.done), phrases: obj(data.phrases), lessons: obj(data.lessons) };
+  return { done: obj(data.done), lessons: obj(data.lessons) };
 }
 
 // Adds a backup to the progress in this browser, losing nothing from either:
-// the best result of each scenario, every finished lesson, and the
-// passphrase already shown here for a track (the file's for the rest).
+// the best result of each scenario and every finished lesson.
 export function mergeProgress(mine, theirs) {
   const done = { ...mine.done };
   for (const [id, rec] of Object.entries(theirs.done)) {
@@ -34,7 +33,6 @@ export function mergeProgress(mine, theirs) {
   return {
     done,
     lessons: { ...theirs.lessons, ...mine.lessons },
-    phrases: { ...theirs.phrases, ...mine.phrases },
   };
 }
 

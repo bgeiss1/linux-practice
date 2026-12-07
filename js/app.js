@@ -4,7 +4,6 @@
 import { Session, TIERS } from '../engine/scenario.js';
 import { Terminal, esc, fmt, h, lessonHTML } from './terminal.js';
 import { guideHTML } from './guide.js';
-import { makePassphrase } from '../engine/passphrase.js';
 import { ladder, tryDef, trackOpen } from '../engine/tutorial.js';
 import { lessonPageHTML, wireLesson } from './lesson.js';
 import { emptyProgress, progressFile, readProgressFile, mergeProgress, progressCounts } from './progress.js';
@@ -119,45 +118,18 @@ const isDone = (id) => !!progress.done[id];
 const trackDone = (t) => t.defs.length > 0 && t.defs.every((d) => isDone(d.id));
 const finishedTracks = () => manifest.tracks.filter(trackDone).map((t) => t.id);
 
-// A finished track's passphrase. It's made once and kept, so the student sees
-// the same one every time; a new keyword (next semester) gets a new passphrase.
-function phraseFor(t) {
-  if (!t.keyword || !trackDone(t)) return null;
-  const kept = progress.phrases[t.id];
-  if (kept?.keyword === t.keyword) return kept.phrase;
-  const phrase = makePassphrase(t.keyword);
-  progress.phrases[t.id] = { keyword: t.keyword, phrase };
-  saveProgress();
-  return phrase;
-}
-
 // ---------- helpers ----------
 
 function starsHTML(n) {
   return `<span class="stars" aria-label="${n} of 3 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
 }
 
-async function copyText(text, fallbackEl) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    if (fallbackEl) {
-      const range = document.createRange();
-      range.selectNodeContents(fallbackEl);
-      getSelection().removeAllRanges();
-      getSelection().addRange(range);
-    }
-    return false;
-  }
-}
 
 // ---------- home ----------
 
 function renderHome() {
   const done = finishedTracks();
-  const phrases = Object.fromEntries(manifest.tracks.map((t) => [t.id, phraseFor(t)]));
-  const shown = manifest.tracks.filter((t) => isOpen(t) || phrases[t.id]);
+  const shown = manifest.tracks.filter((t) => isOpen(t) || trackDone(t));
   const upNext = manifest.tracks.filter(isOpen).map((t) => ({ t, n: nextStep(t) })).find((x) => x.n);
 
   app.replaceChildren(
@@ -165,7 +137,7 @@ function renderHome() {
     <section class="home">
       <div class="intro">
         <h1>Practice the command line without breaking anything</h1>
-        <p class="lede">Each track mixes short lessons, which explain what each command means and how its options work, with practice on a pretend copy of bgeissgpu-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way. Finish a track to earn its passphrase.</p>
+        <p class="lede">Each track mixes short lessons, which explain what each command means and how its options work, with practice on a pretend copy of bgeissgpu-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way.</p>
         <div class="row"><a class="btn" href="#/sandbox">Free play terminal</a></div>
       </div>
 
@@ -176,20 +148,20 @@ function renderHome() {
 
       <section class="pass" aria-labelledby="pass-title">
         <div class="pass-head">
-          <h2 id="pass-title">Your passphrases</h2>
+          <h2 id="pass-title">Your progress</h2>
           <span class="muted">${done.length} of ${shown.length} tracks finished</span>
         </div>
         <div class="slots">${shown
           .map((t) => {
-            const p = phrases[t.id];
-            return `<div class="slot ${p ? 'earned' : ''}"><span class="label">${esc(t.title)}</span>${
-              p ? `<code class="word" id="ph-${esc(t.id)}">${esc(p)}</code><button type="button" data-copy="${esc(t.id)}">Copy</button>` : '<span class="word">———</span>'
+            const finished = trackDone(t);
+            return `<div class="slot ${finished ? 'earned' : ''}"><span class="label">${esc(t.title)}</span>${
+              finished ? '<span class="word">Finished</span>' : `<span class="word">${t.defs.filter((d) => isDone(d.id)).length} of ${t.defs.length}</span>`
             }</div>`;
           })
           .join('')}</div>
-        <p class="muted">${done.length ? 'Paste each passphrase into its track\'s question in the Linux Practice quiz in Canvas.' : 'Finish every scenario in a track to earn its passphrase.'}</p>
+        <p class="muted">${done.length === shown.length && shown.length ? 'Every open track is finished.' : 'Work through a track\'s scenarios to finish it.'}</p>
         <div class="backup">
-          <p class="muted small">Your progress and passphrases are saved in this browser, and stay until you clear its history. Other browsers can't see them, and Safari clears them if you don't visit for about a week. Save a progress file now and then, and restore it here if your progress goes missing or you switch computers.</p>
+          <p class="muted small">Your progress is saved in this browser, and stays until you clear its history. Other browsers can't see it, and Safari clears it if you don't visit for about a week. Save a progress file now and then, and restore it here if your progress goes missing or you switch computers.</p>
           <div class="row">
             <button type="button" id="pg-save">Save my progress</button>
             <button type="button" id="pg-restore">Restore from a file</button>
@@ -238,13 +210,6 @@ function renderHome() {
       msg.textContent = e.message;
     }
   });
-
-  for (const b of app.querySelectorAll('[data-copy]')) {
-    b.addEventListener('click', async () => {
-      const ok = await copyText(phrases[b.dataset.copy], document.getElementById(`ph-${b.dataset.copy}`));
-      b.textContent = ok ? 'Copied' : 'Press Ctrl+C';
-    });
-  }
 }
 
 function opensText(t) {
@@ -429,10 +394,9 @@ function renderPanel(coach = null) {
   let doneCard = '';
   if (session.complete && track) {
     const finishedTrack = trackDone(track);
-    const phrase = finishedTrack ? phraseFor(track) : null;
     doneCard = `<div class="done-card" role="status">
       <strong>Scenario complete</strong> ${starsHTML(session.stars)}
-      ${phrase ? `<p>Track finished. Your passphrase: <span class="word">${esc(phrase)}</span></p><a class="btn" href="#/">See all your passphrases</a>` : ''}
+      ${finishedTrack ? `<p>That finishes ${esc(track.title)}.</p><a class="btn" href="#/">See your progress</a>` : ''}
       ${next ? `<a class="btn primary" href="${stepHref(track, next)}">Next: ${esc(stepTitle(next))}</a>` : track ? `<a class="btn" href="#/track/${esc(track.id)}">Back to ${esc(track.title)}</a>` : ''}
     </div>`;
   }

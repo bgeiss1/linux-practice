@@ -28,10 +28,7 @@ test('track ids are unique', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('every track has its own usable passphrase keyword', async () => {
-  const { keywordProblem } = await import('../engine/passphrase.js');
-  const kws = manifest.tracks.map((t) => t.keyword);
-  manifest.tracks.forEach((t, i) => assert.equal(keywordProblem(t.keyword, kws.filter((_, j) => j !== i)), '', t.id));
+test('tracks.json names the term', () => {
   assert.ok(manifest.term, 'tracks.json names the term');
 });
 
