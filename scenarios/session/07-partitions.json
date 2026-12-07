@@ -4,29 +4,25 @@
   "order": 7,
   "tier": 2,
   "title": "Pick a partition",
-  "story": "Slurm splits bgeissgpu-01 into partitions with different time limits. You have a quick {{mins}}-minute test to run. Find the partition with the shorter limit and report its name.",
+  "story": "Slurm groups nodes into partitions, which are queues, and each one can carry a time limit. Many clusters give you a short queue for quick tests and a longer one for real work. You have a {{mins}}-minute test to run, so look at what bgeissgpu-01 actually offers and report the name of the partition you would send it to.",
   "lesson": {
-    "title": "Partitions are queues with time limits",
+    "title": "Partitions are queues, and this cluster has one",
     "parts": [
       {
         "code": "sinfo",
-        "note": "List the partitions (queues). TIMELIMIT is the longest a job in that queue may run."
+        "note": "List the partitions. PARTITION is the name, TIMELIMIT is the longest a job there may run, and the `*` marks the default."
       },
       {
-        "code": "srun",
-        "note": "Start a job..."
+        "code": "sbatch --partition=compute job.sh",
+        "note": "Send a job to a named partition (`-p compute` is the same thing). Here it is the only choice and it is the default, so you can leave it off."
       },
       {
-        "code": "--partition=compute",
-        "note": "...in the `short` queue (or `-p compute`). Without it, jobs go to the default queue, marked `*` in `sinfo`."
-      },
-      {
-        "code": "--gres=gpu:1 --pty bash",
-        "note": "One GPU and an interactive shell, as before."
+        "code": "sbatch --time=00:30:00 job.sh",
+        "note": "Set your own wall-clock limit. Slurm kills the job when it runs out."
       }
     ],
-    "why": "Short queues are for quick tests. A partition can only take jobs that fit inside its time limit.",
-    "without": "Ask `short` for more than its limit and the job sits pending forever with the reason PartitionTimeLimit."
+    "why": "bgeissgpu-01 has a single partition, compute, and its TIMELIMIT is `infinite`. There is no short queue to put a test in, and no limit that will stop a job you started by mistake.",
+    "without": "Leave `--time` off here and a job with a bug in it can hold cores for days. On a cluster that does have a short queue, asking for more than its limit instead leaves the job pending forever with the reason PartitionTimeLimit."
   },
   "vars": {
     "mins": [
@@ -51,20 +47,20 @@
       }
     },
     {
-      "text": "Report the partition for short tests",
+      "text": "Report the partition you would use",
       "check": {
-        "answer": "short"
+        "answer": "compute"
       }
     }
   ],
   "hints": [
-    "`sinfo` lists partitions and their TIMELIMIT.",
-    "Run `sinfo` and compare the TIMELIMIT column."
+    "`sinfo` lists the partitions with their TIMELIMIT.",
+    "Read the PARTITION column. There is only one row, and the `*` means it is the default."
   ],
   "solution": [
     "sinfo",
     {
-      "answer": "short"
+      "answer": "compute"
     }
   ]
 }

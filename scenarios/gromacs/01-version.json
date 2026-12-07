@@ -34,7 +34,7 @@
     {
       "text": "Which version is it?",
       "check": {
-        "answer": "2024.4"
+        "answer": "2026.4"
       }
     }
   ],
@@ -47,7 +47,7 @@
     "module load gromacs",
     "gmx --version",
     {
-      "answer": "2024.4"
+      "answer": "2026.4"
     }
   ]
 }

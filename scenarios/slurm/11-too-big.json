@@ -6,23 +6,23 @@
   "title": "A job that can never start",
   "story": "You tried to submit {{jname}}.sh an hour ago and nothing is running. bgeissgpu-01 is a single node: 64 cores, 188 GB of memory and 8 GPUs, and Slurm refuses at submit time anything the node could never satisfy. Find what {{jname}}.sh asks for that does not exist, fix it, and get the job to run.",
   "lesson": {
-    "title": "Time limits per partition",
+    "title": "Asking for more than the node has",
     "parts": [
       {
-        "code": "sinfo",
-        "note": "Shows each partition's TIMELIMIT: `gpu` 2 days, `short` 1 hour."
+        "code": "sinfo -N -l",
+        "note": "The node's real cores, memory and state on one line. bgeissgpu-01 has 64 cores, 8 GPUs and 188 GB, of which Slurm reserves 16 GB for the system, so a job can ask for at most 174 GB."
       },
       {
-        "code": "#SBATCH --partition=compute",
-        "note": "This job is in `short`..."
+        "code": "#SBATCH --mem=256G",
+        "note": "This job asks for 256 GB..."
       },
       {
-        "code": "#SBATCH --time=03:00:00",
-        "note": "...but asks for 3 hours, which `short` never allows."
+        "code": "#SBATCH --mem=64G",
+        "note": "...which no node here could ever give it. Ask for what fits."
       }
     ],
-    "why": "Slurm won't shorten your request or move the job for you.",
-    "without": "The job waits forever with reason PartitionTimeLimit. Cancel it, fix the partition or the time, and resubmit."
+    "why": "Slurm checks a request against the partition's nodes at submit time. If no node could ever satisfy it, `sbatch` refuses the job outright rather than queueing it.",
+    "without": "The job is rejected with `Requested node configuration is not available` and never enters the queue, so `squeue` shows nothing and it looks as though the submit silently vanished."
   },
   "vars": {
     "project": [

@@ -20,7 +20,7 @@
       },
       {
         "code": "#SBATCH --partition=compute",
-        "note": "The queue. `gpu` allows up to 2 days."
+        "note": "The queue. bgeissgpu-01 has exactly one, `compute`, and it is the default, so you could leave this line out."
       },
       {
         "code": "#SBATCH --gres=gpu:1",

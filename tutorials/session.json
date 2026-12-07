@@ -406,9 +406,9 @@
               "Hours:minutes:seconds before Slurm ends the job"
             ],
             [
-              "--partition=short",
+              "--partition=compute",
               "partition",
-              "Which queue: gpu (up to 2 days) or short (up to 1 hour)"
+              "Which queue. bgeissgpu-01 has one, compute, and it is the default"
             ],
             [
               "--pty",
@@ -568,7 +568,7 @@
             [
               "--time=1-12:00:00",
               "1 day 12 hours",
-              "The gpu partition allows up to 2 days"
+              "Allowed here: compute has no time limit, so nothing caps this but you"
             ],
             [
               "--gres=gpu:2",
@@ -673,7 +673,7 @@
               "Leave it out"
             ],
             "answer": 1,
-            "why": "2.5 hours covers the work with some margin. Too short and it times out; 2 days holds the slot far longer than needed; the default here is only 1 hour."
+            "why": "2.5 hours covers the work with some margin. Too short and it times out; 2 days holds a GPU far longer than you need it; and leaving it out is worst of all here, because compute has no time limit to stop a job that hangs."
           }
         }
       ]

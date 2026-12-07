@@ -186,7 +186,7 @@
             [
               "--partition=compute",
               "partition",
-              "Which queue: gpu (2 days max) or short (1 hour max)"
+              "Which queue. bgeissgpu-01 has one, compute, and it is the default"
             ],
             [
               "--gres=gpu:1",
