@@ -1,6 +1,6 @@
 /* MIP 662 practice sites: the shared Colorado State University brand layer.
 
-   GENERATED. Do not hand-edit. Rebuilt by scratchpad/style/mkbrand.py, which lifts these
+   GENERATED. Do not hand-edit. Rebuilt by plot-lab/tools/mkbrand.py, which lifts these
    rules verbatim out of plot-lab/css/style.css so that every site stays identical to Plot
    Lab, which is the reference implementation. Edit Plot Lab, then regenerate.
 
@@ -39,8 +39,10 @@
   --warn-soft: var(--tan);
   --bad: var(--red);
   --bad-soft: #ffffff;
-  --term: var(--csu-green);
-  --term-fg: #ffffff;
+  --term: #000000;
+  --term-fg: #33ff33;
+  --term-green-bright: #7dff7d;
+  --term-green-dim: #2fae2f;
   --code-bg: #000000;
   --code-fg: #ffffff;
   --font-display: "Bodoni Moda", "Minion Pro", Georgia, serif;
@@ -136,13 +138,13 @@ button { font: inherit; }
   --good-soft: var(--tan);
   --amber: var(--orange);
   --star: var(--csu-gold);
-  --term-bg: var(--code-bg);
-  --term-dim: var(--gray);
-  --term-ok: var(--energy-green);
+  --term-bg: var(--term);
+  --term-dim: var(--term-green-dim);
+  --term-ok: var(--term-green-bright);
   --term-err: var(--red);
-  --term-prompt: var(--csu-gold);
-  --term-path: var(--csu-gold);
-  --term-dir: var(--lovers-lane);
+  --term-prompt: var(--term-green-bright);
+  --term-path: var(--term-fg);
+  --term-dir: var(--term-green-bright);
   /* bindcraft-visualizer */
   --font-head: var(--font-display);
   --glow: none;
@@ -158,4 +160,62 @@ button { font: inherit; }
   --sw-purple: var(--purple);
   --sw-green: var(--oval-green);
 }
+
+/* ---------------------------------------------------------------- terminals
+   Every terminal or command-line readout is classic phosphor green on black: the shell
+   panes, command boxes, captured program output and example commands. --term and --term-fg
+   come from Plot Lab's token block. Inside a terminal the swatch and muted tokens are
+   redirected to greens, so a site rule that colours a prompt or a dim line with them stays
+   green there and keeps its own colour everywhere else. Errors stay red and warnings
+   orange, because those colours carry meaning. `html` in the selector outranks the site's
+   own rule for the same element, which loads after this file. */
+html :is(.term, .terminal, pre.term, .cmd, .bd-cmd, .live-pre, .try-cmd) {
+  --sw-teal: var(--term-green-bright);
+  --muted: var(--term-green-dim);
+  --term-accent: var(--term-green-bright);
+  background: var(--term);
+  color: var(--term-fg);
+}
+/* The molecular viewers share the --term tokens but are not terminals: they keep CSU Green
+   with white text. */
+html :is(.cmd, .term) .ghost { color: var(--term-fg); border-color: var(--term-fg); }
+html .viewer-wrap {
+  --term: var(--csu-green);
+  --term-fg: #ffffff;
+  --muted: #e3e8e4;
+  --term-dim: #e3e8e4;
+  --line: rgba(255, 255, 255, 0.3);
+  --term-line: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+html .viewer-wrap .chip[aria-pressed="true"] {
+  background: var(--csu-gold);
+  border-color: var(--csu-gold);
+  color: var(--csu-green);
+}
+
+/* ---------------------------------------------------------------- readable tints
+   Plot Lab's --ok-soft is a dark fill meant for white text, but these sites use the
+   *-soft tokens as pale tints under dark text, so here they are pale. Measured contrast of
+   the text the sites put on each, by WCAG 2 relative luminance: --ok on --ok-soft 6.1,
+   --warn on --warn-soft 5.2. Red text on white is darkened to 6.0, because the brand red is
+   for marks and borders and is 3.2 against white. */
+:root {
+  --ok-soft: #dcebe4;
+  --warn-soft: #f4ebdf;
+  --bad-text: #b03a24;
+}
+html :is(.note.bad, .aln-out.bad) { color: var(--bad-text); }
+html .cmd-hint { color: #a8541a; }
+html .cmd .cmd-hint { color: var(--orange); }
+
+/* Players sit both inside the green viewers and on the white page, so they take the colour
+   of whatever they sit on, and their buttons are solid CSU Green with white text. */
+html .player { color: inherit; }
+html .player button {
+  background: var(--csu-green);
+  border-color: var(--csu-green);
+  color: #ffffff;
+}
+html .viewer-wrap .player button { border-color: rgba(255, 255, 255, 0.6); }
 

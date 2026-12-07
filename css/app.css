@@ -208,3 +208,9 @@ a.guide-link:hover { border-color: var(--accent); }
 .live-keys kbd { background: var(--term-fg); color: var(--term-bg); padding: 0 4px; border-radius: 2px; font: inherit; margin-right: 3px; }
 .live-tip { color: var(--term-dim); margin-left: auto; }
 .t-sel { background: var(--term-prompt); color: var(--term-bg); }
+
+/* Embedded in a Canvas page the frame grows to fit the page (js/frame-fit.js), so a height
+   given in vh would grow with it and never stop. Inside a frame the terminal keeps a fixed
+   height and scrolls its own output instead. */
+html.in-frame .screen { max-height: 560px; }
+html.in-frame .live-pre, html.in-frame .nano-text { max-height: 520px; }
