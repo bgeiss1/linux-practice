@@ -1,250 +1,279 @@
 {
- "track": "boltz",
- "lessons": [
-  {
-   "id": "what",
-   "title": "What Boltz-2 does",
-   "before": "boltz-01-help",
-   "summary": "AlphaFold2 structure prediction, packaged to run from one command.",
-   "blocks": [
+  "track": "boltz",
+  "lessons": [
     {
-     "text": "Boltz-2 predicts a protein's 3D structure from its sequence. It runs AlphaFold2, DeepMind's structure prediction network, but replaces AlphaFold2's slow database search with a fast MMseqs2 search on the Boltz-2 server. A prediction that took hours with the original AlphaFold2 takes minutes.\n\nIn design work you use it as a check: if a designed sequence folds, in silico, into the structure you designed it for, with high confidence, it's worth ordering."
-    },
-    {
-     "text": "A run has three stages:\n\n1. MSA: find related sequences (a multiple sequence alignment). Evolution tells the network which residues touch. This step needs the internet, to reach the Boltz-2 server.\n\n2. Prediction: 5 AlphaFold2 models each predict the structure, refining it over several recycles. This is the part that needs a GPU.\n\n3. Ranking: the models are ranked by confidence, and the best is called rank_001."
-    },
-    {
-     "command": {
-      "name": "boltz predict",
-      "stands": "Boltz-2, batch mode",
-      "syntax": "boltz predict [OPTIONS] INPUT RESULTS",
-      "what": "INPUT is a FASTA file (one query per record) or a folder of FASTA files. RESULTS is a folder for the output; it's created if needed. Available after `module load boltz-2`."
-     }
-    },
-    {
-     "try": {
-      "text": "Load Boltz-2 and read its help.",
-      "cwd": "~/fold",
-      "files": {
-       "~/fold/binder_01.fasta": ">binder_01\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
-       "~/fold/binder_01_af/log.txt": "2026-10-24 10:12:01,113 Running boltz 2.2.0\n2026-10-24 10:12:44,902 Query 1/1: binder_01 (length 64)\n2026-10-24 10:13:31,442 reranking models by 'plddt' metric\n2026-10-24 10:13:31,443 rank_001_alphafold2_ptm_model_3_seed_000 pLDDT=88.4 pTM=0.771\n2026-10-24 10:13:31,444 rank_002_alphafold2_ptm_model_1_seed_000 pLDDT=86.9 pTM=0.752\n2026-10-24 10:13:31,445 rank_003_alphafold2_ptm_model_5_seed_000 pLDDT=84.0 pTM=0.733\n2026-10-24 10:13:31,446 rank_004_alphafold2_ptm_model_2_seed_000 pLDDT=81.7 pTM=0.705\n2026-10-24 10:13:31,447 rank_005_alphafold2_ptm_model_4_seed_000 pLDDT=79.2 pTM=0.688\n2026-10-24 10:13:32,001 Done\n"
-      },
-      "tasks": [
-       {
-        "text": "Load the module",
-        "check": {
-         "moduleLoaded": "boltz"
+      "id": "what",
+      "title": "What Boltz-2 does",
+      "before": "boltz-01-help",
+      "summary": "What Boltz-2 predicts, and the three stages of a run.",
+      "blocks": [
+        {
+          "text": "Boltz-2 predicts the 3D structure of a protein, or of a complex of several chains, from sequence alone. It is an open model that runs on bgeissgpu-01's own GPUs: `module load boltz-2`, then `boltz predict`. Nothing is sent to a structure-prediction service.\n\nIn design work you use it as a check: if a designed sequence folds, in silico, into the structure you designed it for, and Boltz is confident about it, the design is worth ordering."
+        },
+        {
+          "text": "A run has three stages:\n\n1. MSA. The model wants a multiple sequence alignment, because evolution tells it which residues touch. There are no sequence databases installed on bgeissgpu-01, so you pass `--use_msa_server` and Boltz asks the ColabFold MMseqs2 server (api.colabfold.com) to build one. That sends your sequence off campus, so check before doing it with anything unpublished.\n\n2. Prediction. Boltz builds the structure by diffusion, and `--diffusion_samples N` asks for N independent attempts at it. `--recycling_steps` and `--sampling_steps` control how much refinement each one gets. This is the stage that needs a GPU.\n\n3. Scoring. Every sample gets its own confidence file. Boltz does not rename anything by rank, so finding the best sample means comparing their `confidence_score` values yourself."
+        },
+        {
+          "command": {
+            "name": "boltz predict",
+            "stands": "Boltz-2, batch mode",
+            "syntax": "boltz predict [OPTIONS] INPUT RESULTS",
+            "what": "INPUT is a FASTA file (one query per record) or a folder of FASTA files. RESULTS is a folder for the output; it's created if needed. Available after `module load boltz-2`."
+          }
+        },
+        {
+          "try": {
+            "text": "Load Boltz-2 and read its help.",
+            "cwd": "~/fold",
+            "files": {
+              "~/fold/binder_01.fasta": ">A|protein\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
+              "~/fold/boltz.log": "Checking input data.\nRunning structure prediction for 1 input.\nGPU available: True (cuda), used: True\nYou are using a CUDA device ('NVIDIA RTX PRO 6000 Blackwell Server Edition') that has Tensor Cores.\nGenerating MSA with the ColabFold MMseqs2 server (api.colabfold.com)\nPredicting DataLoader 0: 100%|##########| 1/1 [00:47<00:00]\nNumber of failed examples: 0\n"
+            },
+            "tasks": [
+              {
+                "text": "Load the module",
+                "check": {
+                  "moduleLoaded": "boltz-2"
+                }
+              },
+              {
+                "text": "Show the help",
+                "check": {
+                  "ran": "boltz",
+                  "lineHas": "predict",
+                  "argHas": "--help"
+                }
+              }
+            ],
+            "hint": "module load boltz-2, then boltz predict --help",
+            "solution": [
+              "module load boltz-2",
+              "boltz predict --help"
+            ]
+          }
+        },
+        {
+          "quiz": {
+            "q": "Which stage of a Boltz-2 run needs the GPU?",
+            "options": [
+              "Reading the FASTA",
+              "The MSA search",
+              "The structure prediction",
+              "Writing the PDB files"
+            ],
+            "answer": 2,
+            "why": "The neural network predictions run on the GPU. The MSA search runs on the Boltz-2 server."
+          }
         }
-       },
-       {
-        "text": "Show the help",
-        "check": {
-         "ran": "boltz predict",
-         "argHas": "--help"
+      ]
+    },
+    {
+      "id": "running",
+      "title": "Running it: GPU, memory and options",
+      "before": "boltz-02-first-fold",
+      "summary": "Get a GPU, run a fold, and the options that change speed and quality.",
+      "blocks": [
+        {
+          "text": "Boltz-2 needs a GPU, so it runs inside a Slurm job: `srun` interactively for one quick fold, `sbatch` for anything bigger. Memory grows with sequence length, and 32G covers most single chains. The input is a FASTA file whose headers name the chain and what it is, like `>A|protein`, and you always tell it where to put the results with `--out_dir`."
+        },
+        {
+          "example": {
+            "cmd": "srun --gres=gpu:1 --mem=32G --pty bash\nmodule load boltz-2\nboltz predict binder_01.fasta --out_dir fold_out --use_msa_server\nexit",
+            "note": "Get a GPU, load the software, fold, give the GPU back. Modules do not carry into a new job, so load inside it. Without `--use_msa_server` the run stops with `Missing MSA for chain A`."
+          }
+        },
+        {
+          "flags": [
+            [
+              "--out_dir PATH",
+              "output directory",
+              "Where the results go. Boltz makes `boltz_results_NAME` inside it"
+            ],
+            [
+              "--use_msa_server",
+              "build the MSA",
+              "Fetch the alignment from the ColabFold MMseqs2 server. Required here, because the server has no sequence databases"
+            ],
+            [
+              "--diffusion_samples N",
+              "samples",
+              "How many independent structures to generate (default 1). More samples, more chances at a good one, and proportionally more GPU time"
+            ],
+            [
+              "--recycling_steps N",
+              "recycles",
+              "Refinement passes (default 3). More can help a hard target"
+            ],
+            [
+              "--sampling_steps N",
+              "diffusion steps",
+              "Steps per sample (default 200). Fewer is faster and rougher"
+            ],
+            [
+              "--output_format pdb",
+              "file format",
+              "Write .pdb instead of the default .cif, for tools that cannot read mmCIF"
+            ],
+            [
+              "--override",
+              "rerun",
+              "Boltz skips a prediction it has already made. This forces it to redo it"
+            ],
+            [
+              "--seed N",
+              "seed",
+              "Fix the random seed so a run can be repeated exactly"
+            ]
+          ]
+        },
+        {
+          "tip": "Test with `--diffusion_samples 1 --sampling_steps 50` first. If that runs cleanly, submit the full prediction as a batch job."
+        },
+        {
+          "quiz": {
+            "q": "Your `boltz predict` run stops with `ValueError: Missing MSA for chain A`. What is wrong?",
+            "options": [
+              "The FASTA file is corrupt",
+              "You left out --use_msa_server",
+              "You need more memory",
+              "The chain header is wrong"
+            ],
+            "answer": 1,
+            "why": "Boltz needs an alignment, and bgeissgpu-01 has no sequence databases to build one from. `--use_msa_server` tells it to ask the ColabFold MMseqs2 server instead."
+          }
         }
-       }
-      ],
-      "hint": "module load boltz-2, then boltz predict --help",
-      "solution": [
-       "module load boltz-2",
-       "boltz predict --help"
       ]
-     }
     },
     {
-     "quiz": {
-      "q": "Which stage of a Boltz-2 run needs the GPU?",
-      "options": [
-       "Reading the FASTA",
-       "The MSA search",
-       "The structure prediction",
-       "Writing the PDB files"
-      ],
-      "answer": 2,
-      "why": "The neural network predictions run on the GPU. The MSA search runs on the Boltz-2 server."
-     }
-    }
-   ]
-  },
-  {
-   "id": "running",
-   "title": "Running it: GPU, memory and options",
-   "before": "boltz-02-first-fold",
-   "summary": "Get a GPU, run a fold, and the options that change speed and quality.",
-   "blocks": [
-    {
-     "text": "Boltz-2 needs a GPU, so run it inside a Slurm job: interactively with srun for one quick fold, or with sbatch for anything bigger. Memory grows with sequence length; 32G covers most single chains, and big complexes may need 48G, the most one student can hold."
-    },
-    {
-     "example": {
-      "cmd": "srun --gres=gpu:1 --mem=32G --pty bash\nmodule load boltz-2\nboltz predict binder_01.fasta binder_01_af\nexit",
-      "note": "Get a GPU, load the software, fold, give the GPU back. Modules don't carry into a new job, so load inside it."
-     }
-    },
-    {
-     "flags": [
-      [
-       "--num-models 1-5",
-       "number of models",
-       "How many of the 5 AlphaFold2 models to run (default 5). 1 is 5× faster, for quick tests"
-      ],
-      [
-       "--num-recycle N",
-       "recycles",
-       "Refinement passes per model (default 3; more for complexes). More can help hard targets"
-      ],
-      [
-       "--msa-mode single_sequence",
-       "MSA mode",
-       "Skip the MSA search. Fast, and common for de novo designs, which have no relatives"
-      ],
-      [
-       "--templates",
-       "templates",
-       "Also use known structures from the PDB as hints"
-      ],
-      [
-       "--amber",
-       "Amber relax",
-       "Clean up clashes in the top models with a short force-field minimization"
-      ],
-      [
-       "--num-relax N",
-       "relax count",
-       "With --amber, relax only the top N"
+      "id": "reading",
+      "title": "Reading the results: samples and confidence",
+      "before": "boltz-03-samples",
+      "summary": "Where Boltz puts its models, and how much to trust them.",
+      "blocks": [
+        {
+          "text": "Boltz writes everything under `boltz_results_NAME` inside the folder you gave `--out_dir`. The models themselves are in `predictions/NAME/`: one structure file per diffusion sample, named `NAME_model_0`, `NAME_model_1` and so on, as mmCIF unless you asked for `--output_format pdb`. Beside each model sits `confidence_NAME_model_N.json` with that sample's scores, and `plddt_` and `pae_` `.npz` arrays with the per-residue and per-pair numbers behind them. There are no plots and no ranked filenames: to find the best sample you compare the `confidence_score` in the JSON files."
+        },
+        {
+          "example": {
+            "cmd": "ls boltz_results_binder_01/predictions/binder_01/",
+            "out": "binder_01_model_0.cif                 confidence_binder_01_model_0.json\nbinder_01_model_1.cif                 confidence_binder_01_model_1.json\npae_binder_01_model_0.npz             plddt_binder_01_model_0.npz\npae_binder_01_model_1.npz             plddt_binder_01_model_1.npz",
+            "note": "Two diffusion samples, so two models. `boltz_results_binder_01` also holds `msa/` (what the MSA server returned) and `processed/` (Boltz's own working copy of the input)."
+          }
+        },
+        {
+          "flags": [
+            [
+              "confidence_score",
+              "the headline number",
+              "Boltz's overall confidence in the sample, 0 to 1. This is what you sort samples by"
+            ],
+            [
+              "complex_plddt",
+              "predicted local distance difference test",
+              "Mean per-residue confidence, 0 to 1 here (AlphaFold reports the same quantity as 0 to 100). Above 0.9 very high, 0.7 to 0.9 good, below 0.5 likely disordered"
+            ],
+            [
+              "ptm",
+              "predicted TM-score",
+              "Confidence in the overall fold, 0 to 1. Above 0.5 suggests the fold is roughly right"
+            ],
+            [
+              "iptm",
+              "interface pTM",
+              "For complexes only: confidence in how the chains sit together. Above about 0.8 is strong, below 0.6 is doubtful. It is 0 for a single chain"
+            ],
+            [
+              "complex_pde",
+              "predicted distance error",
+              "Expected error in predicted distances, in angstroms, so lower is better. `pae_*.npz` holds the per-residue-pair version"
+            ]
+          ]
+        },
+        {
+          "try": {
+            "text": "Two samples were predicted for binder_01. Read both confidence files and see which sample is the more confident one.",
+            "cwd": "~/fold",
+            "files": {
+              "~/fold/binder_01.fasta": ">A|protein\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
+              "~/fold/boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_0.json": "{\n    \"confidence_score\": 0.8137,\n    \"ptm\": 0.7709,\n    \"iptm\": 0,\n    \"ligand_iptm\": 0,\n    \"protein_iptm\": 0,\n    \"complex_plddt\": 0.8846,\n    \"complex_iplddt\": 0.8756,\n    \"complex_pde\": 1.9241,\n    \"complex_ipde\": 0\n}\n",
+              "~/fold/boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_1.json": "{\n    \"confidence_score\": 0.7412,\n    \"ptm\": 0.6903,\n    \"iptm\": 0,\n    \"ligand_iptm\": 0,\n    \"protein_iptm\": 0,\n    \"complex_plddt\": 0.8458,\n    \"complex_iplddt\": 0.8368,\n    \"complex_pde\": 2.4117,\n    \"complex_ipde\": 0\n}\n"
+            },
+            "machines": {
+              "cluster": {
+                "cwd": "~/fold",
+                "files": {
+                  "~/fold/binder_01.fasta": ">A|protein\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
+                  "~/fold/boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_0.json": "{\n    \"confidence_score\": 0.8137,\n    \"ptm\": 0.7709,\n    \"iptm\": 0,\n    \"ligand_iptm\": 0,\n    \"protein_iptm\": 0,\n    \"complex_plddt\": 0.8846,\n    \"complex_iplddt\": 0.8756,\n    \"complex_pde\": 1.9241,\n    \"complex_ipde\": 0\n}\n",
+                  "~/fold/boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_1.json": "{\n    \"confidence_score\": 0.7412,\n    \"ptm\": 0.6903,\n    \"iptm\": 0,\n    \"ligand_iptm\": 0,\n    \"protein_iptm\": 0,\n    \"complex_plddt\": 0.8458,\n    \"complex_iplddt\": 0.8368,\n    \"complex_pde\": 2.4117,\n    \"complex_ipde\": 0\n}\n"
+                }
+              }
+            },
+            "check": {
+              "ran": "cat",
+              "argHas": "confidence_binder_01_model_"
+            },
+            "hint": "cat boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_*.json",
+            "solution": [
+              "cat boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_0.json",
+              "cat boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_1.json"
+            ]
+          }
+        },
+        {
+          "quiz": {
+            "q": "A designed binder with its target gets complex_plddt 0.91 but iptm 0.42. What does that suggest?",
+            "options": [
+              "Great binder",
+              "Both chains fold well, but the predicted binding is unreliable",
+              "The run failed",
+              "The binder is disordered"
+            ],
+            "answer": 1,
+            "why": "A high complex_plddt means each chain's structure is confident. A low iptm means Boltz is not confident about how they sit together."
+          }
+        }
       ]
-     ]
     },
     {
-     "tip": "Test with `--num-models 1 --num-recycle 1` first. If that runs cleanly, run the full prediction in a batch job."
-    },
-    {
-     "quiz": {
-      "q": "You're checking 50 de novo designs quickly. Which options make sense for a first pass?",
-      "options": [
-       "--templates --amber",
-       "--num-models 1 --msa-mode single_sequence",
-       "--num-recycle 48",
-       "No options"
-      ],
-      "answer": 1,
-      "why": "One model and no MSA search is much faster, and de novo designs have no natural relatives for an MSA to find anyway."
-     }
-    }
-   ]
-  },
-  {
-   "id": "reading",
-   "title": "Reading the results: ranks and confidence",
-   "before": "boltz-03-samples",
-   "summary": "Which file is the best model, and how much to trust it.",
-   "blocks": [
-    {
-     "text": "For each query, the results folder holds 5 PDB files named by rank, a scores JSON for each, plots (coverage, PAE, pLDDT), and `log.txt` with the summary. The best model's file contains `rank_001`."
-    },
-    {
-     "example": {
-      "out": "binder_01_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb\nbinder_01_unrelaxed_rank_002_alphafold2_ptm_model_1_seed_000.pdb\nbinder_01_scores_rank_001_alphafold2_ptm_model_3_seed_000.json\nbinder_01_pae.png  binder_01_plddt.png  log.txt",
-      "note": "rank_001 is the most confident model. model_3 says which of the 5 networks made it. unrelaxed means no Amber clean-up."
-     }
-    },
-    {
-     "flags": [
-      [
-       "pLDDT",
-       "predicted local distance difference test",
-       "Per-residue confidence, 0–100. Above 90 very high, 70–90 good, 50–70 low, below 50 likely disordered"
-      ],
-      [
-       "pTM",
-       "predicted TM-score",
-       "Confidence in the overall fold, 0–1. Above 0.5 suggests the fold is roughly right"
-      ],
-      [
-       "ipTM",
-       "interface pTM",
-       "For complexes: confidence in how the chains sit together. Above about 0.8 is strong; below 0.6 is doubtful"
-      ],
-      [
-       "PAE",
-       "predicted aligned error",
-       "Expected position error between pairs of residues, in Å. Low PAE between binder and target means a confident interface"
+      "id": "complexes",
+      "title": "Complexes, folders and batch jobs",
+      "before": "boltz-06-script",
+      "summary": "Fold a binder with its target, fold many designs at once, and run it all as a job.",
+      "blocks": [
+        {
+          "text": "To predict a complex, give each chain its own record in the same FASTA file, with the chain letter and the entity type in the header. Boltz folds all the records in one file together as one structure, and the confidence file then carries a meaningful `iptm` for how the chains sit against each other."
+        },
+        {
+          "example": {
+            "cmd": "cat complex.fasta",
+            "out": ">A|protein\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n>B|protein\nGSHMESGYAQNGDLEDAELDDYSFSCYSQLEVNGSQHSLTCAFEDPDVNTTNLEFEICGALVEVKCLNFRKLQEIYFIETKKFLLIGKSNICVKVGEKSLTCKKIDLTTIVKPEAPFDLSVVYREGANDFVVTFNTSHLQKKYVKVLMHDVAYRQEKDENKWTHVNLSSTKLTLLQRKLQPAAMYEIKVRSIPDHYFKGFWSEWSPSYYFRTPEINNSSGEMD",
+            "note": "Chain A is the binder, chain B the target. Two records in one file means one complex, not two separate folds. Put them in separate files to fold them separately."
+          }
+        },
+        {
+          "text": "For many designs, point Boltz at a folder of FASTA files instead of one file and it works through them, loading the model only once. It leaves a prediction it has already made alone, so a job that ran out of time can simply be resubmitted, and `--override` is how you force a redo."
+        },
+        {
+          "example": {
+            "cmd": "cat fold.sh",
+            "out": "#!/bin/bash\n#SBATCH --job-name=fold\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=03:00:00\n#SBATCH --output=fold-%j.out\n\nmodule load boltz-2\nboltz predict designs/ --out_dir designs_out --use_msa_server --diffusion_samples 3",
+            "note": "A batch job for a folder of designs. If it is killed for memory (State OUT_OF_MEMORY), raise --mem; if it times out, submit it again and the finished ones are skipped."
+          }
+        },
+        {
+          "quiz": {
+            "q": "How do you ask Boltz-2 to fold a binder together with its target?",
+            "options": [
+              "Two separate FASTA files",
+              "Both sequences in one record, joined by a colon",
+              "One FASTA file with a record per chain, headers like >A|protein",
+              "Pass --complex"
+            ],
+            "answer": 2,
+            "why": "Boltz reads each record in a file as a chain of the same structure, and the header gives the chain letter and entity type. Separate files are folded separately."
+          }
+        }
       ]
-     ]
-    },
-    {
-     "try": {
-      "text": "Pull the rank_001 line out of the log to see its pLDDT.",
-      "cwd": "~/fold",
-      "files": {
-       "~/fold/binder_01.fasta": ">binder_01\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
-       "~/fold/binder_01_af/log.txt": "2026-10-24 10:12:01,113 Running boltz 2.2.0\n2026-10-24 10:12:44,902 Query 1/1: binder_01 (length 64)\n2026-10-24 10:13:31,442 reranking models by 'plddt' metric\n2026-10-24 10:13:31,443 rank_001_alphafold2_ptm_model_3_seed_000 pLDDT=88.4 pTM=0.771\n2026-10-24 10:13:31,444 rank_002_alphafold2_ptm_model_1_seed_000 pLDDT=86.9 pTM=0.752\n2026-10-24 10:13:31,445 rank_003_alphafold2_ptm_model_5_seed_000 pLDDT=84.0 pTM=0.733\n2026-10-24 10:13:31,446 rank_004_alphafold2_ptm_model_2_seed_000 pLDDT=81.7 pTM=0.705\n2026-10-24 10:13:31,447 rank_005_alphafold2_ptm_model_4_seed_000 pLDDT=79.2 pTM=0.688\n2026-10-24 10:13:32,001 Done\n"
-      },
-      "check": {
-       "ran": "grep",
-       "argHas": "rank_001"
-      },
-      "hint": "grep rank_001 binder_01_af/log.txt",
-      "solution": [
-       "grep rank_001 binder_01_af/log.txt"
-      ]
-     }
-    },
-    {
-     "quiz": {
-      "q": "A designed binder with its target gets pLDDT 91 but ipTM 0.42. What does that suggest?",
-      "options": [
-       "Great binder",
-       "Both chains fold well, but the predicted binding is unreliable",
-       "The run failed",
-       "The binder is disordered"
-      ],
-      "answer": 1,
-      "why": "High pLDDT means each chain's structure is confident. Low ipTM means the network isn't confident about how they bind."
-     }
     }
-   ]
-  },
-  {
-   "id": "complexes",
-   "title": "Complexes, folders and batch jobs",
-   "before": "boltz-06-script",
-   "summary": "Fold a binder with its target, fold many designs at once, and run it all as a job.",
-   "blocks": [
-    {
-     "text": "To predict a complex, put the chains in one FASTA record separated by a colon. Boltz-2 then uses the multimer model and reports ipTM."
-    },
-    {
-     "example": {
-      "cmd": "cat complex.fasta",
-      "out": ">binder_01_il7r\nMLEPPKKADEKLDIVLVD...:GSHMESGYAQNGDLEDAELDDYSFSCYSQLEVNGSQHSLTCAFEDPDVNTTNLEFEICGALVEVKCLNFRKLQEIYFIETKKFLLIGKSNICVKVGEKSLTCKKIDLTTIVKPEAPFDLSVVYREGANDFVVTFNTSHLQKKYVKVLMHDVAYRQEKDENKWTHVNLSSTKLTLLQRKLQPAAMYEIKVRSIPDHYFKGFWSEWSPSYYFRTPEINNSSGEMD",
-      "note": "Binder first, a colon, then the target."
-     }
-    },
-    {
-     "text": "Give a folder instead of a file and Boltz-2 folds every .fasta in it, one after another, loading the model only once. It skips queries that already have a `.done.txt` file, so a run that stopped can simply be restarted."
-    },
-    {
-     "example": {
-      "cmd": "cat fold.sh",
-      "out": "#!/bin/bash\n#SBATCH --job-name=fold\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=03:00:00\n#SBATCH --output=fold-%j.out\n\nmodule load boltz-2\nboltz predict designs/ designs_af/",
-      "note": "A batch job for a folder of designs. If it runs out of memory (State OUT_OF_MEMORY), raise --mem; if it times out, rerun it: finished queries are skipped."
-     }
-    },
-    {
-     "quiz": {
-      "q": "How do you write a two-chain complex for Boltz-2?",
-      "options": [
-       "Two separate FASTA files",
-       "Two records in one FASTA file",
-       "Both sequences in one record, joined by :",
-       "Use --complex"
-      ],
-      "answer": 2,
-      "why": "A colon inside one record tells Boltz-2 the chains belong to one complex. Separate records are folded separately."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -311,9 +311,9 @@
       "group": "tools",
       "blurb": "Run the ProteinMPNN scripts, choose chains and temperatures, fix residues, and pick designs.",
       "commands": [
-        "python",
-        "protein_mpnn_run.py",
-        "helper_scripts",
+        "module load proteinmpnn",
+        "proteinmpnn",
+        "proteinmpnn-helper",
         "sbatch"
       ],
       "scenarios": [
