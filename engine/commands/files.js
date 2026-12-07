@@ -220,7 +220,7 @@ export function rm(ctx) {
     }
     if (abs === sh.home || sh.home.startsWith(abs + '/')) {
       node.children = {};
-      ctx.coach('rm-home', 'You just deleted everything in your home folder. On Geiss-01 that would be permanent. Press Restart to bring it back here.');
+      ctx.coach('rm-home', 'You just deleted everything in your home folder. On bgeissgpu-01 that would be permanent. Press Restart to bring it back here.');
       continue;
     }
     try {

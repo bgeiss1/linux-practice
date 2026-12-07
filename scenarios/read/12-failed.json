@@ -40,7 +40,7 @@
         "~/{{project}}/slurm-{{jobid}}.out": {
           "repeat": {
             "n": 60,
-            "before": "Job started on geiss-01\n",
+            "before": "Job started on bgeissgpu-01\n",
             "text": "INFO preprocessing chunk {{n}}\n",
             "insert": {
               "at": "{{pos}}",

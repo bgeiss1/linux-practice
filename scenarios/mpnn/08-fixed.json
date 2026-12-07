@@ -9,7 +9,7 @@
     "title": "Fixing positions",
     "parts": [
       {
-        "code": "python /opt/ProteinMPNN/helper_scripts/make_fixed_positions_dict.py",
+        "code": "proteinmpnn-helper make_fixed_positions_dict",
         "note": "Helper that writes which residues to keep."
       },
       {
@@ -54,9 +54,8 @@
       "cwd": "~/{{project}}",
       "liveJobs": true,
       "modules": [
-        "anaconda"
+        "proteinmpnn"
       ],
-      "conda": "proteinmpnn",
       "files": {
         "~/{{project}}/inputs/{{target}}_complex.pdb": {
           "lib": "pdb:chains A:90,B:54"
@@ -95,11 +94,11 @@
             }
           },
           {
-            "ran": "python",
+            "ran": "proteinmpnn",
             "lineHas": "--fixed_positions_jsonl"
           },
           {
-            "ran": "python",
+            "ran": "proteinmpnn",
             "lineHas": "--chain_id_jsonl"
           }
         ]
@@ -110,8 +109,8 @@
     "`.../assign_fixed_chains.py --input_path=parsed.jsonl --output_path=chains.jsonl --chain_list \"B\"`, then `.../make_fixed_positions_dict.py ... --output_path=fixed.jsonl --chain_list \"B\" --position_list \"1 2 3 4 5\"`, then ProteinMPNN with `--jsonl_path parsed.jsonl --chain_id_jsonl chains.jsonl --fixed_positions_jsonl fixed.jsonl`."
   ],
   "solution": [
-    "python /opt/ProteinMPNN/helper_scripts/assign_fixed_chains.py --input_path=parsed.jsonl --output_path=chains.jsonl --chain_list \"B\"",
-    "python /opt/ProteinMPNN/helper_scripts/make_fixed_positions_dict.py --input_path=parsed.jsonl --output_path=fixed.jsonl --chain_list \"B\" --position_list \"1 2 3 4 5\"",
-    "python /opt/ProteinMPNN/protein_mpnn_run.py --jsonl_path parsed.jsonl --chain_id_jsonl chains.jsonl --fixed_positions_jsonl fixed.jsonl --out_folder outputs --num_seq_per_target 4"
+    "proteinmpnn-helper assign_fixed_chains --input_path=parsed.jsonl --output_path=chains.jsonl --chain_list \"B\"",
+    "proteinmpnn-helper make_fixed_positions_dict --input_path=parsed.jsonl --output_path=fixed.jsonl --chain_list \"B\" --position_list \"1 2 3 4 5\"",
+    "proteinmpnn --jsonl_path parsed.jsonl --chain_id_jsonl chains.jsonl --fixed_positions_jsonl fixed.jsonl --out_folder outputs --num_seq_per_target 4"
   ]
 }

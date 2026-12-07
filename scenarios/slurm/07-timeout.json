@@ -39,11 +39,11 @@
     "cluster": {
       "cwd": "~/{{project}}",
       "files": {
-        "~/{{project}}/fold.sh": "#!/bin/bash\n#SBATCH --job-name=af2_screen\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --time=00:30:00\n#SBATCH --mem=48G\n#SBATCH --output=slurm-%j.out\n\nmodule load alphafold\nrun_alphafold.py --fasta_paths=designs.fasta --output_dir=af2_out --max_template_date=2024-01-01\n",
+        "~/{{project}}/fold.sh": "#!/bin/bash\n#SBATCH --job-name=af2_screen\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=00:30:00\n#SBATCH --mem=48G\n#SBATCH --output=slurm-%j.out\n\nmodule load alphafold\nrun_alphafold.py --fasta_paths=designs.fasta --output_dir=af2_out --max_template_date=2024-01-01\n",
         "~/{{project}}/designs.fasta": {
           "lib": "fasta:designs"
         },
-        "~/{{project}}/slurm-{{jid}}.out": "Running AlphaFold 2.3.2\nPredicting design_001\nPredicting design_002\nslurmstepd: error: *** JOB {{jid}} ON geiss-01 CANCELLED DUE TO TIME LIMIT ***\n"
+        "~/{{project}}/slurm-{{jid}}.out": "Running AlphaFold 2.3.2\nPredicting design_001\nPredicting design_002\nslurmstepd: error: *** JOB {{jid}} ON bgeissgpu-01 CANCELLED DUE TO TIME LIMIT ***\n"
       },
       "jobs": [
         {
@@ -88,7 +88,7 @@
     "cat slurm-{{jid}}.out",
     {
       "nano": "fold.sh",
-      "text": "#!/bin/bash\n#SBATCH --job-name=af2_screen\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --time=04:00:00\n#SBATCH --mem=48G\n#SBATCH --output=slurm-%j.out\n\nmodule load alphafold\nrun_alphafold.py --fasta_paths=designs.fasta --output_dir=af2_out --max_template_date=2024-01-01\n"
+      "text": "#!/bin/bash\n#SBATCH --job-name=af2_screen\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=04:00:00\n#SBATCH --mem=48G\n#SBATCH --output=slurm-%j.out\n\nmodule load alphafold\nrun_alphafold.py --fasta_paths=designs.fasta --output_dir=af2_out --max_template_date=2024-01-01\n"
     },
     "sbatch fold.sh",
     "squeue --me",

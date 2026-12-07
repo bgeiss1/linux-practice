@@ -1,7 +1,7 @@
 // Environment and job commands: module, conda, sbatch, squeue, scancel,
 // sacct, seff, sinfo, srun, nvidia-smi.
 
-import { MODULES, CONDA_ENVS, NODE, PARTITIONS, defaultMemGB } from '../cluster.js';
+import { MODULES, NODE, PARTITIONS, defaultMemGB } from '../cluster.js';
 import { basename } from '../vfs.js';
 import { parseArgs, missingTip } from './util.js';
 
@@ -96,52 +96,6 @@ export function module(ctx) {
   }
 }
 
-// ---------- conda ----------
-
-export function conda(ctx) {
-  const { cluster } = ctx.sh;
-  if (!cluster.modules.includes('anaconda')) {
-    ctx.err('bash: conda: command not found\n');
-    ctx.coach('conda-module', 'The `conda` command appears only after its module is loaded. Try `module load anaconda`.');
-    return 127;
-  }
-  const [sub, ...rest] = ctx.args;
-  if ((sub === 'env' && rest[0] === 'list') || (sub === 'info' && rest.includes('--envs'))) {
-    ctx.out('# conda environments:\n#\n');
-    for (const name of Object.keys(CONDA_ENVS)) {
-      const active = (cluster.condaEnv ?? 'base') === name ? '*' : ' ';
-      const path = name === 'base' ? '/opt/conda' : `/opt/conda/envs/${name}`;
-      ctx.out(`${name.padEnd(22)}${active}  ${path}\n`);
-    }
-    ctx.out('\n');
-    return 0;
-  }
-  if (sub === 'activate') {
-    const name = rest[0] ?? 'base';
-    if (!(name in CONDA_ENVS)) {
-      ctx.err(`\nEnvironmentNameNotFound: Could not find conda environment: ${name}\nYou can list all discoverable environments with \`conda info --envs\`.\n\n`);
-      return 1;
-    }
-    cluster.condaEnv = name;
-    return 0;
-  }
-  if (sub === 'deactivate') {
-    cluster.condaEnv = cluster.condaEnv && cluster.condaEnv !== 'base' ? 'base' : null;
-    return 0;
-  }
-  if (sub === 'list') {
-    ctx.out(`# packages in environment at /opt/conda/envs/${cluster.condaEnv ?? 'base'}:\n#\npython                    3.11.9\nnumpy                     1.26.4\ntorch                     2.5.1\n`);
-    return 0;
-  }
-  if (sub === 'create' || sub === 'install') {
-    ctx.out('(practice site: the course environments are already built, so conda create and conda install are turned off.)\n', 'dim');
-    ctx.coach('conda-create', 'On Geiss-01 the course environments are already built. Use `conda env list` to see them.');
-    return 1;
-  }
-  ctx.out('usage: conda [env list | activate NAME | deactivate | list]\n');
-  return sub ? 1 : 0;
-}
-
 // ---------- Slurm ----------
 
 function parseTime(s) {
@@ -167,6 +121,7 @@ function parseMem(s) {
 }
 
 function fmtTime(min) {
+  if (!Number.isFinite(min)) return 'infinite';
   const d = Math.floor(min / 1440);
   const h = Math.floor((min % 1440) / 60);
   const m = Math.floor(min % 60);
@@ -224,7 +179,7 @@ function submit(ctx, opts, { scriptPath, scriptText, command }) {
   const { sh } = ctx;
   const { cluster } = sh;
   const name = opts['job-name'] ?? (scriptPath ? basename(scriptPath) : 'wrap');
-  const partition = opts.partition ?? 'gpu';
+  const partition = opts.partition ?? Object.keys(PARTITIONS).find((n) => PARTITIONS[n].default) ?? Object.keys(PARTITIONS)[0];
   const gpus = gpusFrom(opts);
   const memGB = parseMem(opts.mem) ?? defaultMemGB(gpus);
   const timeMin = parseTime(opts.time) ?? 60;
@@ -273,7 +228,7 @@ function submit(ctx, opts, { scriptPath, scriptText, command }) {
         cwd,
         memUsedGB: rule.memUsedGB ?? Math.min(memGB, 3.2),
         dependency: opts.dependency ?? null,
-        reason: timeMin > PARTITIONS[partition].limitMin ? 'PartitionTimeLimit' : null,
+        reason: timeMin > (PARTITIONS[partition]?.limitMin ?? Infinity) ? 'PartitionTimeLimit' : null,
         live,
         script: live ? scriptText ?? `#!/bin/bash\n${command}\n` : null,
         env: live ? env : null,
@@ -337,7 +292,7 @@ export function sbatch(ctx) {
   const err = validate(opts);
   if (err) {
     ctx.err(err + '\n');
-    ctx.coach('sbatch-invalid', `Geiss-01 has ${NODE.gpus} GPUs and about ${NODE.memGB} GB of memory, of which jobs can use ${NODE.jobMemGB} GB. A job can't ask for more than that.`);
+    ctx.coach('sbatch-invalid', `bgeissgpu-01 has ${NODE.gpus} GPUs and about ${NODE.memGB} GB of memory, of which jobs can use ${NODE.jobMemGB} GB. A job can't ask for more than that.`);
     return 1;
   }
   const { base } = submit(ctx, opts, { scriptPath: abs, scriptText });
@@ -489,7 +444,7 @@ export function sinfo(ctx) {
     N: ['NODELIST', () => NODE.name],
     G: ['GRES', () => `gpu:rtx_pro_6000:${NODE.gpus}`],
     c: ['CPUS', () => String(NODE.cpus)],
-    m: ['MEMORY', () => String(NODE.memGB * 1000)],
+    m: ['MEMORY', () => String(NODE.memMB)],
   };
   const render = (get) => format.replace(/%(\.?)(\d*)([A-Za-z])/g, (m, right, width, f) => {
     const v = FIELDS[f] ? get(FIELDS[f]) : '';
@@ -511,17 +466,27 @@ export function nvidiaSmi(ctx) {
     ctx.coach('smi-none', 'Your session has no GPUs. Ask for one with `--gres=gpu:1` when you start `srun`.');
     return 6;
   }
+  // Real layout from bgeissgpu-01: three lines per GPU, 89 columns wide.
+  const BUS = ['06', '07', '65', '66', '84', '85', 'E4', 'E5'];
+  const top = '+' + '-'.repeat(89) + '+';
+  const split = (ch) => (ch === '=' ? '|' : '+') + ch.repeat(41) + '+' + ch.repeat(24) + '+' + ch.repeat(22) + (ch === '=' ? '|' : '+');
+  const line = (text) => '| ' + text.padEnd(88) + '|';
   const row = (a, b, c) => `| ${a.padEnd(39)} | ${b.padStart(22)} | ${c.padStart(20)} |`;
-  const rule = (ch, joint) => joint + ch.repeat(41) + joint.replace('|', '+') + ch.repeat(24) + '+' + ch.repeat(22) + joint;
+  // The driver truncates the GPU name to 22 characters.
+  const shortName = NODE.gpuModel.length > 27 ? NODE.gpuModel.slice(0, 24) + '...' : NODE.gpuModel;
   const rows = [];
   for (let i = 0; i < count; i++) {
     const busy = session ? null : owners[i];
     const mem = busy ? 41000 + i * 1373 : 0;
     const util = busy ? 87 - i * 3 : 0;
-    rows.push(row(`${String(i).padStart(3)}  ${NODE.gpuModel}`, `${mem}MiB / ${NODE.gpuMemMiB}MiB`, `${util}%     Default`));
+    const temp = busy ? 46 + (i % 3) : 23 + (i % 3);
+    const perf = busy ? 'P0' : 'P8';
+    const watt = busy ? 210 + i * 7 : 32 + (i % 4);
+    rows.push(row(`${String(i).padStart(3)}  ${shortName}`.padEnd(36) + 'Off', `00000000:${BUS[i % 8]}:00.0 Off`, '0'));
+    rows.push(row(`N/A   ${temp}C    ${perf}` .padEnd(26) + `${String(watt).padStart(4)}W /  600W`, `${mem}MiB /  ${NODE.gpuMemMiB}MiB`, `${util}%      Default`));
+    rows.push(row('', '', 'Disabled'));
+    rows.push(split('-'));
   }
-  const top = '+' + '-'.repeat(89) + '+';
-  const line = (text) => '| ' + text.padEnd(88) + '|';
   const procs = [];
   for (let i = 0; i < count; i++) {
     const busy = session ? null : owners[i];
@@ -530,12 +495,13 @@ export function nvidiaSmi(ctx) {
   ctx.out(
     [
       top,
-      line('NVIDIA-SMI 570.86.15        Driver Version: 570.86.15        CUDA Version: 12.8'),
-      rule('-', '|'),
-      row('GPU  Name', 'Memory-Usage', 'GPU-Util  Compute M.'),
-      rule('=', '|'),
+      line('NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5'),
+      split('-'),
+      row('GPU  Name                 Persistence-M', 'Bus-Id          Disp.A', 'Volatile Uncorr. ECC'),
+      row('Fan  Temp   Perf          Pwr:Usage/Cap', 'Memory-Usage', 'GPU-Util  Compute M.'),
+      row('', '', 'MIG M.'),
+      split('='),
       ...rows,
-      top,
       '',
       top,
       line('Processes:'),
@@ -546,7 +512,7 @@ export function nvidiaSmi(ctx) {
       top,
     ].join('\n') + '\n',
   );
-  if (!session && user) ctx.coach('smi-host', 'This shows every GPU on Geiss-01, including ones other students are using. Ask Slurm for your own with `srun --gres=gpu:1 --pty bash`.');
+  if (!session && user) ctx.coach('smi-host', 'This shows every GPU on bgeissgpu-01, including ones other students are using. Ask Slurm for your own with `srun --gres=gpu:1 --pty bash`.');
   return 0;
 }
 

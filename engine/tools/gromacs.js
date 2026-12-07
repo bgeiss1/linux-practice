@@ -125,7 +125,7 @@ function topologyText({ source, ff, water, atoms, charge, chain = 'A', seq, mole
   return `;
 ;	File 'topol.top' was generated
 ;	By user: student (5012)
-;	On host: geiss-01
+;	On host: bgeissgpu-01
 ;	At date: Sat Oct 24 15:00:00 2026
 ;
 ;	This is a standalone topology file

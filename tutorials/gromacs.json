@@ -11,7 +11,7 @@
           "text": "Structure prediction gives you one static picture. Molecular dynamics (MD) simulates motion: it computes the force on every atom from a force field (a set of equations and parameters for bonds, angles, charges and contacts), moves each atom a tiny step (2 femtoseconds), and repeats millions of times. Watching a designed protein in water for 100 nanoseconds shows whether it stays folded, whether a binding loop flops around, and more."
         },
         {
-          "text": "GROMACS is a fast, widely used MD program. Everything goes through one command, `gmx`, followed by a subcommand: `gmx pdb2gmx`, `gmx solvate`, `gmx mdrun`, and so on. On Geiss-01 it's a module."
+          "text": "GROMACS is a fast, widely used MD program. Everything goes through one command, `gmx`, followed by a subcommand: `gmx pdb2gmx`, `gmx solvate`, `gmx mdrun`, and so on. On bgeissgpu-01 it's a module."
         },
         {
           "flags": [
@@ -216,7 +216,7 @@
         {
           "example": {
             "cmd": "cat md.sh",
-            "out": "#!/bin/bash\n#SBATCH --job-name=md\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=8G\n#SBATCH --time=1-00:00:00\n\nmodule load gromacs\ngmx mdrun -deffnm md -nb gpu -cpi md.cpt",
+            "out": "#!/bin/bash\n#SBATCH --job-name=md\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=8G\n#SBATCH --time=1-00:00:00\n\nmodule load gromacs\ngmx mdrun -deffnm md -nb gpu -cpi md.cpt",
             "note": "-cpi continues from md.cpt if it exists and starts fresh if not, so the same script can be resubmitted after a TIMEOUT."
           }
         },

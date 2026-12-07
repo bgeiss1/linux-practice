@@ -1,0 +1,120 @@
+{
+  "id": "boltz-02-first-fold",
+  "track": "boltz",
+  "order": 2,
+  "tier": 1,
+  "title": "Your first prediction",
+  "story": "Predict the structure of {{seq.0}}.fasta and put the results in {{out}}. Boltz-2 needs a GPU, and on bgeissgpu-01 you only get a GPU through a batch job, so submit it with sbatch rather than running it at the prompt. Wait for it to finish.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ],
+    "out": [
+      "boltz_out"
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/{{seq.0}}.fasta": ">A|protein\n{{seq.1}}\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Submit a job that predicts {{seq.0}}.fasta into {{out}}",
+      "check": {
+        "all": [
+          {
+            "ran": "sbatch"
+          },
+          {
+            "jobSubmitted": {
+              "gpus": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Wait until the structure is written",
+      "check": {
+        "isFile": "~/{{project}}/{{out}}/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json"
+      }
+    }
+  ],
+  "hints": [
+    "Everything happens inside one `sbatch --wrap=\"...\"`, with the module load and the boltz command joined by `&&`.",
+    "`sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir {{out}} --use_msa_server\"`",
+    "Then `squeue --me` until it disappears, and look in {{out}}/boltz_results_{{seq.0}}/predictions/{{seq.0}}/."
+  ],
+  "solution": [
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir {{out}} --use_msa_server\"",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me"
+  ],
+  "lesson": {
+    "title": "Submitting a prediction",
+    "intro": "One command. sbatch asks Slurm for the GPU, and --wrap is the work you want done on it.",
+    "parts": [
+      {
+        "code": "sbatch",
+        "note": "Hand the job to Slurm. It runs when a GPU is free, and you get your prompt back straight away."
+      },
+      {
+        "code": "--gres=gpu:1",
+        "note": "Ask for one GPU. Without this your job runs on the CPU, where Boltz-2 would take hours."
+      },
+      {
+        "code": "--mem=32G",
+        "note": "Memory for the model and the sequence search. The default is 16 GB per GPU, which is tight for anything large."
+      },
+      {
+        "code": "--wrap=\"...\"",
+        "note": "The commands to run in the job, in quotes. For a real pipeline you would put these in a script instead."
+      },
+      {
+        "code": "boltz predict {{seq.0}}.fasta --out_dir {{out}} --use_msa_server",
+        "note": "The prediction itself. --use_msa_server asks the ColabFold MMseqs2 server for an alignment, because bgeissgpu-01 has no sequence databases of its own."
+      }
+    ],
+    "why": "Boltz-2 fetches an alignment, then runs the diffusion model and writes one structure plus a confidence file per sample.",
+    "without": "Without --use_msa_server Boltz stops and says the MSA is missing. Without --gres=gpu:1 it never sees a GPU."
+  }
+}

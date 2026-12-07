@@ -24,19 +24,19 @@
     {
       "text": "Type the full path of the main script",
       "check": {
-        "answer": "/opt/ProteinMPNN/protein_mpnn_run.py"
+        "answer": "proteinmpnn"
       }
     }
   ],
   "hints": [
     "`ls /opt/ProteinMPNN` lists what's in the repository.",
     "The main script is protein_mpnn_run.py. Its full path starts with /opt/ProteinMPNN/.",
-    "Type `/opt/ProteinMPNN/protein_mpnn_run.py`."
+    "Type `proteinmpnn`."
   ],
   "solution": [
     "ls /opt/ProteinMPNN",
     {
-      "answer": "/opt/ProteinMPNN/protein_mpnn_run.py"
+      "answer": "proteinmpnn"
     }
   ]
 }

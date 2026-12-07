@@ -75,12 +75,11 @@ test('rm protects / and rm -r removes folders', () => {
   assert.equal(sh.vfs.get('/home/student/proj'), null);
 });
 
-test('conda needs its module; jobs move through the queue', () => {
+test('there is no conda; jobs move through the queue', () => {
   const sh = shell();
   assert.match(errors(sh.run('conda activate proteinmpnn')), /command not found/);
-  sh.run('module load anaconda');
-  sh.run('conda activate proteinmpnn');
-  assert.equal(sh.cluster.condaEnv, 'proteinmpnn');
+  sh.run('module load proteinmpnn');
+  assert.ok(sh.cluster.modules.includes('proteinmpnn'));
   sh.run('cd proj');
   assert.equal(text(sh.run('sbatch run.sh')).trim(), `Submitted batch job ${sh.cluster.nextJobId - 1}`);
   assert.match(text(sh.run('squeue --me')), / PD /);
@@ -88,7 +87,7 @@ test('conda needs its module; jobs move through the queue', () => {
   assert.match(text(sh.run('sacct')), /COMPLETED/);
 });
 
-test('jobs asking for more than Geiss-01 has are rejected', () => {
+test('jobs asking for more than bgeissgpu-01 has are rejected', () => {
   const sh = shell();
   sh.vfs.writeFile('/home/student/big.sh', '#!/bin/bash\n#SBATCH --gres=gpu:9\n');
   assert.match(errors(sh.run('sbatch big.sh')), /Requested node configuration is not available/);
@@ -157,40 +156,33 @@ test('nano opens an editor and saving writes the file', () => {
   assert.equal(sh.vfs.readFile('/home/student/notes.txt'), 'hello\n');
 });
 
-test('ProteinMPNN needs its environment and runs on a CPU', () => {
+test('ProteinMPNN needs its module and runs on a CPU', () => {
   const sh = shell();
   sh.vfs.writeFile('/home/student/proj/inputs/c.pdb', fromLibrary('pdb:chains A:30,B:20'));
   sh.run('cd proj');
-  const mpnn = 'python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/c.pdb --out_folder out --num_seq_per_target 3 --pdb_path_chains B --seed 5';
-  assert.match(errors(sh.run('protein_mpnn_run.py --pdb_path inputs/c.pdb --out_folder out')), /command not found/);
-  assert.match(errors(sh.run(mpnn)), /python: command not found/);
-  sh.run('module load anaconda');
-  assert.match(errors(sh.run(mpnn)), /No module named 'torch'/);
-  sh.run('conda activate proteinmpnn');
-  assert.match(errors(sh.run('python protein_mpnn_run.py --pdb_path inputs/c.pdb --out_folder out')), /can't open file/);
+  const mpnn = 'proteinmpnn --pdb_path inputs/c.pdb --out_folder out --num_seq_per_target 3 --pdb_path_chains B --seed 5';
+  assert.match(errors(sh.run(mpnn)), /command not found/);
+  sh.run('module load proteinmpnn');
   assert.equal(errors(sh.run(mpnn)), '');
   const fa = sh.vfs.readFile('/home/student/proj/out/seqs/c.fa');
   assert.match(fa, /fixed_chains=\['A'\], designed_chains=\['B'\]/);
   assert.match(fa, /sample=3, score=/);
-  assert.match(errors(sh.run('python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/c.pdb --out_folder out --pdb_path_chains C')), /seq_chain_C/);
+  assert.match(errors(sh.run('proteinmpnn --pdb_path inputs/c.pdb --out_folder out --pdb_path_chains C')), /seq_chain_C/);
 });
 
 test('GPU tools need a GPU and enough memory from Slurm', () => {
   const sh = shell();
-  sh.vfs.writeFile('/home/student/proj/a.fasta', '>binder\nMSEELLKKAEELIKRAKELGDPELVKRAL\n');
+  sh.vfs.writeFile('/home/student/proj/a.fasta', '>A|protein\nMSEELLKKAEELIKRAKELGDPELVKRAL\n');
   sh.run('cd proj');
-  sh.run('module load colabfold');
-  assert.match(text(sh.run('colabfold_batch a.fasta out')), /no GPU detected/);
-  sh.run('srun --gres=gpu:1 --mem=4G --pty bash');
-  assert.match(errors(sh.run('colabfold_batch a.fasta out')), /Killed/); // 4 GB isn't enough
-  sh.run('exit');
-  sh.run('srun --gres=gpu:1 --pty bash'); // the default, 16 GB per GPU, is
-  sh.run('colabfold_batch a.fasta out');
-  assert.ok(sh.vfs.get('/home/student/proj/out/binder.done.txt'));
-  assert.match(sh.vfs.readFile('/home/student/proj/out/log.txt'), /rank_001_alphafold2_ptm_model_\d_seed_000 pLDDT=/);
+  sh.run('module load boltz-2');
+  assert.match(errors(sh.run('boltz predict a.fasta --out_dir out --use_msa_server')), /GPU available: False/);
+  sh.run('srun --gres=gpu:1 --pty bash');
+  assert.match(errors(sh.run('boltz predict a.fasta --out_dir out')), /Missing MSA/);
+  sh.run('boltz predict a.fasta --out_dir out --use_msa_server');
+  assert.ok(sh.vfs.get('/home/student/proj/out/boltz_results_a/predictions/a/confidence_a_model_0.json'));
 });
 
-test('Geiss-01 has 190 GB, 174 GB of it for jobs, and 16 GB per GPU by default', () => {
+test('bgeissgpu-01 has 188 GB, 174 GB of it for jobs, and 16 GB per GPU by default', () => {
   const sh = shell();
   sh.run('srun --gres=gpu:2 --pty bash');
   assert.equal(sh.cluster.interactive.memGB, 32);
@@ -202,7 +194,7 @@ test('Geiss-01 has 190 GB, 174 GB of it for jobs, and 16 GB per GPU by default',
   sh.run('srun --gres=gpu:1 --mem=174G --pty bash');
   assert.equal(sh.cluster.interactive.memGB, 174);
   sh.run('exit');
-  assert.match(text(sh.run('sinfo -o "%m"')), /190000/);
+  assert.match(text(sh.run('sinfo -o "%m"')), /193106/); // what the real node reports
 });
 
 test('chai-lab needs Chai-1 headers and an empty output folder', () => {
@@ -210,8 +202,7 @@ test('chai-lab needs Chai-1 headers and an empty output folder', () => {
   sh.vfs.writeFile('/home/student/proj/x.fasta', '>binder\nMSEELLKK\n');
   sh.run('cd proj');
   assert.match(errors(sh.run('chai-lab fold x.fasta out')), /command not found/);
-  sh.run('module load anaconda');
-  sh.run('conda activate chai');
+  sh.run('module load chai-1');
   sh.run('srun --gres=gpu:1 --mem=32G --pty bash');
   assert.match(errors(sh.run('chai-lab fold x.fasta out')), /Could not parse FASTA header/);
   sh.vfs.writeFile('/home/student/proj/x.fasta', '>protein|name=binder\nMSEELLKK\n');
@@ -247,25 +238,25 @@ test('GROMACS checks atom counts and charge like the real grompp', () => {
 test('live batch jobs run their script with what they asked for', () => {
   const sh = shell();
   sh.cluster.liveJobs = true;
-  sh.vfs.writeFile('/home/student/proj/a.fasta', '>binder\nMSEELLKKAEELIKRAKELGDPELVKRAL\n');
-  sh.vfs.writeFile('/home/student/proj/fold.sh', '#!/bin/bash\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\nmodule load colabfold\ncolabfold_batch a.fasta out\necho "job $SLURM_JOB_ID done"\n');
+  sh.vfs.writeFile('/home/student/proj/a.fasta', '>A|protein\nMSEELLKKAEELIKRAKELGDPELVKRAL\n');
+  sh.vfs.writeFile('/home/student/proj/fold.sh', '#!/bin/bash\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\nmodule load boltz-2\nboltz predict a.fasta --out_dir out --use_msa_server\necho "job $SLURM_JOB_ID done"\n');
   sh.run('cd proj');
   sh.run('sbatch fold.sh');
   sh.run('sbatch --mem=2G fold.sh');
-  sh.run('sbatch --gres=gpu:0 --wrap="module load colabfold; colabfold_batch a.fasta out2"');
+  sh.run('sbatch --gres=gpu:0 --wrap="module load boltz-2; boltz predict a.fasta --out_dir out2 --use_msa_server"');
   for (let i = 0; i < 6; i++) sh.run('squeue --me');
   const [ok, oom, cpu] = sh.cluster.jobs.filter((j) => j.user === 'student');
   assert.equal(ok.state, 'CD');
-  assert.match(sh.vfs.readFile(`/home/student/proj/slurm-${ok.id}.out`), new RegExp(`Done\\njob ${ok.id} done`));
-  assert.ok(sh.vfs.get('/home/student/proj/out/binder.done.txt'));
+  assert.match(sh.vfs.readFile(`/home/student/proj/slurm-${ok.id}.out`), new RegExp(`Number of failed examples: 0[\\s\\S]*job ${ok.id} done`));
+  assert.ok(sh.vfs.get('/home/student/proj/out/boltz_results_a/predictions/a/confidence_a_model_0.json'));
   assert.equal(oom.state, 'OOM');
   assert.equal(cpu.state, 'F');
   assert.equal(cpu.name, 'wrap');
-  assert.ok(!sh.events.some((e) => e.cmd === 'colabfold_batch'), 'job commands are not the student\'s');
+  assert.ok(!sh.events.some((e) => e.cmd === 'boltz'), 'job commands are not the student\'s');
   assert.equal(sh.cluster.modules.length, 0, 'the job\'s module load stays in the job');
 });
 
-test('Rosetta and AlphaFold come from modules', () => {
+test('Rosetta comes from a module', () => {
   const sh = shell();
   sh.run('cd proj');
   assert.match(errors(sh.run('relax.linuxgccrelease -s inputs/a.pdb')), /command not found/);
@@ -274,19 +265,19 @@ test('Rosetta and AlphaFold come from modules', () => {
   assert.ok(sh.vfs.get('/home/student/proj/a_0001.pdb'));
 });
 
-test('scp copies between the laptop and Geiss-01', () => {
+test('scp copies between the laptop and bgeissgpu-01', () => {
   const server = shell();
   const laptop = new Shell({ kind: 'laptop', host: 'laptop', home: '/Users/student' });
   laptop.vfs.mkdir('/Users/student/Downloads', { parents: true });
-  laptop.remotes['geiss-01'] = server;
-  laptop.run('scp student@geiss-01:~/proj/inputs/a.pdb ~/Downloads/');
+  laptop.remotes['bgeissgpu-01'] = server;
+  laptop.run('scp student@bgeissgpu-01:~/proj/inputs/a.pdb ~/Downloads/');
   assert.ok(laptop.vfs.get('/Users/student/Downloads/a.pdb'));
-  assert.match(errors(laptop.run('scp student@geiss-01:proj ~/Downloads/')), /not a regular file/);
-  laptop.run('scp -r student@geiss-01:proj ~/Downloads/');
+  assert.match(errors(laptop.run('scp student@bgeissgpu-01:proj ~/Downloads/')), /not a regular file/);
+  laptop.run('scp -r student@bgeissgpu-01:proj ~/Downloads/');
   assert.ok(laptop.vfs.get('/Users/student/Downloads/proj/inputs/b.pdb'));
-  laptop.run('scp ~/Downloads/a.pdb geiss-01:copy.pdb');
+  laptop.run('scp ~/Downloads/a.pdb bgeissgpu-01:copy.pdb');
   assert.ok(server.vfs.get('/home/student/copy.pdb'));
-  assert.match(errors(laptop.run('scp bob@geiss-01:x .')), /Permission denied/);
+  assert.match(errors(laptop.run('scp bob@bgeissgpu-01:x .')), /Permission denied/);
   assert.match(errors(server.run('scp a.pdb laptop:')), /Connection refused/);
   assert.match(errors(laptop.run('sbatch run.sh')), /command not found/);
 });

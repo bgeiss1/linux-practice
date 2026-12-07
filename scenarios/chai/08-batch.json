@@ -82,12 +82,12 @@
     }
   ],
   "hints": [
-    "Start with `#!/bin/bash`, then `#SBATCH` lines for --job-name=chai, --gres=gpu:1, --mem=32G and --time=01:00:00. Then `module load anaconda`, `conda activate chai`, and the `chai-lab fold --use-msa-server ...` line."
+    "Start with `#!/bin/bash`, then `#SBATCH` lines for --job-name=chai, --gres=gpu:1, --mem=32G and --time=01:00:00. Then `module load chai-1`, and the `chai-lab fold --use-msa-server ...` line."
   ],
   "solution": [
     {
       "nano": "chai.sh",
-      "text": "#!/bin/bash\n#SBATCH --job-name=chai\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=01:00:00\n#SBATCH --output=chai-%j.out\n\nmodule load anaconda\nconda activate chai\nchai-lab fold --use-msa-server {{seq.0}}.fasta {{seq.0}}_batch\n"
+      "text": "#!/bin/bash\n#SBATCH --job-name=chai\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=01:00:00\n#SBATCH --output=chai-%j.out\n\nmodule load chai-1\nchai-lab fold --use-msa-server {{seq.0}}.fasta {{seq.0}}_batch\n"
     },
     "sbatch chai.sh",
     "squeue --me",

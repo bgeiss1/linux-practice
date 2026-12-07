@@ -1,0 +1,82 @@
+{
+  "id": "boltz-04-confidence",
+  "track": "boltz",
+  "order": 4,
+  "tier": 2,
+  "title": "How confident is it?",
+  "story": "A prediction without a confidence number is not worth much. Read the confidence file Boltz-2 wrote for {{seq.0}} and say what the complex pLDDT was.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/{{seq.0}}.fasta": ">A|protein\n{{seq.1}}\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Produce a prediction for {{seq.0}}.fasta",
+      "check": {
+        "isFile": "~/{{project}}/out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json"
+      }
+    },
+    {
+      "text": "Read the confidence file",
+      "check": {
+        "ran": "cat",
+        "lineHas": "confidence_{{seq.0}}_model_0.json"
+      }
+    }
+  ],
+  "hints": [
+    "Submit the prediction first, the same way as before.",
+    "`cat out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json`",
+    "complex_plddt runs from 0 to 1 here, not 0 to 100. Above about 0.8 is a confident fold; ptm and iptm describe the shape of the whole thing."
+  ],
+  "solution": [
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server\"",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "cat out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json"
+  ]
+}

@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Step into your project",
-  "story": "Welcome to Geiss-01. You land in your home folder. Your design project lives in a folder called {{project}}.",
+  "story": "Welcome to bgeissgpu-01. You land in your home folder. Your design project lives in a folder called {{project}}.",
   "vars": {
     "project": [
       "binder_design",

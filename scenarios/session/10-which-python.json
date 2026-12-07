@@ -4,11 +4,11 @@
   "order": 10,
   "tier": 3,
   "title": "Which Python is this?",
-  "story": "Each conda environment has its own Python with its own packages. Switch on the {{env}} environment, then find the full path of the `python` you'd now run and type it in the answer box.",
+  "story": "bgeissgpu-01 runs Ubuntu, where the system Python is `python3` and plain `python` does not exist at all. A module brings its own Python along. Load {{env}}, then find out which python3 you are getting.",
   "vars": {
     "env": [
       "proteinmpnn",
-      "chai",
+      "chai-1",
       "rfd4"
     ]
   },
@@ -20,27 +20,26 @@
   },
   "tasks": [
     {
-      "text": "Activate {{env}}",
+      "text": "Load {{env}}",
       "check": {
-        "condaEnv": "{{env}}"
+        "moduleLoaded": "{{env}}"
       }
     },
     {
       "text": "Type the full path of python",
       "check": {
-        "answer": "/opt/conda/envs/{{env}}/bin/python"
+        "answer": "/opt/apps/envs/{{env}}/bin/python3"
       }
     }
   ],
   "hints": [
-    "`module load anaconda`, `conda activate {{env}}`, then `which python`."
+    "`module load {{env}}`, then `which python`."
   ],
   "solution": [
-    "module load anaconda",
-    "conda activate {{env}}",
+    "module load {{env}}",
     "which python",
     {
-      "answer": "/opt/conda/envs/{{env}}/bin/python"
+      "answer": "/opt/apps/envs/{{env}}/bin/python3"
     }
   ]
 }

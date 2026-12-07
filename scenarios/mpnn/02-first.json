@@ -4,17 +4,13 @@
   "order": 2,
   "tier": 1,
   "title": "Design your first sequence",
-  "story": "ProteinMPNN reads a backbone and designs sequences that should fold into it. Design one sequence for inputs/{{target}}.pdb, writing results to outputs. ProteinMPNN needs the proteinmpnn conda environment. A small run like this is fine without a GPU.",
+  "story": "ProteinMPNN reads a backbone and designs sequences that should fold into it. Design one sequence for inputs/{{target}}.pdb, writing results to outputs. ProteinMPNN comes from the proteinmpnn module. A small run like this is fine without a GPU.",
   "lesson": {
     "title": "Running ProteinMPNN",
     "parts": [
       {
-        "code": "python",
-        "note": "Run a Python script with the python of the active environment (proteinmpnn), which has PyTorch installed."
-      },
-      {
-        "code": "/opt/ProteinMPNN/protein_mpnn_run.py",
-        "note": "The script, by its full path, since it isn't on your PATH."
+        "code": "proteinmpnn",
+        "note": "The command the proteinmpnn module puts on your PATH. It wraps protein_mpnn_run.py, so every flag below is the one from the ProteinMPNN documentation."
       },
       {
         "code": "--pdb_path inputs/{{target}}.pdb",
@@ -26,7 +22,7 @@
       }
     ],
     "why": "ProteinMPNN is small and fast, so one structure takes seconds even on a CPU. Hundreds of structures belong in a Slurm job.",
-    "without": "With the base environment or none, Python can't find PyTorch: \"No module named 'torch'\"."
+    "without": "Without `module load proteinmpnn` the shell just says `proteinmpnn: command not found`."
   },
   "vars": {
     "project": [
@@ -61,7 +57,7 @@
     {
       "text": "Activate the proteinmpnn environment",
       "check": {
-        "condaEnv": "proteinmpnn"
+        "moduleLoaded": "proteinmpnn"
       }
     },
     {
@@ -72,13 +68,12 @@
     }
   ],
   "hints": [
-    "`module load anaconda`, then `conda activate proteinmpnn`.",
-    "`python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/{{target}}.pdb --out_folder outputs`",
+    "`module load proteinmpnn`.",
+    "`proteinmpnn --pdb_path inputs/{{target}}.pdb --out_folder outputs`",
     "Then `cat outputs/seqs/{{target}}.fa` to see the result. The first record is the original sequence."
   ],
   "solution": [
-    "module load anaconda",
-    "conda activate proteinmpnn",
-    "python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/{{target}}.pdb --out_folder outputs"
+    "module load proteinmpnn",
+    "proteinmpnn --pdb_path inputs/{{target}}.pdb --out_folder outputs"
   ]
 }

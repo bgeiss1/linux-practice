@@ -165,7 +165,7 @@ function renderHome() {
     <section class="home">
       <div class="intro">
         <h1>Practice the command line without breaking anything</h1>
-        <p class="lede">Each track mixes short lessons, which explain what each command means and how its options work, with practice on a pretend copy of Geiss-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way. Finish a track to earn its passphrase.</p>
+        <p class="lede">Each track mixes short lessons, which explain what each command means and how its options work, with practice on a pretend copy of bgeissgpu-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way. Finish a track to earn its passphrase.</p>
         <div class="row"><a class="btn" href="#/sandbox">Free play terminal</a></div>
       </div>
 
@@ -356,7 +356,7 @@ const SANDBOX = {
         '~/binder_design/scripts/run_mpnn.sh': { lib: 'slurm:mpnn', exec: true },
         '~/binder_design/outputs/': {},
       },
-      jobRules: [{ match: 'run_mpnn.sh', needsGpu: true, creates: ['outputs/seqs/target.fa'], log: 'Loading anaconda\nDesigning 8 sequences for inputs/target.pdb\nJob finished in 41.2 s\n' }],
+      jobRules: [{ match: 'run_mpnn.sh', needsGpu: true, creates: ['outputs/seqs/target.fa'], log: 'Loading proteinmpnn\nDesigning 8 sequences for inputs/target.pdb\nJob finished in 41.2 s\n' }],
     },
   },
   tasks: [],
@@ -382,8 +382,8 @@ function renderScenario(id) {
       <div class="term">
         <div class="term-bar">${
           current.session.laptop
-            ? `<div class="tabs" role="tablist"><button type="button" role="tab" data-m="cluster" aria-selected="true">Geiss-01</button><button type="button" role="tab" data-m="laptop" aria-selected="false">Laptop</button></div>`
-            : '<span>student@geiss-01</span>'
+            ? `<div class="tabs" role="tablist"><button type="button" role="tab" data-m="cluster" aria-selected="true">bgeissgpu-01</button><button type="button" role="tab" data-m="laptop" aria-selected="false">Laptop</button></div>`
+            : '<span>student@bgeissgpu-01</span>'
         }<span>practice copy · safe to break</span></div>
         ${screenHTML('cluster')}
         ${current.session.laptop ? screenHTML('laptop', true) : ''}
@@ -393,10 +393,10 @@ function renderScenario(id) {
   const opts = { session: current.session, afterRun };
   const term = new Terminal(document.getElementById('screen-cluster'), { ...opts, machine: 'cluster' });
   renderPanel();
-  term.write([{ text: 'Practice copy of Geiss-01. Type `help` to see commands. Stuck? Press the Hint button.\n', cls: 'dim' }]);
+  term.write([{ text: 'Practice copy of bgeissgpu-01. Type `help` to see commands. Stuck? Press the Hint button.\n', cls: 'dim' }]);
   if (current.session.laptop) {
     const lap = new Terminal(document.getElementById('screen-laptop'), { ...opts, machine: 'laptop' });
-    lap.write([{ text: 'Your own laptop. Run `scp` here to copy files to and from Geiss-01.\n', cls: 'dim' }]);
+    lap.write([{ text: 'Your own laptop. Run `scp` here to copy files to and from bgeissgpu-01.\n', cls: 'dim' }]);
     const terms = { cluster: term, laptop: lap };
     for (const tab of app.querySelectorAll('[role=tab]')) {
       tab.addEventListener('click', () => {
@@ -412,7 +412,7 @@ function renderScenario(id) {
 function screenHTML(machine, hidden = false) {
   return `<div class="screen" id="screen-${machine}" data-machine="${machine}"${hidden ? ' hidden' : ''}>
     <div class="log"></div>
-    <div class="inrow"><span class="prompt"></span><input class="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${machine === 'laptop' ? 'Laptop' : 'Geiss-01'} terminal command"></div>
+    <div class="inrow"><span class="prompt"></span><input class="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${machine === 'laptop' ? 'Laptop' : 'bgeissgpu-01'} terminal command"></div>
   </div>`;
 }
 

@@ -60,9 +60,10 @@ export const LIBRARY = {
 
   'text:readme': () =>
     [
-      'Welcome to Geiss-01.',
+      'Welcome to bgeissgpu-01.',
       '',
-      'This is a practice copy of the MIP662 server. Nothing here is real,',
+      'This is a practice copy of the MIP662 server, bgeissgpu-01. Nothing here',
+      'is real,',
       'so experiment freely. If you get lost, the Restart button puts every',
       'file back the way it started.',
     ].join('\n') + '\n',
@@ -71,16 +72,15 @@ export const LIBRARY = {
     [
       '#!/bin/bash',
       '#SBATCH --job-name=mpnn',
-      '#SBATCH --partition=gpu',
+      '#SBATCH --partition=compute',
       '#SBATCH --gres=gpu:1',
       '#SBATCH --time=00:30:00',
       '#SBATCH --mem=16G',
       '#SBATCH --output=slurm-%j.out',
       '',
-      'module load anaconda',
-      'conda activate proteinmpnn',
+      'module load proteinmpnn',
       '',
-      'python /opt/ProteinMPNN/protein_mpnn_run.py \\',
+      'proteinmpnn \\',
       '  --pdb_path inputs/target.pdb \\',
       '  --out_folder outputs/ \\',
       '  --num_seq_per_target 8',
@@ -88,7 +88,7 @@ export const LIBRARY = {
 
   'log:finished': () =>
     [
-      'Job started on geiss-01',
+      'Job started on bgeissgpu-01',
       'Loading model weights',
       'Designing 8 sequences',
       'Wrote outputs/seqs/target.fa',

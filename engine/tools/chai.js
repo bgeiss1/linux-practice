@@ -1,4 +1,4 @@
-// chai-lab (Chai-1, from `conda activate chai`).
+// chai-lab (Chai-1 0.6.1, from `module load chai-1`).
 // chai-lab fold [OPTIONS] FASTA_FILE OUTPUT_DIR. Every FASTA header names an
 // entity type and a name, like >protein|name=binder or >ligand|name=ATP, and a
 // ligand's "sequence" is its SMILES string.
@@ -118,13 +118,13 @@ export function chaiLab(ctx) {
   const outDir = ctx.sh.resolve(rest[1]);
   const existing = ctx.sh.vfs.get(outDir);
   if (existing?.type === 'dir' && Object.keys(existing.children).length) {
-    ctx.err(`Traceback (most recent call last):\n  File "/opt/conda/envs/chai/lib/python3.11/site-packages/chai_lab/chai1.py", line 641, in run_inference\n    assert not any(output_dir.iterdir()), f"Output directory {output_dir} is not empty."\nAssertionError: Output directory ${rest[1].replace(/\/$/, '')} is not empty.\n`);
+    ctx.err(`Traceback (most recent call last):\n  File "/opt/apps/envs/chai-1/lib/python3.11/site-packages/chai_lab/chai1.py", line 641, in run_inference\n    assert not any(output_dir.iterdir()), f"Output directory {output_dir} is not empty."\nAssertionError: Output directory ${rest[1].replace(/\/$/, '')} is not empty.\n`);
     ctx.coach('chai-empty', 'Chai-1 refuses to write into a folder that already has files, so old results never get mixed with new ones. Pick a new folder name.');
     return 1;
   }
   const entities = parseChaiFasta(ctx.sh.vfs.get(fasta).content);
   if (typeof entities === 'string') {
-    ctx.err(`Traceback (most recent call last):\n  File "/opt/conda/envs/chai/lib/python3.11/site-packages/chai_lab/data/parsing/fasta.py", line 48, in read_fasta\n${entities}\n`);
+    ctx.err(`Traceback (most recent call last):\n  File "/opt/apps/envs/chai-1/lib/python3.11/site-packages/chai_lab/data/parsing/fasta.py", line 48, in read_fasta\n${entities}\n`);
     ctx.coach('chai-header', 'Every Chai-1 header says what the molecule is and names it, like `>protein|name=binder`.');
     return 1;
   }

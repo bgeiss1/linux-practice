@@ -21,7 +21,7 @@
         "rfd_trajectories",
         "mpnn_outputs",
         "relax_runs",
-        "colabfold_msas"
+        "boltz_msas"
       ]
     },
     "big": {

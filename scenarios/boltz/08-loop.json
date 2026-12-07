@@ -1,0 +1,105 @@
+{
+  "id": "boltz-08-loop",
+  "track": "boltz",
+  "order": 8,
+  "tier": 3,
+  "title": "Predict every design",
+  "story": "designs/ holds four sequences. Write a loop that submits one job per design, so they run on different GPUs instead of queueing behind each other.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/designs/binder_01.fasta": ">A|protein\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n",
+        "~/{{project}}/designs/des_4471.fasta": ">A|protein\nMKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL\n",
+        "~/{{project}}/designs/il7r_min.fasta": ">A|protein\nMAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK\n",
+        "~/{{project}}/designs/pdl1_b3.fasta": ">A|protein\nMLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Submit one job per design",
+      "check": {
+        "all": [
+          {
+            "ran": "sbatch"
+          },
+          {
+            "jobSubmitted": {
+              "count": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Wait for all four to finish",
+      "check": {
+        "all": [
+          {
+            "isFile": "~/{{project}}/out/boltz_results_binder_01/predictions/binder_01/confidence_binder_01_model_0.json"
+          },
+          {
+            "isFile": "~/{{project}}/out/boltz_results_des_4471/predictions/des_4471/confidence_des_4471_model_0.json"
+          },
+          {
+            "isFile": "~/{{project}}/out/boltz_results_il7r_min/predictions/il7r_min/confidence_il7r_min_model_0.json"
+          },
+          {
+            "isFile": "~/{{project}}/out/boltz_results_pdl1_b3/predictions/pdl1_b3/confidence_pdl1_b3_model_0.json"
+          }
+        ]
+      }
+    }
+  ],
+  "hints": [
+    "`for f in designs/*.fasta; do ... ; done`, with one sbatch inside the loop.",
+    "for f in designs/*.fasta; do sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict $f --out_dir out --use_msa_server\"; done",
+    "Four separate jobs means Slurm can start them on four cards. One job folding four sequences would use one card for four times as long."
+  ],
+  "solution": [
+    "for f in designs/*.fasta; do sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict $f --out_dir out --use_msa_server\"; done",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me"
+  ]
+}

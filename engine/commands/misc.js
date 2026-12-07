@@ -74,11 +74,9 @@ export function which(ctx) {
 }
 
 function locate(name, cluster) {
-  if (name === 'conda') return cluster.modules.includes('anaconda') ? '/opt/conda/bin/conda' : null;
-  if (name === 'python' || name === 'python3') {
-    if (cluster.condaEnv || cluster.modules.includes('anaconda')) return (cluster.condaEnv ?? 'base') === 'base' ? `/opt/conda/bin/${name}` : `/opt/conda/envs/${cluster.condaEnv}/bin/${name}`;
-    return name === 'python3' ? '/usr/bin/python3' : null;
-  }
+  if (name === 'conda' || name === 'micromamba') return null;
+  // Ubuntu 24.04 ships python3 only: plain `python` does not exist.
+  if (name === 'python' || name === 'python3') return name === 'python3' ? '/usr/bin/python3' : null;
   for (const m of MODULES) {
     if (m.provides.includes(name)) return cluster.modules.includes(m.name) ? `/opt/modules/${m.name}/${m.version}/bin/${name}` : null;
   }
@@ -91,14 +89,14 @@ const COMMANDS_ON_PATH = new Set(['ls', 'cat', 'grep', 'find', 'sort', 'head', '
 
 export function python(ctx) {
   const { cluster } = ctx.sh;
-  if (ctx.args[0] === '--version' || ctx.args[0] === '-V') {
-    ctx.out(cluster.condaEnv ? 'Python 3.11.9\n' : 'Python 3.9.18\n');
-    return 0;
-  }
-  if (ctx.name === 'python' && !cluster.condaEnv && !cluster.modules.includes('anaconda')) {
+  if (ctx.name === 'python') {
     ctx.err('bash: python: command not found\n');
-    ctx.coach('python', 'There is no `python` until a conda environment is active. Try `module load anaconda` and then `conda activate`.');
+    ctx.coach('python', 'On Ubuntu the command is `python3`, not `python`. There is no conda on bgeissgpu-01.');
     return 127;
+  }
+  if (ctx.args[0] === '--version' || ctx.args[0] === '-V') {
+    ctx.out('Python 3.12.3\n');
+    return 0;
   }
   const arg = ctx.args[0];
   if (!arg) {
@@ -163,8 +161,8 @@ export function ssh(ctx) {
   const target = ctx.args.find((a) => !a.startsWith('-')) ?? '';
   const host = target.split('@').pop();
   if (ctx.sh.kind === 'laptop' && host && ctx.sh.remoteFor(host)) {
-    ctx.out(`(practice site: Geiss-01 is in its own tab. Switch to the Geiss-01 tab to work there.)\n`, 'dim');
-    ctx.coach('ssh-tab', 'On a real laptop, `ssh` would log you in right here. In this app, use the Geiss-01 tab instead.');
+    ctx.out(`(practice site: bgeissgpu-01 is in its own tab. Switch to the bgeissgpu-01 tab to work there.)\n`, 'dim');
+    ctx.coach('ssh-tab', 'On a real laptop, `ssh` would log you in right here. In this app, use the bgeissgpu-01 tab instead.');
     return 0;
   }
   if (ctx.sh.kind === 'cluster' && (target.includes(NODE.name) || target.includes('geiss'))) {

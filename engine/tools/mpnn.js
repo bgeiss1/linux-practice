@@ -1,5 +1,5 @@
-// ProteinMPNN: a GitHub repo cloned into /opt/ProteinMPNN, run with the python
-// of the proteinmpnn conda environment. It runs on a CPU too, just slower.
+// ProteinMPNN, from `module load proteinmpnn`. The module wraps protein_mpnn_run.py
+// and puts `proteinmpnn` on PATH. It runs on a CPU too, just slower.
 //   python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path X.pdb --out_folder out/
 //   python /opt/ProteinMPNN/helper_scripts/parse_multiple_chains.py --input_path=pdbs/ --output_path=parsed.jsonl
 //   python /opt/ProteinMPNN/helper_scripts/assign_fixed_chains.py --input_path=parsed.jsonl --output_path=chains.jsonl --chain_list "A"

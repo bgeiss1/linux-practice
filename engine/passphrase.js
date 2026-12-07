@@ -41,7 +41,7 @@ export const FILLERS = 3;
 // Starting keywords, and spares the dashboard suggests when rotating them.
 export const SUGGESTED_KEYWORDS = {
   session: 'heron', navigate: 'otter', find: 'badger', read: 'owl', manage: 'beaver', bash: 'lynx',
-  slurm: 'walrus', transfer: 'pelican', colabfold: 'octopus', chai: 'panda', mpnn: 'gecko', gromacs: 'narwhal',
+  slurm: 'walrus', transfer: 'pelican', boltz: 'octopus', chai: 'panda', mpnn: 'gecko', gromacs: 'narwhal',
 };
 export const SPARE_KEYWORDS = `
 alpaca antelope armadillo bison bobcat buffalo camel caribou cheetah chipmunk cougar coyote crane

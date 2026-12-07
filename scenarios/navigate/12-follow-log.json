@@ -46,7 +46,7 @@
     "cluster": {
       "cwd": "~/{{project}}",
       "files": {
-        "~/{{project}}/slurm-{{job}}.out": "Job started on geiss-01\nLoaded 1 target\nScoring 128 designs\nWriting results to /scratch/student/{{dataset}}/{{run}}\nJob finished in 3:12:40\n",
+        "~/{{project}}/slurm-{{job}}.out": "Job started on bgeissgpu-01\nLoaded 1 target\nScoring 128 designs\nWriting results to /scratch/student/{{dataset}}/{{run}}\nJob finished in 3:12:40\n",
         "/scratch/student/{{dataset}}/{{run}}/{{best}}.pdb": {
           "lib": "pdb:complex"
         },

@@ -4,7 +4,7 @@
   "order": 2,
   "tier": 1,
   "title": "How busy are the GPUs?",
-  "story": "Geiss-01 has 8 GPUs that everyone in the course shares. Check how many are free right now.",
+  "story": "bgeissgpu-01 has 8 GPUs that everyone in the course shares. Check how many are free right now.",
   "vars": {
     "busy": [
       [

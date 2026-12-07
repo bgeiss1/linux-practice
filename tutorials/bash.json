@@ -122,7 +122,7 @@
               "The file is broken",
               "The shell only looks for commands in PATH folders, not the current folder",
               "It needs sudo",
-              "Scripts can't run on Geiss-01"
+              "Scripts can't run on bgeissgpu-01"
             ],
             "answer": 1,
             "why": "The shell searches the folders in PATH. ./ tells it the program is right here."

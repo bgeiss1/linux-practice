@@ -11,7 +11,7 @@
           "text": "Structure prediction goes from sequence to structure. ProteinMPNN goes the other way: given a protein backbone (from RFdiffusion, a crystal structure, or anywhere else), it designs amino acid sequences likely to fold into that shape. It's a message-passing neural network (MPNN) from the Baker lab, and it's fast: designing a sequence takes about a second."
         },
         {
-          "text": "ProteinMPNN isn't a module or a single command. It's a folder of Python scripts, a git repository, installed at `/opt/ProteinMPNN`. You run its scripts with the Python from the `proteinmpnn` conda environment."
+          "text": "ProteinMPNN isn't a module or a single command. It's a folder of Python scripts, a git repository, installed at `/opt/ProteinMPNN`. You run its scripts with the Python from the `proteinmpnn` module."
         },
         {
           "try": {
@@ -56,9 +56,9 @@
       "blocks": [
         {
           "command": {
-            "name": "python /opt/ProteinMPNN/protein_mpnn_run.py",
+            "name": "proteinmpnn",
             "stands": "run ProteinMPNN",
-            "syntax": "python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path IN.pdb --out_folder OUT [OPTIONS]",
+            "syntax": "proteinmpnn --pdb_path IN.pdb --out_folder OUT [OPTIONS]",
             "what": "Designs sequences for the backbone in IN.pdb and writes them to OUT/seqs/IN.fa. Activate the proteinmpnn environment first, or Python can't find its packages."
           }
         },
@@ -181,7 +181,7 @@
               "Only assign_fixed_chains.py",
               "make_fixed_positions_dict.py, and assign_fixed_chains.py for the chain",
               "None, use --pdb_path",
-              "colabfold_batch"
+              "boltz predict"
             ],
             "answer": 1,
             "why": "assign_fixed_chains picks the chain to design, and make_fixed_positions_dict keeps the hotspot positions unchanged."

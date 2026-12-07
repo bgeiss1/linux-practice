@@ -1,0 +1,90 @@
+{
+  "id": "boltz-05-quick-test",
+  "track": "boltz",
+  "order": 5,
+  "tier": 2,
+  "title": "A quick test run",
+  "story": "Before spending an hour of GPU time on a big job, prove the command works. Predict {{seq.0}}.fasta with a single sample and the fewest recycling steps, writing to test_out.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/{{seq.0}}.fasta": ">A|protein\n{{seq.1}}\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Submit a one sample test into test_out",
+      "check": {
+        "all": [
+          {
+            "ran": "sbatch",
+            "lineHas": "--recycling_steps 1"
+          },
+          {
+            "jobSubmitted": {
+              "gpus": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "Check that it produced a structure",
+      "check": {
+        "isFile": "~/{{project}}/test_out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json"
+      }
+    }
+  ],
+  "hints": [
+    "`--recycling_steps 1` and `--diffusion_samples 1` make the cheapest run Boltz will do.",
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir test_out --use_msa_server --diffusion_samples 1 --recycling_steps 1\"",
+    "A test run is about whether the command is right, not whether the structure is good."
+  ],
+  "solution": [
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir test_out --use_msa_server --diffusion_samples 1 --recycling_steps 1\"",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me"
+  ]
+}

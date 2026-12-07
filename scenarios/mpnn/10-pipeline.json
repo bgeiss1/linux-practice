@@ -127,7 +127,7 @@
   "solution": [
     {
       "nano": "design.sh",
-      "text": "#!/bin/bash\n#SBATCH --job-name=design\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n\nmodule load anaconda\nconda activate proteinmpnn\nfor f in backbones/*.pdb; do\n  python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path $f --pdb_path_chains B --out_folder outputs --num_seq_per_target 8 --sampling_temp 0.2 --seed 7\ndone\n"
+      "text": "#!/bin/bash\n#SBATCH --job-name=design\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n\nmodule load proteinmpnn\nfor f in backbones/*.pdb; do\n  proteinmpnn --pdb_path $f --pdb_path_chains B --out_folder outputs --num_seq_per_target 8 --sampling_temp 0.2 --seed 7\ndone\n"
     },
     "sbatch design.sh",
     "squeue --me",

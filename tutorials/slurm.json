@@ -13,7 +13,7 @@
         {
           "example": {
             "cmd": "cat run_mpnn.sh",
-            "out": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/",
+            "out": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/",
             "note": "The `#SBATCH` lines at the top are requests to Slurm, written as options. To bash they are just comments. Below them come the commands the job runs, exactly as you'd type them."
           }
         },
@@ -40,7 +40,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },
@@ -91,7 +91,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },
@@ -184,7 +184,7 @@
               "The name in squeue and sacct"
             ],
             [
-              "--partition=gpu",
+              "--partition=compute",
               "partition",
               "Which queue: gpu (2 days max) or short (1 hour max)"
             ],
@@ -222,7 +222,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },
@@ -293,7 +293,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },
@@ -407,7 +407,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/design.sh": "#!/bin/bash\n#SBATCH --job-name=design\n#SBATCH --partition=gpu\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/design.sh": "#!/bin/bash\n#SBATCH --job-name=design\n#SBATCH --partition=compute\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/slurm-48250.out": "Loading model weights\nRuntimeError: No CUDA GPUs are available\n"
                 },
                 "jobRules": []
@@ -485,7 +485,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },
@@ -541,7 +541,7 @@
         {
           "example": {
             "cmd": "cat mpnn_array.sh",
-            "out": "#!/bin/bash\n#SBATCH --job-name=mpnn_array\n#SBATCH --gres=gpu:1\n#SBATCH --array=1-4\nTARGET=$(sed -n \"${SLURM_ARRAY_TASK_ID}p\" targets.txt)\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/$TARGET.pdb",
+            "out": "#!/bin/bash\n#SBATCH --job-name=mpnn_array\n#SBATCH --gres=gpu:1\n#SBATCH --array=1-4\nTARGET=$(sed -n \"${SLURM_ARRAY_TASK_ID}p\" targets.txt)\nproteinmpnn --pdb_path inputs/$TARGET.pdb",
             "note": "Task 3 reads line 3 of targets.txt. squeue shows the tasks as JOBID_1, JOBID_2, and so on."
           }
         },
@@ -571,7 +571,7 @@
               "cluster": {
                 "cwd": "~/project",
                 "files": {
-                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\npython /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/target.pdb --out_folder outputs/\n",
+                  "~/project/run_mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=16G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\nproteinmpnn --pdb_path inputs/target.pdb --out_folder outputs/\n",
                   "~/project/inputs/target.pdb": {
                     "lib": "pdb:small"
                   },

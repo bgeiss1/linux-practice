@@ -89,8 +89,7 @@
       "text": ">protein|name={{l.0}}\n{{l.1}}\n>ligand|name={{l.2}}\n{{l.3}}\n"
     },
     "srun --gres=gpu:1 --mem=32G --pty bash",
-    "module load anaconda",
-    "conda activate chai",
+        "module load chai-1",
     "chai-lab fold {{l.0}}.fasta {{l.0}}_{{l.2}}",
     "exit"
   ]

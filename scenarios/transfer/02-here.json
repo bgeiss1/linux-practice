@@ -4,7 +4,7 @@
   "order": 2,
   "tier": 1,
   "title": "Copy it right here",
-  "story": "On your laptop you're already in the folder where you keep this project's figures. Copy scores.csv from ~/{{project}} on Geiss-01 into the folder you're in. A single dot means \"here\".",
+  "story": "On your laptop you're already in the folder where you keep this project's figures. Copy scores.csv from ~/{{project}} on bgeissgpu-01 into the folder you're in. A single dot means \"here\".",
   "vars": {
     "project": [
       "binder_design",
@@ -41,12 +41,12 @@
   ],
   "hints": [
     "Use the Laptop tab. `.` as the destination means the folder you're in.",
-    "`scp student@geiss-01:~/{{project}}/scores.csv .`",
-    "In the Laptop tab run `scp student@geiss-01:~/{{project}}/scores.csv .` and then `ls`."
+    "`scp student@bgeissgpu-01:~/{{project}}/scores.csv .`",
+    "In the Laptop tab run `scp student@bgeissgpu-01:~/{{project}}/scores.csv .` and then `ls`."
   ],
   "solution": [
     {
-      "laptop": "scp student@geiss-01:~/{{project}}/scores.csv ."
+      "laptop": "scp student@bgeissgpu-01:~/{{project}}/scores.csv ."
     }
   ]
 }

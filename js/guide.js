@@ -45,7 +45,7 @@ const ERRORS = [
   ['State OUT_OF_MEMORY in sacct', 'The job used more than `--mem`.', 'Raise `--mem`. `seff JOBID` shows how much it used.'],
   ['State TIMEOUT', 'The job ran past `--time`.', 'Raise `--time`, within the partition limit.'],
   ['Pending with reason (PartitionTimeLimit)', '`--time` is longer than the partition allows.', 'Shorten `--time`, or pick the `gpu` partition.'],
-  ['Requested node configuration is not available', 'You asked for more than Geiss-01 can give one job (8 GPUs, about 174 GB).', 'Ask for less.'],
+  ['Requested node configuration is not available', 'You asked for more than bgeissgpu-01 can give one job (8 GPUs, about 174 GB).', 'Ask for less.'],
   ['Pending with reason (Resources)', 'Not enough is free right now.', 'Wait, or ask for less if you can.'],
 ];
 
@@ -59,7 +59,7 @@ export function guideHTML() {
     <nav class="crumbs"><a href="#/">Tracks</a> / Guide</nav>
     <header style="display:grid;gap:8px">
       <h1>Asking Slurm for GPUs, memory and time</h1>
-      <p class="lede">Geiss-01 has 8 GPUs, about 190 GB of memory and 64 CPU cores, and the whole class shares them. Slurm hands them out. You get exactly what you ask for: nothing more, and nothing you forgot to ask for.</p>
+      <p class="lede">bgeissgpu-01 has 8 GPUs, about 190 GB of memory and 64 CPU cores, and the whole class shares them. Slurm hands them out. You get exactly what you ask for: nothing more, and nothing you forgot to ask for.</p>
     </header>
 
     <section aria-labelledby="g-why">

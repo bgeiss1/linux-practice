@@ -1,331 +1,330 @@
 {
-  "version": 2,
-  "term": "Fall 2026",
-  "tracks": [
-    {
-      "id": "session",
-      "title": "Start a session",
-      "keyword": "heron",
-      "blurb": "Log in, check the GPUs, ask Slurm for them, and load your software.",
-      "commands": [
-        "whoami",
-        "hostname",
-        "sinfo",
-        "nvidia-smi",
-        "srun",
-        "module",
-        "conda",
-        "which",
-        "exit"
-      ],
-      "scenarios": [
-        "session/01-who-where",
-        "session/02-gpus",
-        "session/03-module-avail",
-        "session/04-module-load",
-        "session/05-conda",
-        "session/06-interactive",
-        "session/07-partitions",
-        "session/08-one-command",
-        "session/09-big-request",
-        "session/10-which-python",
-        "session/11-forgotten",
-        "session/12-workday"
-      ]
-    },
-    {
-      "id": "navigate",
-      "title": "Navigate",
-      "keyword": "otter",
-      "blurb": "Know where you are and move anywhere with relative and absolute paths.",
-      "commands": [
-        "pwd",
-        "cd",
-        "ls",
-        "ls -a"
-      ],
-      "scenarios": [
-        "navigate/01-where-am-i",
-        "navigate/02-up-and-home",
-        "navigate/03-hidden-files",
-        "navigate/04-one-path",
-        "navigate/05-absolute",
-        "navigate/06-sibling",
-        "navigate/07-which-run",
-        "navigate/08-lost",
-        "navigate/09-case",
-        "navigate/10-spaces",
-        "navigate/11-back-and-forth",
-        "navigate/12-follow-log"
-      ]
-    },
-    {
-      "id": "find",
-      "title": "Find files",
-      "keyword": "badger",
-      "blurb": "Track down files by name, pattern, size, date, or what's inside them.",
-      "commands": [
-        "find",
-        "ls -R",
-        "grep -r",
-        "*"
-      ],
-      "scenarios": [
-        "find/01-by-name",
-        "find/02-wildcard",
-        "find/03-recursive",
-        "find/04-all-fasta",
-        "find/05-folders",
-        "find/06-grep-id",
-        "find/07-today",
-        "find/08-big-files",
-        "find/09-oom-log",
-        "find/10-design-number",
-        "find/11-moved-script",
-        "find/12-passed"
-      ]
-    },
-    {
-      "id": "read",
-      "title": "Read files",
-      "keyword": "owl",
-      "blurb": "Look inside PDB, FASTA, log, and score files without an editor.",
-      "commands": [
-        "cat",
-        "head",
-        "tail",
-        "less",
-        "wc",
-        "grep",
-        "sort",
-        "cut"
-      ],
-      "scenarios": [
-        "read/01-readme",
-        "read/02-header",
-        "read/03-tail",
-        "read/04-count-seqs",
-        "read/05-search",
-        "read/06-chain",
-        "read/07-column",
-        "read/08-best",
-        "read/09-csv",
-        "read/10-progress",
-        "read/11-diff",
-        "read/12-failed"
-      ]
-    },
-    {
-      "id": "manage",
-      "title": "Manage files",
-      "keyword": "beaver",
-      "blurb": "Create, copy, rename, delete, archive, and set permissions.",
-      "commands": [
-        "mkdir",
-        "cp",
-        "mv",
-        "rm",
-        "chmod",
-        "tar"
-      ],
-      "scenarios": [
-        "manage/01-new-project",
-        "manage/02-copy-in",
-        "manage/03-rename",
-        "manage/04-clean-logs",
-        "manage/05-deep-folders",
-        "manage/06-executable",
-        "manage/07-backup",
-        "manage/08-disk-usage",
-        "manage/09-archive",
-        "manage/10-unpack",
-        "manage/11-organize",
-        "manage/12-quota"
-      ]
-    },
-    {
-      "id": "bash",
-      "title": "Run bash jobs",
-      "keyword": "lynx",
-      "blurb": "Run scripts, pass arguments, save output, and fix common errors.",
-      "commands": [
-        "bash",
-        "./",
-        "chmod +x",
-        ">",
-        ">>",
-        "2>",
-        "for"
-      ],
-      "scenarios": [
-        "bash/01-run-script",
-        "bash/02-permission",
-        "bash/03-argument",
-        "bash/04-save-output",
-        "bash/05-append",
-        "bash/06-first-script",
-        "bash/07-variable",
-        "bash/08-loop",
-        "bash/09-typo",
-        "bash/10-stderr",
-        "bash/11-every-run",
-        "bash/12-write-tool"
-      ]
-    },
-    {
-      "id": "slurm",
-      "title": "Run Slurm jobs",
-      "keyword": "walrus",
-      "blurb": "Submit, watch, cancel, and fix jobs on Geiss-01's 8 GPUs.",
-      "commands": [
-        "sbatch",
-        "squeue",
-        "scancel",
-        "sacct",
-        "seff"
-      ],
-      "scenarios": [
-        "slurm/01-submit",
-        "slurm/02-wait-read",
-        "slurm/03-read-request",
-        "slurm/04-cancel",
-        "slurm/05-no-gpu",
-        "slurm/06-wrap",
-        "slurm/07-timeout",
-        "slurm/08-oom",
-        "slurm/09-array",
-        "slurm/10-dependency",
-        "slurm/11-partition",
-        "slurm/12-from-scratch"
-      ]
-    },
-    {
-      "id": "transfer",
-      "title": "Transfer files",
-      "keyword": "pelican",
-      "blurb": "Move files between Geiss-01 and your own computer with scp.",
-      "commands": [
-        "scp",
-        "scp -r",
-        "tar"
-      ],
-      "scenarios": [
-        "transfer/01-download",
-        "transfer/02-here",
-        "transfer/03-upload",
-        "transfer/04-full-path",
-        "transfer/05-folder",
-        "transfer/06-wildcard",
-        "transfer/07-upload-folder",
-        "transfer/08-bundle",
-        "transfer/09-unpack-home",
-        "transfer/10-upload-submit",
-        "transfer/11-top-designs",
-        "transfer/12-job-results"
-      ]
-    },
-    {
-      "id": "colabfold",
-      "title": "Fold with ColabFold",
-      "keyword": "octopus",
-      "group": "tools",
-      "blurb": "Predict structures with AlphaFold2: single chains, complexes, whole folders, and batch jobs.",
-      "commands": [
-        "module load colabfold",
-        "colabfold_batch",
-        "srun",
-        "sbatch"
-      ],
-      "scenarios": [
-        "colabfold/01-help",
-        "colabfold/02-first-fold",
-        "colabfold/03-rank",
-        "colabfold/04-plddt",
-        "colabfold/05-quick-test",
-        "colabfold/06-batch",
-        "colabfold/07-complex",
-        "colabfold/08-folder",
-        "colabfold/09-oom",
-        "colabfold/10-relax"
-      ],
-      "available": false
-    },
-    {
-      "id": "chai",
-      "title": "Predict complexes with Chai-1",
-      "keyword": "panda",
-      "group": "tools",
-      "blurb": "Fold proteins with ligands, fix FASTA headers, use MSAs, and run array jobs.",
-      "commands": [
-        "conda activate chai",
-        "chai-lab fold",
-        "srun",
-        "sbatch"
-      ],
-      "scenarios": [
-        "chai/01-env",
-        "chai/02-headers",
-        "chai/03-fold",
-        "chai/04-count",
-        "chai/05-not-empty",
-        "chai/06-ligand",
-        "chai/07-msa",
-        "chai/08-batch",
-        "chai/09-samples",
-        "chai/10-array"
-      ],
-      "available": false
-    },
-    {
-      "id": "mpnn",
-      "title": "Design sequences with ProteinMPNN",
-      "keyword": "gecko",
-      "group": "tools",
-      "blurb": "Run the ProteinMPNN scripts, choose chains and temperatures, fix residues, and pick designs.",
-      "commands": [
-        "python",
-        "protein_mpnn_run.py",
-        "helper_scripts",
-        "sbatch"
-      ],
-      "scenarios": [
-        "mpnn/01-find",
-        "mpnn/02-first",
-        "mpnn/03-count",
-        "mpnn/04-temperature",
-        "mpnn/05-chains",
-        "mpnn/06-best",
-        "mpnn/07-many",
-        "mpnn/08-fixed",
-        "mpnn/09-batch",
-        "mpnn/10-pipeline"
-      ],
-      "available": false
-    },
-    {
-      "id": "gromacs",
-      "title": "Simulate with GROMACS",
-      "keyword": "narwhal",
-      "group": "tools",
-      "blurb": "Take lysozyme from PDB file to a finished simulation: topology, box, water, ions, minimization, dynamics.",
-      "commands": [
-        "module load gromacs",
-        "gmx",
-        "sbatch"
-      ],
-      "scenarios": [
-        "gromacs/01-version",
-        "gromacs/02-topology",
-        "gromacs/03-box",
-        "gromacs/04-solvate",
-        "gromacs/05-ions",
-        "gromacs/06-mismatch",
-        "gromacs/07-minimize",
-        "gromacs/08-energy",
-        "gromacs/09-gpu-md",
-        "gromacs/10-continue"
-      ],
-      "available": false
-    }
-  ]
+ "version": 2,
+ "term": "Spring 2027",
+ "tracks": [
+  {
+   "id": "session",
+   "title": "Start a session",
+   "keyword": "heron",
+   "blurb": "Log in, check the GPUs, ask Slurm for them, and load your software.",
+   "commands": [
+    "whoami",
+    "hostname",
+    "sinfo",
+    "nvidia-smi",
+    "srun",
+    "module",
+    "which",
+    "exit"
+   ],
+   "scenarios": [
+    "session/01-who-where",
+    "session/02-gpus",
+    "session/03-module-avail",
+    "session/04-module-load",
+    "session/05-modules",
+    "session/06-interactive",
+    "session/07-partitions",
+    "session/08-one-command",
+    "session/09-big-request",
+    "session/10-which-python",
+    "session/11-forgotten",
+    "session/12-workday"
+   ]
+  },
+  {
+   "id": "navigate",
+   "title": "Navigate",
+   "keyword": "otter",
+   "blurb": "Know where you are and move anywhere with relative and absolute paths.",
+   "commands": [
+    "pwd",
+    "cd",
+    "ls",
+    "ls -a"
+   ],
+   "scenarios": [
+    "navigate/01-where-am-i",
+    "navigate/02-up-and-home",
+    "navigate/03-hidden-files",
+    "navigate/04-one-path",
+    "navigate/05-absolute",
+    "navigate/06-sibling",
+    "navigate/07-which-run",
+    "navigate/08-lost",
+    "navigate/09-case",
+    "navigate/10-spaces",
+    "navigate/11-back-and-forth",
+    "navigate/12-follow-log"
+   ]
+  },
+  {
+   "id": "find",
+   "title": "Find files",
+   "keyword": "badger",
+   "blurb": "Track down files by name, pattern, size, date, or what's inside them.",
+   "commands": [
+    "find",
+    "ls -R",
+    "grep -r",
+    "*"
+   ],
+   "scenarios": [
+    "find/01-by-name",
+    "find/02-wildcard",
+    "find/03-recursive",
+    "find/04-all-fasta",
+    "find/05-folders",
+    "find/06-grep-id",
+    "find/07-today",
+    "find/08-big-files",
+    "find/09-oom-log",
+    "find/10-design-number",
+    "find/11-moved-script",
+    "find/12-passed"
+   ]
+  },
+  {
+   "id": "read",
+   "title": "Read files",
+   "keyword": "owl",
+   "blurb": "Look inside PDB, FASTA, log, and score files without an editor.",
+   "commands": [
+    "cat",
+    "head",
+    "tail",
+    "less",
+    "wc",
+    "grep",
+    "sort",
+    "cut"
+   ],
+   "scenarios": [
+    "read/01-readme",
+    "read/02-header",
+    "read/03-tail",
+    "read/04-count-seqs",
+    "read/05-search",
+    "read/06-chain",
+    "read/07-column",
+    "read/08-best",
+    "read/09-csv",
+    "read/10-progress",
+    "read/11-diff",
+    "read/12-failed"
+   ]
+  },
+  {
+   "id": "manage",
+   "title": "Manage files",
+   "keyword": "beaver",
+   "blurb": "Create, copy, rename, delete, archive, and set permissions.",
+   "commands": [
+    "mkdir",
+    "cp",
+    "mv",
+    "rm",
+    "chmod",
+    "tar"
+   ],
+   "scenarios": [
+    "manage/01-new-project",
+    "manage/02-copy-in",
+    "manage/03-rename",
+    "manage/04-clean-logs",
+    "manage/05-deep-folders",
+    "manage/06-executable",
+    "manage/07-backup",
+    "manage/08-disk-usage",
+    "manage/09-archive",
+    "manage/10-unpack",
+    "manage/11-organize",
+    "manage/12-quota"
+   ]
+  },
+  {
+   "id": "bash",
+   "title": "Run bash jobs",
+   "keyword": "lynx",
+   "blurb": "Run scripts, pass arguments, save output, and fix common errors.",
+   "commands": [
+    "bash",
+    "./",
+    "chmod +x",
+    ">",
+    ">>",
+    "2>",
+    "for"
+   ],
+   "scenarios": [
+    "bash/01-run-script",
+    "bash/02-permission",
+    "bash/03-argument",
+    "bash/04-save-output",
+    "bash/05-append",
+    "bash/06-first-script",
+    "bash/07-variable",
+    "bash/08-loop",
+    "bash/09-typo",
+    "bash/10-stderr",
+    "bash/11-every-run",
+    "bash/12-write-tool"
+   ]
+  },
+  {
+   "id": "slurm",
+   "title": "Run Slurm jobs",
+   "keyword": "walrus",
+   "blurb": "Submit, watch, cancel, and fix jobs on bgeissgpu-01's 8 GPUs.",
+   "commands": [
+    "sbatch",
+    "squeue",
+    "scancel",
+    "sacct",
+    "seff"
+   ],
+   "scenarios": [
+    "slurm/01-submit",
+    "slurm/02-wait-read",
+    "slurm/03-read-request",
+    "slurm/04-cancel",
+    "slurm/05-no-gpu",
+    "slurm/06-wrap",
+    "slurm/07-timeout",
+    "slurm/08-oom",
+    "slurm/09-array",
+    "slurm/10-dependency",
+    "slurm/11-too-big",
+    "slurm/12-from-scratch"
+   ]
+  },
+  {
+   "id": "transfer",
+   "title": "Transfer files",
+   "keyword": "pelican",
+   "blurb": "Move files between bgeissgpu-01 and your own computer with scp.",
+   "commands": [
+    "scp",
+    "scp -r",
+    "tar"
+   ],
+   "scenarios": [
+    "transfer/01-download",
+    "transfer/02-here",
+    "transfer/03-upload",
+    "transfer/04-full-path",
+    "transfer/05-folder",
+    "transfer/06-wildcard",
+    "transfer/07-upload-folder",
+    "transfer/08-bundle",
+    "transfer/09-unpack-home",
+    "transfer/10-upload-submit",
+    "transfer/11-top-designs",
+    "transfer/12-job-results"
+   ]
+  },
+  {
+   "id": "boltz",
+   "title": "Predict structures with Boltz-2",
+   "keyword": "octopus",
+   "group": "tools",
+   "blurb": "Predict structures with Boltz-2: single chains, complexes, whole folders, and the batch jobs that run them.",
+   "commands": [
+    "module load boltz-2",
+    "boltz predict",
+    "sbatch",
+    "squeue"
+   ],
+   "scenarios": [
+    "boltz/01-help",
+    "boltz/02-first-fold",
+    "boltz/03-samples",
+    "boltz/04-confidence",
+    "boltz/05-quick-test",
+    "boltz/06-script",
+    "boltz/07-complex",
+    "boltz/08-loop",
+    "boltz/09-oom",
+    "boltz/10-override"
+   ],
+   "available": false
+  },
+  {
+   "id": "chai",
+   "title": "Predict complexes with Chai-1",
+   "keyword": "panda",
+   "group": "tools",
+   "blurb": "Fold proteins with ligands, fix FASTA headers, use MSAs, and run array jobs.",
+   "commands": [
+    "conda activate chai",
+    "chai-lab fold",
+    "srun",
+    "sbatch"
+   ],
+   "scenarios": [
+    "chai/01-env",
+    "chai/02-headers",
+    "chai/03-fold",
+    "chai/04-count",
+    "chai/05-not-empty",
+    "chai/06-ligand",
+    "chai/07-msa",
+    "chai/08-batch",
+    "chai/09-samples",
+    "chai/10-array"
+   ],
+   "available": false
+  },
+  {
+   "id": "mpnn",
+   "title": "Design sequences with ProteinMPNN",
+   "keyword": "gecko",
+   "group": "tools",
+   "blurb": "Run the ProteinMPNN scripts, choose chains and temperatures, fix residues, and pick designs.",
+   "commands": [
+    "python",
+    "protein_mpnn_run.py",
+    "helper_scripts",
+    "sbatch"
+   ],
+   "scenarios": [
+    "mpnn/01-find",
+    "mpnn/02-first",
+    "mpnn/03-count",
+    "mpnn/04-temperature",
+    "mpnn/05-chains",
+    "mpnn/06-best",
+    "mpnn/07-many",
+    "mpnn/08-fixed",
+    "mpnn/09-batch",
+    "mpnn/10-pipeline"
+   ],
+   "available": false
+  },
+  {
+   "id": "gromacs",
+   "title": "Simulate with GROMACS",
+   "keyword": "narwhal",
+   "group": "tools",
+   "blurb": "Take lysozyme from PDB file to a finished simulation: topology, box, water, ions, minimization, dynamics.",
+   "commands": [
+    "module load gromacs",
+    "gmx",
+    "sbatch"
+   ],
+   "scenarios": [
+    "gromacs/01-version",
+    "gromacs/02-topology",
+    "gromacs/03-box",
+    "gromacs/04-solvate",
+    "gromacs/05-ions",
+    "gromacs/06-mismatch",
+    "gromacs/07-minimize",
+    "gromacs/08-energy",
+    "gromacs/09-gpu-md",
+    "gromacs/10-continue"
+   ],
+   "available": false
+  }
+ ]
 }

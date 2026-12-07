@@ -34,7 +34,7 @@
         "~/{{project}}/slurm-{{jobid}}.out": {
           "repeat": {
             "n": "{{ep}}",
-            "before": "Job started on geiss-01\nLoading weights\n",
+            "before": "Job started on bgeissgpu-01\nLoading weights\n",
             "text": "Making design {{n}} of 100\n"
           }
         }

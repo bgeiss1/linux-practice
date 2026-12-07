@@ -11,7 +11,7 @@
           "text": "Chai-1 is a structure prediction model from Chai Discovery, in the same family as AlphaFold3. Besides proteins, it predicts complexes with small molecules (ligands), DNA, RNA and modified residues. Instead of refining one answer, it uses diffusion: it starts from random noise and refines it into a structure, several times over, so you get several samples."
         },
         {
-          "text": "It's a Python package, so on Geiss-01 it lives in the `chai` conda environment, not in a module."
+          "text": "It's a Python package, so on bgeissgpu-01 it lives in the `chai` module, like everything else here."
         },
         {
           "command": {
@@ -32,7 +32,7 @@
               {
                 "text": "Activate the chai environment",
                 "check": {
-                  "condaEnv": "chai"
+                  "moduleLoaded": "chai-1"
                 }
               },
               {
@@ -43,10 +43,10 @@
                 }
               }
             ],
-            "hint": "module load anaconda, conda activate chai, chai-lab fold --help",
+            "hint": "module load chai-1, chai-lab fold --help",
             "solution": [
-              "module load anaconda",
-              "conda activate chai",
+              "module avail",
+              "module load chai-1",
               "chai-lab fold --help"
             ]
           }
@@ -140,7 +140,7 @@
       "blocks": [
         {
           "example": {
-            "cmd": "srun --gres=gpu:1 --mem=32G --pty bash\nmodule load anaconda\nconda activate chai\nchai-lab fold binder_01.fasta binder_01_chai\nexit",
+            "cmd": "srun --gres=gpu:1 --mem=32G --pty bash\nmodule load chai-1\nchai-lab fold binder_01.fasta binder_01_chai\nexit",
             "note": "Activate the environment inside the job: a new job starts with nothing loaded."
           }
         },

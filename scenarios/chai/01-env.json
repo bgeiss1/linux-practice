@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Find Chai-1",
-  "story": "Chai-1 predicts the structure of proteins together with ligands, DNA and RNA. On Geiss-01 it's installed in a conda environment called chai, and its command is `chai-lab`. Switch the environment on, then read the help for `chai-lab fold` to find how many structures (diffusion samples) it makes by default. Type the number in the answer box.",
+  "story": "Chai-1 predicts the structure of proteins together with ligands, DNA and RNA. On bgeissgpu-01 it comes from the chai-1 module, and its command is `chai-lab`. Load the module, then check that the command is really on your PATH.",
   "vars": {},
   "machines": {
     "cluster": {
@@ -17,7 +17,7 @@
     {
       "text": "Activate the chai environment",
       "check": {
-        "condaEnv": "chai"
+        "moduleLoaded": "chai-1"
       }
     },
     {
@@ -35,13 +35,12 @@
     }
   ],
   "hints": [
-    "`module load anaconda` gives you `conda`; `conda activate chai` switches the environment on.",
+    "`module avail` gives you `module`; `module load chai-1` switches the environment on.",
     "`chai-lab --help` lists the subcommands; `chai-lab fold --help` lists the options for folding.",
     "Look at `--num-diffn-samples`."
   ],
   "solution": [
-    "module load anaconda",
-    "conda activate chai",
+    "module load chai-1",
     "chai-lab fold --help",
     {
       "answer": "5"

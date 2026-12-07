@@ -95,7 +95,7 @@ before it fails. `{{task}}` (array task number) and `{{job}}` (job ID) are fille
 ### The laptop
 
 Transfer scenarios add a second machine, the student's own laptop, shown as a Laptop tab
-next to the Geiss-01 terminal. Its home is `/Users/student` and it starts with Desktop,
+next to the bgeissgpu-01 terminal. Its home is `/Users/student` and it starts with Desktop,
 Documents and Downloads. `scp` works only there.
 
 ```json
@@ -125,7 +125,7 @@ output close to the real tool's, and writes small outputs with the real file nam
   (`echo SOL | gmx genion ...`).
 
 GPU tools need a GPU from Slurm, and memory: runs are killed if they need more than the job
-asked for (default 16 GB per GPU, 4 GB with no GPU; Geiss-01 has about 190 GB, 174 GB of it for
+asked for (default 16 GB per GPU, 4 GB with no GPU; bgeissgpu-01 has about 190 GB, 174 GB of it for
 jobs).
 
 Scores are repeatable: the same input always gives the same pLDDT, ProteinMPNN score or
@@ -171,7 +171,7 @@ to the guide page (`#/guide`), which explains requesting GPUs, memory and time i
 ## Only real commands
 
 Everything a scenario asks students to type, in tasks, hints and solutions, must work
-the same way on the real Geiss-01. Practice-site features live outside the terminal:
+the same way on the real bgeissgpu-01. Practice-site features live outside the terminal:
 the Hint button, Restart, and the answer box for reporting what you found.
 
 ## Checks
@@ -203,7 +203,7 @@ random draws and fails if the scenario doesn't finish. Besides plain command lin
 | Step | Does |
 | --- | --- |
 | `{ "nano": "run.sh", "text": "#!/bin/bash\n..." }` | opens the editor on run.sh and saves that text |
-| `{ "laptop": "scp student@geiss-01:~/a.pdb ~/Downloads/" }` | runs the line in the Laptop tab |
+| `{ "laptop": "scp student@bgeissgpu-01:~/a.pdb ~/Downloads/" }` | runs the line in the Laptop tab |
 | `{ "answer": "{{count}}" }` | types that value in the answer box |
 
 Slurm jobs need a few commands to pass before they finish, so follow `sbatch` with a few

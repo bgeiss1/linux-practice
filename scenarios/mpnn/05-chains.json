@@ -46,9 +46,8 @@
       "cwd": "~/{{project}}",
       "liveJobs": true,
       "modules": [
-        "anaconda"
+        "proteinmpnn"
       ],
-      "conda": "proteinmpnn",
       "files": {
         "~/{{project}}/inputs/{{target}}_complex.pdb": {
           "lib": "pdb:chains {{ch.0}}"
@@ -82,6 +81,6 @@
   ],
   "solution": [
     "grep \" CA \" inputs/{{target}}_complex.pdb | cut -c22 | uniq -c",
-    "python /opt/ProteinMPNN/protein_mpnn_run.py --pdb_path inputs/{{target}}_complex.pdb --pdb_path_chains {{ch.1}} --out_folder outputs --num_seq_per_target 4"
+    "proteinmpnn --pdb_path inputs/{{target}}_complex.pdb --pdb_path_chains {{ch.1}} --out_folder outputs --num_seq_per_target 4"
   ]
 }

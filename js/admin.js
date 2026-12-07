@@ -727,7 +727,7 @@ function startPreview(seed = (Math.random() * 2 ** 32) >>> 0) {
       <div class="coach small" id="pv-coach">Type here as a student would, or press Run solution.</div>
     </div>
     <div class="term pv-term">
-      <div class="term-bar">${laptop ? '<div class="tabs" role="tablist"><button type="button" role="tab" data-m="cluster" aria-selected="true">Geiss-01</button><button type="button" role="tab" data-m="laptop" aria-selected="false">Laptop</button></div>' : '<span>student@geiss-01</span>'}<span>seed ${seed}</span></div>
+      <div class="term-bar">${laptop ? '<div class="tabs" role="tablist"><button type="button" role="tab" data-m="cluster" aria-selected="true">bgeissgpu-01</button><button type="button" role="tab" data-m="laptop" aria-selected="false">Laptop</button></div>' : '<span>student@bgeissgpu-01</span>'}<span>seed ${seed}</span></div>
       ${screen('cluster')}${laptop ? screen('laptop', true) : ''}
     </div>`),
   );
@@ -1179,7 +1179,7 @@ function blockCard(block, bi) {
     fields = `${f('text', 'What to do', text, { area: true, rows: 2 })}
       ${f('hint', 'Hint', hint)}
       ${f('solution', 'Solution, one command per line', steps, { area: true, rows: 3, code: true, help: 'Used to test that the step can be finished. Lines starting with { are JSON steps, as in scenarios.' })}
-      <div class="field"><label for="b${bi}-on" class="label">Terminal</label><select id="b${bi}-on" data-k="on"><option value="">Geiss-01</option><option value="laptop"${on === 'laptop' ? ' selected' : ''}>The student's laptop</option></select></div>
+      <div class="field"><label for="b${bi}-on" class="label">Terminal</label><select id="b${bi}-on" data-k="on"><option value="">bgeissgpu-01</option><option value="laptop"${on === 'laptop' ? ' selected' : ''}>The student's laptop</option></select></div>
       ${f('setup', 'Starting folder, files and check (JSON)', JSON.stringify(setup, null, 2), { area: true, rows: 8, code: true, help: '<code>cwd</code>, <code>files</code> and <code>check</code> work as in scenarios. Use <code>tasks</code> for several steps, or <code>machines</code> for Slurm jobs.' })}`;
   }
   return `<div class="item blk" data-bi="${bi}" data-type="${type ?? ''}">

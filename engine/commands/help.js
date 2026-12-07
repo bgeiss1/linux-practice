@@ -10,16 +10,15 @@ export const HELP = `Commands on this practice server (try "man NAME" for detail
   Scripts           bash SCRIPT   ./SCRIPT   echo   >  >>  2>  |  &&   NAME=value   $(command)
                     for f in *.pdb; do echo $f; done   basename   nano FILE
   Software          module avail | list | load NAME | purge
-                    conda env list | activate NAME | deactivate
   GPUs and jobs     sinfo  nvidia-smi  sbatch SCRIPT  squeue --me  scancel ID
                     sacct  seff ID  srun --gres=gpu:1 --pty bash  exit
-  Design tools      colabfold_batch IN OUT        (module load colabfold)
-                    chai-lab fold IN.fasta OUT    (conda activate chai)
-                    python /opt/ProteinMPNN/protein_mpnn_run.py   (conda activate proteinmpnn)
-                    rfd4-generate inputs=X.yaml out_dir=DIR       (conda activate rfd4)
+  Design tools      boltz predict IN.fasta --out_dir OUT --use_msa_server  (module load boltz-2)
+                    chai-lab fold IN.fasta OUT                    (module load chai-1)
+                    proteinmpnn --pdb_path X.pdb --out_folder OUT  (module load proteinmpnn)
+                    rfd4-generate inputs=X.yaml out_dir=DIR       (module load rfd4)
                     gmx pdb2gmx | editconf | solvate | grompp | genion | mdrun | energy
-                    run_alphafold.py   relax.linuxgccrelease   rosetta_scripts.linuxgccrelease
-  Your laptop       scp [-r] student@geiss-01:PATH LOCAL   scp LOCAL student@geiss-01:PATH
+                    relax.linuxgccrelease   rosetta_scripts.linuxgccrelease   (module load rosetta)
+  Your laptop       scp [-r] student@bgeissgpu-01:PATH LOCAL   scp LOCAL student@bgeissgpu-01:PATH
   Also              clear   history
 
 Tab completes names. Up and down arrows bring back earlier commands.
@@ -88,15 +87,15 @@ f   the archive file name; must come last, right before the name
   nano: page('nano - edit a text file', 'nano FILE', `Opens FILE (or a new, empty one) in the editor.
 Ctrl+O   save ("write out")
 Ctrl+X   exit (asks to save if you changed something)`),
-  scp: page('scp - copy files between computers', 'scp [-r] SOURCE... DESTINATION', `Run it on your laptop. A path on Geiss-01 looks like student@geiss-01:~/project/file.pdb
-scp student@geiss-01:~/results.tar.gz ~/Downloads/   download
-scp target.pdb student@geiss-01:~/project/inputs/      upload
+  scp: page('scp - copy files between computers', 'scp [-r] SOURCE... DESTINATION', `Run it on your laptop. A path on bgeissgpu-01 looks like student@bgeissgpu-01:~/project/file.pdb
+scp student@bgeissgpu-01:~/results.tar.gz ~/Downloads/   download
+scp target.pdb student@bgeissgpu-01:~/project/inputs/      upload
 -r   copy a whole folder`),
   du: page('du - disk usage', 'du [-s] [-h] [--max-depth=N] [PATH...]', `-s   one total per PATH
 -h   human-readable sizes (K, M, G)
 -a   list files too, not just folders`),
   module: page('module - load software', 'module avail | list | load NAME | unload NAME | purge', 'Modules add installed software to your PATH.'),
-  conda: page('conda - Python environments', 'conda env list | activate NAME | deactivate', 'Needs "module load anaconda" first.'),
+  boltz: page('boltz - structure prediction with Boltz-2', 'boltz predict IN.fasta --out_dir OUT --use_msa_server', 'Predicts structures. Needs a GPU, so submit it with sbatch.'),
   sbatch: page('sbatch - submit a batch job', 'sbatch SCRIPT', `Reads #SBATCH lines at the top of the script:
 --job-name=NAME   --time=HH:MM:SS   --mem=16G
 --gres=gpu:1      --partition=gpu   --output=slurm-%j.out`),
@@ -104,7 +103,7 @@ scp target.pdb student@geiss-01:~/project/inputs/      upload
 Finished jobs leave the queue; use sacct to see them.`),
   scancel: page('scancel - cancel jobs', 'scancel ID | -n NAME | -u USER', 'You can only cancel your own jobs.'),
   sacct: page('sacct - finished and running jobs', 'sacct [-j ID] [--format=JobID,State,Elapsed,MaxRSS,ReqMem]', 'Shows State and ExitCode for your jobs. --format picks the columns.'),
-  sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', 'Geiss-01 has two partitions: gpu (2 days) and short (1 hour). -o "%P %G" also shows the GPUs (GRES).'),
+  sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', 'bgeissgpu-01 has two partitions: gpu (2 days) and short (1 hour). -o "%P %G" also shows the GPUs (GRES).'),
   srun: page('srun - run inside a Slurm allocation', 'srun [OPTIONS] COMMAND', `srun --gres=gpu:1 --pty bash   interactive shell with one GPU
 exit                            leave and give the GPU back`),
   'nvidia-smi': page('nvidia-smi - GPU status', 'nvidia-smi', 'Lists GPUs, memory in use and utilization.'),

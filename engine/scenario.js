@@ -181,7 +181,7 @@ export class Session {
       for (const d of ['Desktop', 'Documents', 'Downloads']) lvfs.mkdir(`${lapHome}/${d}`, { parents: true });
       buildFiles(lvfs, lap.files, lapHome, now);
       this.laptop = new Shell({ vfs: lvfs, user, kind: 'laptop', host: 'laptop', home: lapHome, cwd: lvfs.resolve(lap.cwd ?? '~', lapHome, lapHome), cluster: new Cluster({ user, now, gpusBusy: 0 }) });
-      this.laptop.remotes['geiss-01'] = this.shell;
+      this.laptop.remotes['bgeissgpu-01'] = this.shell;
       this.machines.laptop = this.laptop;
     }
 

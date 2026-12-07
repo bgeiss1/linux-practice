@@ -4,7 +4,7 @@
   "order": 12,
   "tier": 4,
   "title": "Set up a work session",
-  "story": "You'll spend the afternoon testing GPU code. Start an interactive job with {{gpus}} GPUs, {{mem}} GB of memory and {{hours.0}} hours, load the cuda module inside it, check that you can see your GPUs, then leave the job.",
+  "story": "You'll spend the afternoon testing GPU code. Start an interactive job with {{gpus}} GPUs, {{mem}} GB of memory and {{hours.0}} hours, load the gromacs module inside it, check that you can see your GPUs, then leave the job.",
   "vars": {
     "gpus": [
       "2",
@@ -43,11 +43,11 @@
       }
     },
     {
-      "text": "Load cuda and check your GPUs",
+      "text": "Load gromacs and check your GPUs",
       "check": {
         "all": [
           {
-            "moduleLoaded": "cuda"
+            "moduleLoaded": "gromacs"
           },
           {
             "ran": "nvidia-smi",
@@ -67,11 +67,11 @@
     }
   ],
   "hints": [
-    "Time is `--time=HH:MM:SS`. `srun --gres=gpu:{{gpus}} --mem={{mem}}G --time={{hours.0}}:00:00 --pty bash`, then `module load cuda`, `nvidia-smi`, `exit`."
+    "Time is `--time=HH:MM:SS`. `srun --gres=gpu:{{gpus}} --mem={{mem}}G --time={{hours.0}}:00:00 --pty bash`, then `module load gromacs`, `nvidia-smi`, `exit`."
   ],
   "solution": [
     "srun --gres=gpu:{{gpus}} --mem={{mem}}G --time={{hours.0}}:00:00 --pty bash",
-    "module load cuda",
+    "module load gromacs",
     "nvidia-smi",
     "exit"
   ]

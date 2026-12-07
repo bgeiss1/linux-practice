@@ -7,7 +7,7 @@
   "story": "To test something on a GPU, ask Slurm for an interactive session with one GPU. Check that you can see it, then give it back.",
   "lesson": {
     "title": "Asking for one GPU",
-    "intro": "You never use a GPU on Geiss-01 directly. You ask Slurm for one, and it gives you a shell where that GPU is yours.",
+    "intro": "You never use a GPU on bgeissgpu-01 directly. You ask Slurm for one, and it gives you a shell where that GPU is yours.",
     "parts": [
       {
         "code": "srun",

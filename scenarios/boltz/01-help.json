@@ -1,0 +1,74 @@
+{
+  "id": "boltz-01-help",
+  "track": "boltz",
+  "order": 1,
+  "tier": 1,
+  "title": "Read the manual first",
+  "story": "Boltz-2 predicts structures from sequence. Before running anything, load the module and read what `boltz predict` can do.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "files": {}
+    }
+  },
+  "tasks": [
+    {
+      "text": "Load the boltz-2 module",
+      "check": {
+        "moduleLoaded": "boltz-2"
+      }
+    },
+    {
+      "text": "Show the options for boltz predict",
+      "check": {
+        "ran": "boltz",
+        "lineHas": "--help"
+      }
+    }
+  ],
+  "hints": [
+    "`module avail` lists the modules. The one you want is boltz-2.",
+    "`module load boltz-2`, then `boltz predict --help`.",
+    "Look for `--out_dir`, `--use_msa_server` and `--diffusion_samples`. You will use all three."
+  ],
+  "solution": [
+    "module load boltz-2",
+    "boltz predict --help"
+  ]
+}

@@ -85,8 +85,7 @@
   ],
   "solution": [
     "srun --gres=gpu:1 --mem=32G --pty bash",
-    "module load anaconda",
-    "conda activate chai",
+        "module load chai-1",
     "chai-lab fold --num-diffn-samples 10 --seed {{seed}} {{seq.0}}.fasta {{seq.0}}_s{{seed}}",
     "exit"
   ]

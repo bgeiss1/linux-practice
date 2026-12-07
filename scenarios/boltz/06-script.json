@@ -1,0 +1,91 @@
+{
+  "id": "boltz-06-script",
+  "track": "boltz",
+  "order": 6,
+  "tier": 2,
+  "title": "Put it in a job script",
+  "story": "A --wrap line is fine once. Anything you will run again belongs in a script you can read, edit and keep. fold.sh is written for you: read it, submit it, and find the job's log.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/{{seq.0}}.fasta": ">A|protein\n{{seq.1}}\n",
+        "~/{{project}}/fold.sh": "#!/bin/bash\n#SBATCH --job-name=fold\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=01:00:00\n#SBATCH --output=fold-%j.out\n\nmodule load boltz-2\n\nboltz predict {{seq.0}}.fasta \\\n  --out_dir out \\\n  --use_msa_server\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Read fold.sh before you run it",
+      "check": {
+        "ran": "cat",
+        "lineHas": "fold.sh"
+      }
+    },
+    {
+      "text": "Submit it",
+      "check": {
+        "jobSubmitted": {
+          "name": "fold"
+        }
+      }
+    },
+    {
+      "text": "Wait for the structure",
+      "check": {
+        "isFile": "~/{{project}}/out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json"
+      }
+    }
+  ],
+  "hints": [
+    "`cat fold.sh`. Every `#SBATCH` line is an option you would otherwise type.",
+    "`sbatch fold.sh`, then `squeue --me` until it is gone.",
+    "The job's output lands in fold-JOBID.out, named by the --output line."
+  ],
+  "solution": [
+    "cat fold.sh",
+    "sbatch fold.sh",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me"
+  ]
+}

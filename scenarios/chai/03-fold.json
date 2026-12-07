@@ -13,8 +13,8 @@
         "note": "An interactive job with 1 GPU and 32 GB of memory."
       },
       {
-        "code": "conda activate chai",
-        "note": "Switch on the environment that has `chai-lab` (after `module load anaconda`)."
+        "code": "module load chai-1",
+        "note": "Switch on the environment that has `chai-lab` (after `module avail`)."
       },
       {
         "code": "chai-lab fold",
@@ -102,13 +102,12 @@
   ],
   "hints": [
     "`srun --gres=gpu:1 --mem=32G --pty bash` first.",
-    "Inside: `module load anaconda`, `conda activate chai`, then `chai-lab fold {{seq.0}}.fasta {{seq.0}}_chai`.",
+    "Inside: `module load chai-1`, then `chai-lab fold {{seq.0}}.fasta {{seq.0}}_chai`.",
     "Type `exit` when it says it wrote the structures."
   ],
   "solution": [
     "srun --gres=gpu:1 --mem=32G --pty bash",
-    "module load anaconda",
-    "conda activate chai",
+        "module load chai-1",
     "chai-lab fold {{seq.0}}.fasta {{seq.0}}_chai",
     "exit"
   ]

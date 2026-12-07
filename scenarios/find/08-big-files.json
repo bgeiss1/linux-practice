@@ -4,7 +4,7 @@
   "order": 8,
   "tier": 3,
   "title": "Over quota",
-  "story": "Geiss-01 says your home folder is over quota. Two leftover trajectory files over 100 MB are to blame. Find them and delete them, without touching anything else.",
+  "story": "bgeissgpu-01 says your home folder is over quota. Two leftover trajectory files over 100 MB are to blame. Find them and delete them, without touching anything else.",
   "vars": {
     "project": [
       "binder_design",

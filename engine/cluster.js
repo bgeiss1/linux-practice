@@ -1,12 +1,17 @@
-// Simulated Geiss-01: one machine with 8 GPUs and ~190 GB RAM, Slurm,
-// environment modules, and conda. Time moves forward one step per command.
+// Simulated bgeissgpu-01: one machine with 8 GPUs and 188 GB RAM, Slurm and
+// Lmod environment modules. Time moves forward one step per command.
+// The numbers here come from the real host (nvidia-smi, sinfo -N -l,
+// scontrol show partition) so the practice terminal matches what students see.
 
 export const NODE = {
-  name: 'geiss-01',
+  name: 'bgeissgpu-01',
+  fqdn: 'bgeissgpu-01.cvmbs.colostate.edu',
   gpus: 8,
   gpuModel: 'NVIDIA RTX PRO 6000 Blackwell',
   gpuMemMiB: 97887,
-  memGB: 190,
+  memGB: 188,
+  // What Slurm reports for the node, in MB.
+  memMB: 193106,
   // Slurm keeps 16 GB for the system (MemSpecLimit), so jobs share the rest.
   jobMemGB: 174,
   cpus: 64,
@@ -17,37 +22,28 @@ export const NODE = {
 
 export const defaultMemGB = (gpus) => (gpus > 0 ? gpus * NODE.defMemPerGpuGB : NODE.defMemGB);
 
+// bgeissgpu-01 has exactly one partition and no time limit on it.
 export const PARTITIONS = {
-  gpu: { limitMin: 48 * 60, default: true },
-  short: { limitMin: 60, default: false },
+  compute: { limitMin: Infinity, default: true },
 };
 
 export const MODULES = [
-  { name: 'anaconda', version: '2025.06', provides: ['conda'] },
-  { name: 'cuda', version: '12.8', provides: ['nvcc'] },
-  { name: 'rosetta', version: '3.14', provides: ['relax.linuxgccrelease', 'rosetta_scripts.linuxgccrelease'] },
-  { name: 'pyrosetta', version: '2025.03', provides: [] },
-  { name: 'alphafold', version: '2.3.2', provides: ['run_alphafold.py'] },
-  { name: 'colabfold', version: '1.5.5', provides: ['colabfold_batch'] },
-  { name: 'gromacs', version: '2024.4', provides: ['gmx'] },
+  { name: 'alphafold3', version: 'v3.0.5', provides: ['alphafold3'] },
+  { name: 'autodock_vina', version: '1.2.7', provides: ['mk_prepare_ligand.py', 'mk_prepare_receptor.py'] },
+  { name: 'bindcraft2', version: '1.0.4', provides: ['bindcraft'] },
+  { name: 'boltz-2', version: '2.2.0', provides: ['boltz'] },
+  { name: 'chai-1', version: '0.6.1', provides: ['chai-lab'] },
+  { name: 'gromacs', version: '2026.4', provides: ['gmx'] },
+  { name: 'haddock', version: '2026.11.0', provides: ['haddock3'] },
+  { name: 'openmm', version: '8.6.1', provides: ['openmm-python'] },
+  { name: 'proteinmpnn', version: '1.0.1', provides: ['proteinmpnn', 'proteinmpnn-helper'] },
+  { name: 'rfd4', version: '2026.11', provides: ['rfd4-generate', 'rfd4-evaluate'] },
+  { name: 'rosetta', version: '1.0.0', provides: ['relax.linuxgccrelease', 'rosetta_scripts.linuxgccrelease'] },
 ];
 
-// Conda environments. Some put commands on PATH when active (chai-lab,
-// rfd4-generate); ProteinMPNN is a GitHub repo cloned into /opt whose scripts
-// you run with the python from its environment.
-export const CONDA_ENVS = {
-  base: {},
-  proteinmpnn: {
-    scripts: [
-      '/opt/ProteinMPNN/protein_mpnn_run.py',
-      '/opt/ProteinMPNN/helper_scripts/parse_multiple_chains.py',
-      '/opt/ProteinMPNN/helper_scripts/assign_fixed_chains.py',
-      '/opt/ProteinMPNN/helper_scripts/make_fixed_positions_dict.py',
-    ],
-  },
-  chai: { commands: ['chai-lab'] },
-  rfd4: { commands: ['rfd4-generate', 'rfd4-evaluate'] },
-};
+// bgeissgpu-01 has no conda and no micromamba for students: every tool comes
+// from an Lmod module. These stay as empty stubs so the shell keeps compiling.
+export const CONDA_ENVS = {};
 
 export const REPO_SCRIPTS = Object.fromEntries(
   Object.entries(CONDA_ENVS).flatMap(([env, e]) => (e.scripts ?? []).map((p) => [p, env])),
@@ -79,7 +75,7 @@ export class Cluster {
     const others = [
       { user: 'ahernandez', name: 'rfdiff', gpus: 1, memGB: 16 },
       { user: 'kpatel', name: 'af2_screen', gpus: 1, memGB: 32 },
-      { user: 'mlee', name: 'colabfold', gpus: 2, memGB: 48 },
+      { user: 'mlee', name: 'boltz', gpus: 2, memGB: 48 },
       { user: 'jnguyen', name: 'relax', gpus: 1, memGB: 16 },
       { user: 'tbrooks', name: 'gmx_md', gpus: 1, memGB: 16 },
       { user: 'rsingh', name: 'chai_fold', gpus: 1, memGB: 24 },
@@ -150,11 +146,9 @@ export class Cluster {
   }
 
   missingCommandTip(cmd) {
-    if (cmd === 'conda') return 'The `conda` command appears only after its module is loaded. Try `module load anaconda`.';
+    if (cmd === 'conda' || cmd === 'micromamba' || cmd === 'mamba') return 'There is no conda on bgeissgpu-01. Every tool comes from an Lmod module: run `module avail` to see them, then `module load NAME`.';
     const mod = MODULES.find((m) => m.provides.includes(cmd));
     if (mod) return `\`${cmd}\` comes from a module. Try \`module avail\`, then \`module load ${mod.name}\`.`;
-    const env = envForCommand(cmd);
-    if (env) return `\`${cmd}\` is installed in the \`${env}\` conda environment. Run \`module load anaconda\`, then \`conda activate ${env}\`.`;
     const script = repoScriptNamed(cmd);
     if (script) return `\`${cmd.split('/').pop()}\` is a Python script in ${script.slice(0, script.lastIndexOf('/'))}. Activate the \`${REPO_SCRIPTS[script]}\` environment, then run \`python ${script}\`.`;
     return null;
@@ -207,7 +201,7 @@ export class Cluster {
       const tail = {
         COMPLETED: '',
         FAILED: job.live ? '' : 'Error: job script exited with status 1\n',
-        TIMEOUT: `slurmstepd: error: *** JOB ${job.id} ON geiss-01 CANCELLED DUE TO TIME LIMIT ***\n`,
+        TIMEOUT: `slurmstepd: error: *** JOB ${job.id} ON bgeissgpu-01 CANCELLED DUE TO TIME LIMIT ***\n`,
         OUT_OF_MEMORY: `slurmstepd: error: Detected 1 oom_kill event in StepId=${job.id}.batch. Some of the step tasks have been OOM Killed.\n`,
       }[job.result] ?? '';
       try {

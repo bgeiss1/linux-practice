@@ -1,29 +1,54 @@
-// The design tools a student can run. Module tools (colabfold_batch, gmx,
-// Rosetta, AlphaFold) are on PATH once their module is loaded; chai-lab and
-// rfd4-generate once their conda environment is active. ProteinMPNN is a repo
-// in /opt whose scripts run with the python of its conda environment. Each
-// stand-in lives in engine/tools/ and writes small, realistic outputs so later
-// steps have something to find.
+// The design tools a student can run. Every one of them comes from an Lmod
+// module on bgeissgpu-01, so each is on PATH once `module load NAME` has run
+// and not before. Each stand-in lives in engine/tools/ and writes small,
+// realistic outputs so later steps have something to find. Modules that are
+// installed on the real host but not worth simulating for a Linux course get
+// notSimulated(), which says so rather than pretending the command is missing.
 
 import { MODULES, REPO_SCRIPTS, envForCommand } from '../cluster.js';
 import { joinPath } from '../vfs.js';
 import { LIBRARY } from '../library.js';
 import { stem, readArgs, needInput, write, hasGpu, noGpu } from '../tools/common.js';
-import { colabfold } from '../tools/colabfold.js';
+import { boltz } from '../tools/boltz.js';
 import { chaiLab } from '../tools/chai.js';
 import { MPNN_RUNNERS } from '../tools/mpnn.js';
 import { rfd4Generate, rfd4Evaluate } from '../tools/rfd4.js';
 import { gmx } from '../tools/gromacs.js';
 
+// Installed on bgeissgpu-01, but outside what this site teaches.
+function notSimulated(ctx) {
+  ctx.out(`(practice site: \`${ctx.name}\` is installed on bgeissgpu-01 but is not simulated here. The Linux skills are the same; you will run it for real on the server.)\n`, 'dim');
+  return 0;
+}
+
+// proteinmpnn-helper NAME ... runs one of ProteinMPNN's helper scripts.
+function mpnnHelper(ctx) {
+  const [which, ...rest] = ctx.args;
+  const key = which && !which.startsWith('-') ? (which.endsWith('.py') ? which : `${which}.py`) : null;
+  if (!key || !MPNN_RUNNERS[key]) {
+    ctx.err(`usage: proteinmpnn-helper {parse_multiple_chains,assign_fixed_chains,make_fixed_positions_dict} [options]\n`);
+    ctx.coach('mpnn-helper', 'Name the helper first, then its options: `proteinmpnn-helper parse_multiple_chains --input_path=pdbs/ --output_path=parsed.jsonl`.');
+    return 2;
+  }
+  return MPNN_RUNNERS[key]({ ...ctx, name: key }, rest);
+}
+
 const TOOLS = {
-  colabfold_batch: colabfold,
+  boltz,
+  proteinmpnn: (ctx) => MPNN_RUNNERS['protein_mpnn_run.py']({ ...ctx, name: 'proteinmpnn' }, ctx.args),
+  'proteinmpnn-helper': mpnnHelper,
+  alphafold3: notSimulated,
+  bindcraft: notSimulated,
+  haddock3: notSimulated,
+  'openmm-python': notSimulated,
+  'mk_prepare_ligand.py': notSimulated,
+  'mk_prepare_receptor.py': notSimulated,
   'chai-lab': chaiLab,
   'rfd4-generate': rfd4Generate,
   'rfd4-evaluate': rfd4Evaluate,
   gmx,
   'relax.linuxgccrelease': rosetta,
   'rosetta_scripts.linuxgccrelease': rosetta,
-  'run_alphafold.py': alphafold,
 };
 
 // Rosetta flags are single-dash: relax.linuxgccrelease -s in.pdb
@@ -37,17 +62,6 @@ function rosetta(ctx) {
   return 0;
 }
 
-function alphafold(ctx) {
-  if (!hasGpu(ctx)) return noGpu(ctx);
-  const { opts } = readArgs(ctx.args);
-  const fasta = needInput(ctx, opts.fasta_paths, '--fasta_paths');
-  if (!fasta) return 1;
-  if (!opts.output_dir) { ctx.err('FATAL Flags parsing error: flag --output_dir=None: Flag --output_dir must have a value other than None.\n'); return 1; }
-  const out = ctx.sh.resolve(joinPath(opts.output_dir, stem(fasta)));
-  write(ctx, joinPath(out, 'ranked_0.pdb'), LIBRARY['pdb:small']());
-  ctx.out(`I1024 run_alphafold.py] Predicting ${stem(fasta)}\nI1024 run_alphafold.py] Final timings for ${stem(fasta)}: predict 512.3 s\n`);
-  return 0;
-}
 
 // A tool by command name, and whether its module is loaded or its conda
 // environment is active.

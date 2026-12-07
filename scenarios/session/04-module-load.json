@@ -14,9 +14,9 @@
   },
   "tasks": [
     {
-      "text": "Load the colabfold module",
+      "text": "Load the boltz-2 module",
       "check": {
-        "moduleLoaded": "colabfold"
+        "moduleLoaded": "boltz-2"
       }
     },
     {
@@ -29,11 +29,11 @@
   ],
   "hints": [
     "`module load NAME` loads a module.",
-    "`module load colabfold`, then `module list`.",
-    "Run `module load colabfold`, then `module list` to see it."
+    "`module load boltz-2`, then `module list`.",
+    "Run `module load boltz-2`, then `module list` to see it."
   ],
   "solution": [
-    "module load colabfold",
+    "module load boltz-2",
     "module list"
   ]
 }

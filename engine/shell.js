@@ -8,13 +8,13 @@ import { COMMANDS } from './commands/index.js';
 import { toolFor, runTool } from './commands/tools.js';
 import { JobKill } from './tools/common.js';
 
-export const HOST = 'geiss-01';
+export const HOST = 'bgeissgpu-01';
 
-// Commands that only exist on Geiss-01, not on the student's laptop.
-const CLUSTER_ONLY = new Set(['module', 'ml', 'conda', 'sbatch', 'squeue', 'scancel', 'sacct', 'seff', 'sinfo', 'srun', 'nvidia-smi']);
+// Commands that only exist on bgeissgpu-01, not on the student's laptop.
+const CLUSTER_ONLY = new Set(['module', 'ml', 'sbatch', 'squeue', 'scancel', 'sacct', 'seff', 'sinfo', 'srun', 'nvidia-smi']);
 
 export class Shell {
-  // kind is 'cluster' (Geiss-01) or 'laptop' (the student's own computer).
+  // kind is 'cluster' (bgeissgpu-01) or 'laptop' (the student's own computer).
   // remotes maps host names to other shells, for scp.
   constructor({ vfs = new VFS(), user = 'student', cwd, cluster, kind = 'cluster', host = HOST, home } = {}) {
     this.vfs = vfs;
@@ -117,7 +117,7 @@ export class Shell {
     return found.map((f) => f.shown).filter(Boolean);
   }
 
-  // The shell for a host name like "geiss-01" or "geiss-01.colostate.edu".
+  // The shell for a host name like "bgeissgpu-01" or "bgeissgpu-01.colostate.edu".
   remoteFor(host) {
     const name = host.toLowerCase();
     return Object.entries(this.remotes).find(([h]) => name === h || name.startsWith(h + '.'))?.[1] ?? null;
@@ -368,7 +368,7 @@ export class Shell {
     if (name.includes('/')) return COMMANDS.__script(ctx, name);
     if (this.kind === 'laptop' && (CLUSTER_ONLY.has(name) || toolFor(name, this.cluster) || repoScriptNamed(name))) {
       ctx.err(`zsh: command not found: ${name}\n`);
-      ctx.coach('laptop-only', `\`${name}\` runs on Geiss-01, not on your laptop. Switch to the Geiss-01 tab.`);
+      ctx.coach('laptop-only', `\`${name}\` runs on bgeissgpu-01, not on your laptop. Switch to the bgeissgpu-01 tab.`);
       return 127;
     }
     const fn = Object.hasOwn(COMMANDS, name) && !name.startsWith('__') ? COMMANDS[name] : null;

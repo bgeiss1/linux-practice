@@ -5,10 +5,10 @@
       "id": "tree",
       "title": "Folders, paths and your home",
       "before": "navigate-01-where-am-i",
-      "summary": "How files are organized on Geiss-01, and the two commands that tell you where you are and what is around you.",
+      "summary": "How files are organized on bgeissgpu-01, and the two commands that tell you where you are and what is around you.",
       "blocks": [
         {
-          "text": "Everything on Geiss-01 lives in one big tree of folders (Linux calls them directories). The top of the tree is `/`, called the root. Every other folder hangs below it: `/home`, `/scratch`, `/opt`, and so on.\n\nYou have your own folder at `/home/student`. It's called your home folder, and the shortcut `~` (tilde) always means it. When you log in, you start there."
+          "text": "Everything on bgeissgpu-01 lives in one big tree of folders (Linux calls them directories). The top of the tree is `/`, called the root. Every other folder hangs below it: `/home`, `/scratch`, `/opt`, and so on.\n\nYou have your own folder at `/home/student`. It's called your home folder, and the shortcut `~` (tilde) always means it. When you log in, you start there."
         },
         {
           "example": {
@@ -17,7 +17,7 @@
           }
         },
         {
-          "text": "At any moment your terminal is \"in\" one folder, called the working directory. Commands look for files there unless you say otherwise. The prompt shows it: `student@geiss-01:~$` means you are in `~`."
+          "text": "At any moment your terminal is \"in\" one folder, called the working directory. Commands look for files there unless you say otherwise. The prompt shows it: `student@bgeissgpu-01:~$` means you are in `~`."
         },
         {
           "command": {

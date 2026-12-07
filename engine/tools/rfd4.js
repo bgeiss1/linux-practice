@@ -1,4 +1,4 @@
-// RFD4-Proteina (IPD and NVIDIA, from `conda activate rfd4`).
+// RFD4-Proteina (IPD and NVIDIA, from `module load rfd4`).
 //   rfd4-generate inputs=binder.yaml out_dir=./runs/first [num_replicates=2]
 //                 [inference_experiment=quickstart] ['~metrics']
 // The YAML file holds one or more named design specs:

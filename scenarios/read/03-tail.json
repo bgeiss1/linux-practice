@@ -34,7 +34,7 @@
         "~/{{project}}/slurm-{{jobid}}.out": {
           "repeat": {
             "n": 80,
-            "before": "Job started on geiss-01\n",
+            "before": "Job started on bgeissgpu-01\n",
             "text": "design step {{n}}: ok\n",
             "after": "Job {{jobid}} finished: {{ndes}} designs written\n"
           }

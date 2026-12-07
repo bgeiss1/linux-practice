@@ -17,7 +17,7 @@
         "note": "\"Generic resource\" `gpu`, count 2. The number after the last colon is how many GPUs."
       }
     ],
-    "why": "Read the request before you submit someone else's script. A job asking for 4 GPUs takes half of Geiss-01.",
+    "why": "Read the request before you submit someone else's script. A job asking for 4 GPUs takes half of bgeissgpu-01.",
     "without": "No `--gres` line means no GPU at all."
   },
   "vars": {
@@ -45,7 +45,7 @@
     "cluster": {
       "cwd": "~/{{project}}",
       "files": {
-        "~/{{project}}/{{script}}": "#!/bin/bash\n#SBATCH --job-name=batch\n#SBATCH --partition=gpu\n#SBATCH --gres=gpu:{{gpus}}\n#SBATCH --time=02:00:00\n#SBATCH --mem=16G\n#SBATCH --output=slurm-%j.out\n\nmodule load anaconda\nconda activate proteinmpnn\n\npython /opt/ProteinMPNN/protein_mpnn_run.py \\\n  --pdb_path inputs/target.pdb \\\n  --out_folder outputs/\n"
+        "~/{{project}}/{{script}}": "#!/bin/bash\n#SBATCH --job-name=batch\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:{{gpus}}\n#SBATCH --time=02:00:00\n#SBATCH --mem=16G\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\n\nproteinmpnn \\\n  --pdb_path inputs/target.pdb \\\n  --out_folder outputs/\n"
       }
     }
   },

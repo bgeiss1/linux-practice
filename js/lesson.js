@@ -41,7 +41,7 @@ function blockHTML(block, bi) {
         ${v.tasks && v.text ? `<p>${fmt(v.text)}</p>` : ''}
         ${tasks.length > 1 ? `<ol class="tasks">${tasks.map((tk) => `<li><span class="box"></span><span>${fmt(tk.text)}</span></li>`).join('')}</ol>` : `<p>${fmt(tasks[0].text)}</p>`}
         <div class="term lz-term">
-          <div class="term-bar"><span>${v.on === 'laptop' ? 'Your laptop' : 'student@geiss-01'}</span><span>practice copy</span></div>
+          <div class="term-bar"><span>${v.on === 'laptop' ? 'Your laptop' : 'student@bgeissgpu-01'}</span><span>practice copy</span></div>
           <div class="screen" data-machine="${v.on === 'laptop' ? 'laptop' : 'cluster'}">
             <div class="log"></div>
             <div class="inrow"><span class="prompt"></span><input class="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Practice terminal for this step"></div>

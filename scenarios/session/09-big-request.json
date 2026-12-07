@@ -28,7 +28,7 @@
       }
     ],
     "why": "Slurm reserves exactly what you ask for. Big structure predictions need several GPUs and a lot of memory, and the GPUs and memory you hold can't go to anyone else until you `exit`. In this course each student can hold at most 2 GPUs and 48 GB at a time.",
-    "without": "Leave out `--mem` and you get the default, 16 GB for each GPU, so a big job runs out of memory. Ask for more than Geiss-01 can give a job (8 GPUs, about 174 GB) and Slurm refuses: \"Requested node configuration is not available\"."
+    "without": "Leave out `--mem` and you get the default, 16 GB for each GPU, so a big job runs out of memory. Ask for more than bgeissgpu-01 can give a job (8 GPUs, about 174 GB) and Slurm refuses: \"Requested node configuration is not available\"."
   },
   "vars": {
     "gpus": [

@@ -1,0 +1,91 @@
+{
+  "id": "boltz-10-override",
+  "track": "boltz",
+  "order": 10,
+  "tier": 4,
+  "title": "Run it again, and in PDB",
+  "story": "You already have predictions for {{seq.0}} in out/. Boltz leaves finished work alone, so a second run does nothing. Run it again with three samples, as PDB rather than mmCIF, and make it overwrite what is there.",
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "seq": [
+      [
+        "binder_01",
+        "MLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI"
+      ],
+      [
+        "des_4471",
+        "MKIDIALPEALKKALGKEKAGLEEALPRKKKIDLPERKEADELDKLKLLKPELPARKEVRKEKL"
+      ],
+      [
+        "il7r_min",
+        "MAVEIAEEKKKLGELEDKRKEALLRAKLLAALAAAAAAEILLELPVAAAKRKEKEERVKDRVDK"
+      ],
+      [
+        "pdl1_b3",
+        "MLEPIKDADEAEKRLAEVEELLRAAAEKREPAKELPAKEEPALAKKAEALEAEIEAEGKAIEEV"
+      ],
+      [
+        "her2_mb7",
+        "MKKEKEALLAELELKKRVELGEKEPAEDEEKAAIEEDVLLKGLEERAKRKAKAEEAKGEIEELP"
+      ],
+      [
+        "tnf_c12",
+        "MEEKERGAKLREKKGLEAEERLLEREEARIELKKGELDLLLERDGERLLAEGLKRKLAVKERKA"
+      ]
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "liveJobs": true,
+      "files": {
+        "~/{{project}}/{{seq.0}}.fasta": ">A|protein\n{{seq.1}}\n",
+        "~/{{project}}/out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/confidence_{{seq.0}}_model_0.json": "{\n    \"confidence_score\": 0.6611\n}\n",
+        "~/{{project}}/out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/{{seq.0}}_model_0.cif": "data_{{seq.0}}\n#\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Submit a run with --override, 3 samples and PDB output",
+      "check": {
+        "all": [
+          {
+            "ran": "sbatch",
+            "lineHas": "--override"
+          },
+          {
+            "ran": "sbatch",
+            "lineHas": "--output_format pdb"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Wait for the PDB files",
+      "check": {
+        "isFile": "~/{{project}}/out/boltz_results_{{seq.0}}/predictions/{{seq.0}}/{{seq.0}}_model_2.pdb"
+      }
+    }
+  ],
+  "hints": [
+    "Without `--override` Boltz finds the finished prediction and skips it.",
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server --diffusion_samples 3 --output_format pdb --override\"",
+    "mmCIF is the default and the better format to keep. PDB is for tools that still cannot read mmCIF."
+  ],
+  "solution": [
+    "sbatch --gres=gpu:1 --mem=32G --wrap=\"module load boltz-2 && boltz predict {{seq.0}}.fasta --out_dir out --use_msa_server --diffusion_samples 3 --output_format pdb --override\"",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me"
+  ]
+}

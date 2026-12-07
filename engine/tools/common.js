@@ -140,7 +140,7 @@ export function noGpu(ctx, error = 'RuntimeError: No CUDA GPUs are available') {
     ? 'This job script never asked for a GPU. Add `#SBATCH --gres=gpu:1` near the top and submit it again.'
     : cluster.interactive
       ? 'Your interactive job has no GPU. `exit`, then start one with `srun --gres=gpu:1 --mem=32G --pty bash`.'
-      : 'Geiss-01 only gives you a GPU through Slurm. Start an interactive job with `srun --gres=gpu:1 --mem=32G --pty bash`, or submit a job script with `sbatch`.');
+      : 'bgeissgpu-01 only gives you a GPU through Slurm. Start an interactive job with `srun --gres=gpu:1 --mem=32G --pty bash`, or submit a job script with `sbatch`.');
   return 1;
 }
 

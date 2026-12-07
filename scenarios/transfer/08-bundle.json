@@ -4,7 +4,7 @@
   "order": 8,
   "tier": 3,
   "title": "Bundle, then download",
-  "story": "{{run}} has hundreds of small files, which scp copies slowly one at a time. On Geiss-01, pack the {{run}} folder into {{run}}.tar.gz, then download that one file to Downloads on your laptop.",
+  "story": "{{run}} has hundreds of small files, which scp copies slowly one at a time. On bgeissgpu-01, pack the {{run}} folder into {{run}}.tar.gz, then download that one file to Downloads on your laptop.",
   "vars": {
     "project": [
       "binder_design",
@@ -42,7 +42,7 @@
   },
   "tasks": [
     {
-      "text": "Make {{run}}.tar.gz on Geiss-01",
+      "text": "Make {{run}}.tar.gz on bgeissgpu-01",
       "check": {
         "archiveHas": {
           "path": "~/{{project}}/runs/{{run}}.tar.gz",
@@ -67,12 +67,12 @@
     }
   ],
   "hints": [
-    "`tar -czf {{run}}.tar.gz {{run}}` in the Geiss-01 tab, then `scp` the .tar.gz from the Laptop tab."
+    "`tar -czf {{run}}.tar.gz {{run}}` in the bgeissgpu-01 tab, then `scp` the .tar.gz from the Laptop tab."
   ],
   "solution": [
     "tar -czf {{run}}.tar.gz {{run}}",
     {
-      "laptop": "scp student@geiss-01:~/{{project}}/runs/{{run}}.tar.gz ~/Downloads/"
+      "laptop": "scp student@bgeissgpu-01:~/{{project}}/runs/{{run}}.tar.gz ~/Downloads/"
     }
   ]
 }

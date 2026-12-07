@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Read the README",
-  "story": "Every project on Geiss-01 has a README.txt. Read the one in {{project}} and report which chain is the target.",
+  "story": "Every project on bgeissgpu-01 has a README.txt. Read the one in {{project}} and report which chain is the target.",
   "vars": {
     "project": [
       "binder_design",

@@ -1,5 +1,5 @@
-// scp between the student's laptop and Geiss-01. Remote paths look like
-// student@geiss-01:~/project/file.pdb; a relative remote path starts in the
+// scp between the student's laptop and bgeissgpu-01. Remote paths look like
+// student@bgeissgpu-01:~/project/file.pdb; a relative remote path starts in the
 // remote home folder, as with real scp.
 
 import { VFS, basename } from '../vfs.js';
@@ -18,12 +18,12 @@ function locate(ctx, spec) {
   const remote = ctx.sh.remoteFor(spec.host);
   if (!remote) {
     ctx.err(`ssh: Could not resolve hostname ${spec.host}: nodename nor servname provided, or not known\nscp: Connection closed\n`);
-    ctx.coach('scp-host', 'Check the server name. On Geiss-01, `hostname` prints it.');
+    ctx.coach('scp-host', 'Check the server name. On bgeissgpu-01, `hostname` prints it.');
     return null;
   }
   if (spec.user !== remote.user) {
     ctx.err(`${spec.user}@${spec.host}: Permission denied (publickey,password).\nscp: Connection closed\n`);
-    ctx.coach('scp-user', `Your Geiss-01 user name is \`${remote.user}\`. On Geiss-01, \`whoami\` prints it.`);
+    ctx.coach('scp-user', `Your bgeissgpu-01 user name is \`${remote.user}\`. On bgeissgpu-01, \`whoami\` prints it.`);
     return null;
   }
   const abs = remote.vfs.resolve(spec.path || '~', remote.home, remote.home);
@@ -34,19 +34,19 @@ export function scp(ctx) {
   const { sh } = ctx;
   if (sh.kind === 'cluster') {
     ctx.err('ssh: connect to host my-laptop port 22: Connection refused\nscp: Connection closed\n');
-    ctx.coach('scp-side', 'Your laptop can reach Geiss-01, but Geiss-01 can\'t reach your laptop. Run `scp` in your laptop\'s terminal (the Laptop tab).');
+    ctx.coach('scp-side', 'Your laptop can reach bgeissgpu-01, but bgeissgpu-01 can\'t reach your laptop. Run `scp` in your laptop\'s terminal (the Laptop tab).');
     return 1;
   }
   const flags = new Set(ctx.args.filter((a) => /^-[a-zA-Z]+$/.test(a)).flatMap((a) => [...a.slice(1)]));
   const args = ctx.args.filter((a) => !/^-[a-zA-Z]+$/.test(a));
   if (args.length < 2) {
     ctx.err('usage: scp [-r] source ... target\n');
-    ctx.coach('scp-args', 'scp needs a source and a destination, for example `scp student@geiss-01:~/results.tar.gz .`');
+    ctx.coach('scp-args', 'scp needs a source and a destination, for example `scp student@bgeissgpu-01:~/results.tar.gz .`');
     return 1;
   }
   const specs = args.map((a) => parseSpec(ctx, a));
   if (specs.every((s) => s.local)) {
-    ctx.coach('scp-colon', 'Neither path names a server. A remote path needs a colon: `student@geiss-01:path/on/server`.');
+    ctx.coach('scp-colon', 'Neither path names a server. A remote path needs a colon: `student@bgeissgpu-01:path/on/server`.');
   }
   const dest = locate(ctx, specs.pop());
   if (!dest) return 1;
@@ -59,7 +59,7 @@ export function scp(ctx) {
   for (const spec of specs) {
     const src = locate(ctx, spec);
     if (!src) return 1;
-    // A remote glob like student@geiss-01:~/run/*.pdb is expanded on the server.
+    // A remote glob like student@bgeissgpu-01:~/run/*.pdb is expanded on the server.
     const matches = /[*?]/.test(spec.path) && !spec.local ? globOn(src.sh, spec.path) : [src.abs];
     if (!matches.length) {
       ctx.err(`scp: ${spec.path}: No such file or directory\n`);
@@ -71,13 +71,13 @@ export function scp(ctx) {
       if (!node) {
         ctx.err(spec.local ? `${spec.path}: No such file or directory\n` : `scp: ${abs}: No such file or directory\n`);
         if (spec.local) missingTip(ctx, spec.path);
-        else ctx.coach('scp-remote-path', 'Relative paths on the server start in your Geiss-01 home folder. On Geiss-01, `pwd` shows the full path to copy.');
+        else ctx.coach('scp-remote-path', 'Relative paths on the server start in your bgeissgpu-01 home folder. On bgeissgpu-01, `pwd` shows the full path to copy.');
         code = 1;
         continue;
       }
       if (node.type === 'dir' && !flags.has('r')) {
         ctx.err(`scp: ${spec.path}: not a regular file\n`);
-        ctx.coach('scp-r', 'Copying a folder needs `scp -r`. Or bundle it on Geiss-01 first with `tar -czf`.');
+        ctx.coach('scp-r', 'Copying a folder needs `scp -r`. Or bundle it on bgeissgpu-01 first with `tar -czf`.');
         code = 1;
         continue;
       }

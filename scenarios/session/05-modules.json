@@ -1,0 +1,48 @@
+{
+  "id": "session-05-modules",
+  "track": "session",
+  "order": 5,
+  "tier": 2,
+  "title": "Load a software module",
+  "story": "Every design tool on bgeissgpu-01 comes from a module: ProteinMPNN from proteinmpnn, Chai-1 from chai-1, RFD4-Proteina from rfd4. There is no conda here, so nothing is on your PATH until you load it. Load the {{env}} module.",
+  "vars": {
+    "env": [
+      "proteinmpnn",
+      "chai-1",
+      "rfd4",
+      "boltz-2",
+      "gromacs"
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~",
+      "files": {}
+    }
+  },
+  "tasks": [
+    {
+      "text": "List the modules that are available",
+      "check": {
+        "ran": "module",
+        "lineHas": "avail"
+      }
+    },
+    {
+      "text": "Load {{env}}",
+      "check": {
+        "moduleLoaded": "{{env}}"
+      }
+    }
+  ],
+  "hints": [
+    "`module avail` lists everything installed. `module list` shows what you have loaded.",
+    "`module avail`, then `module load {{env}}`.",
+    "Run `module avail`, then `module load {{env}}`, then `module list` to check."
+  ],
+  "solution": [
+    "module avail",
+    "module load {{env}}",
+    "module list"
+  ]
+}

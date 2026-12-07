@@ -4,7 +4,7 @@
   "order": 5,
   "tier": 2,
   "title": "A whole folder",
-  "story": "Download the whole {{run}} folder from ~/{{project}}/runs on Geiss-01 into Downloads on your laptop, so you can open the designs in PyMOL.",
+  "story": "Download the whole {{run}} folder from ~/{{project}}/runs on bgeissgpu-01 into Downloads on your laptop, so you can open the designs in PyMOL.",
   "vars": {
     "project": [
       "binder_design",
@@ -59,11 +59,11 @@
   ],
   "hints": [
     "Folders need `-r`, like `cp -r`.",
-    "`scp -r student@geiss-01:~/{{project}}/runs/{{run}} ~/Downloads/`"
+    "`scp -r student@bgeissgpu-01:~/{{project}}/runs/{{run}} ~/Downloads/`"
   ],
   "solution": [
     {
-      "laptop": "scp -r student@geiss-01:~/{{project}}/runs/{{run}} ~/Downloads/"
+      "laptop": "scp -r student@bgeissgpu-01:~/{{project}}/runs/{{run}} ~/Downloads/"
     }
   ]
 }

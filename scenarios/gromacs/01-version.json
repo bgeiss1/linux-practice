@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Meet GROMACS",
-  "story": "GROMACS runs molecular dynamics: it simulates how a protein moves in water. Every GROMACS tool is a subcommand of one program, `gmx`, which comes from a module. Load it and find out which version of GROMACS Geiss-01 has. Type the version number in the answer box.",
+  "story": "GROMACS runs molecular dynamics: it simulates how a protein moves in water. Every GROMACS tool is a subcommand of one program, `gmx`, which comes from a module. Load it and find out which version of GROMACS bgeissgpu-01 has. Type the version number in the answer box.",
   "vars": {
     "dir": [
       "lysozyme_md",

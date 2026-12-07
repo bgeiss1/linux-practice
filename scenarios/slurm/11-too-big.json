@@ -1,0 +1,110 @@
+{
+  "id": "slurm-11-too-big",
+  "track": "slurm",
+  "order": 11,
+  "tier": 4,
+  "title": "A job that can never start",
+  "story": "You tried to submit {{jname}}.sh an hour ago and nothing is running. bgeissgpu-01 is a single node: 64 cores, 188 GB of memory and 8 GPUs, and Slurm refuses at submit time anything the node could never satisfy. Find what {{jname}}.sh asks for that does not exist, fix it, and get the job to run.",
+  "lesson": {
+    "title": "Time limits per partition",
+    "parts": [
+      {
+        "code": "sinfo",
+        "note": "Shows each partition's TIMELIMIT: `gpu` 2 days, `short` 1 hour."
+      },
+      {
+        "code": "#SBATCH --partition=compute",
+        "note": "This job is in `short`..."
+      },
+      {
+        "code": "#SBATCH --time=03:00:00",
+        "note": "...but asks for 3 hours, which `short` never allows."
+      }
+    ],
+    "why": "Slurm won't shorten your request or move the job for you.",
+    "without": "The job waits forever with reason PartitionTimeLimit. Cancel it, fix the partition or the time, and resubmit."
+  },
+  "vars": {
+    "project": [
+      "binder_design",
+      "il7r_binders",
+      "spike_minibinders",
+      "pdl1_binders",
+      "tnf_traps",
+      "her2_binders"
+    ],
+    "jname": [
+      "af2_big",
+      "fold_set",
+      "rfd_long"
+    ]
+  },
+  "machines": {
+    "cluster": {
+      "cwd": "~/{{project}}",
+      "files": {
+        "~/{{project}}/{{jname}}.sh": "#!/bin/bash\n#SBATCH --job-name={{jname}}\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=03:00:00\n#SBATCH --mem=256G\n#SBATCH --output=slurm-%j.out\n\nmodule load boltz-2\nboltz predict designs.fasta --out_dir results --use_msa_server\n",
+        "~/{{project}}/designs.fasta": {
+          "lib": "fasta:designs"
+        }
+      },
+      "jobs": [],
+      "jobRules": [
+        {
+          "match": "{{jname}}.sh",
+          "needsGpu": true
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "text": "Try to submit it and read the error",
+      "check": {
+        "ran": "sbatch",
+        "lineHas": "{{jname}}.sh"
+      }
+    },
+    {
+      "text": "Find out what the node actually has",
+      "check": {
+        "ran": "sinfo"
+      }
+    },
+    {
+      "text": "Get {{jname}} to run",
+      "check": {
+        "any": [
+          {
+            "jobState": {
+              "name": "{{jname}}",
+              "state": "R"
+            }
+          },
+          {
+            "jobState": {
+              "name": "{{jname}}",
+              "state": "CD"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "hints": [
+    "`sinfo -N -l` prints the node's cores, memory and state on one line.",
+    "Look at the `#SBATCH --mem` line in {{jname}}.sh and compare it with what sinfo reports.",
+    "Lower the request to something the node has, then `sbatch {{jname}}.sh` again. There is only one partition here, called compute, so the partition is never the problem."
+  ],
+  "solution": [
+    "sbatch {{jname}}.sh",
+    "sinfo -N -l",
+    "cat {{jname}}.sh",
+    {
+      "nano": "{{jname}}.sh",
+      "text": "#!/bin/bash\n#SBATCH --job-name={{jname}}\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=03:00:00\n#SBATCH --mem=64G\n#SBATCH --output=slurm-%j.out\n\nmodule load boltz-2\nboltz predict designs.fasta --out_dir results --use_msa_server\n"
+    },
+    "sbatch {{jname}}.sh",
+    "squeue --me"
+  ]
+}

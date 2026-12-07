@@ -40,7 +40,6 @@ export const COMMANDS = {
   // environment and Slurm
   module: slurm.module,
   ml: (ctx) => slurm.module({ ...ctx, args: ctx.args.length ? ['load', ...ctx.args] : ['list'] }),
-  conda: slurm.conda,
   sbatch: slurm.sbatch,
   squeue: slurm.squeue,
   scancel: slurm.scancel,

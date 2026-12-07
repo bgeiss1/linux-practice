@@ -4,7 +4,7 @@
   "order": 8,
   "tier": 3,
   "title": "What's eating your space?",
-  "story": "Geiss-01 says your home folder is almost full. One of the run folders in {{project}}/runs is far bigger than the others. Report its name.",
+  "story": "bgeissgpu-01 says your home folder is almost full. One of the run folders in {{project}}/runs is far bigger than the others. Report its name.",
   "vars": {
     "project": [
       "binder_design",

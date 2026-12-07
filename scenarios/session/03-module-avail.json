@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "What software is installed?",
-  "story": "Shared software on Geiss-01 comes as modules. Your project needs {{mod.0}}. Find out which version is installed.",
+  "story": "Shared software on bgeissgpu-01 comes as modules. Your project needs {{mod.0}}. Find out which version is installed.",
   "vars": {
     "mod": [
       [
@@ -12,7 +12,7 @@
         "3.14"
       ],
       [
-        "colabfold",
+        "boltz-2",
         "1.5.5"
       ],
       [
@@ -28,7 +28,7 @@
         "12.8"
       ],
       [
-        "anaconda",
+        "boltz-2",
         "2025.06"
       ]
     ]

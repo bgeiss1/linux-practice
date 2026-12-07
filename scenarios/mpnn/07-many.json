@@ -9,7 +9,7 @@
     "title": "Parsing a folder of structures",
     "parts": [
       {
-        "code": "python /opt/ProteinMPNN/helper_scripts/parse_multiple_chains.py",
+        "code": "proteinmpnn-helper parse_multiple_chains",
         "note": "A helper script that ships with ProteinMPNN."
       },
       {
@@ -46,9 +46,8 @@
       "cwd": "~/{{project}}",
       "liveJobs": true,
       "modules": [
-        "anaconda"
+        "proteinmpnn"
       ],
-      "conda": "proteinmpnn",
       "files": {
         "~/{{project}}/backbones/{{target}}_bb1.pdb": {
           "lib": "pdb:chains A:56"
@@ -99,10 +98,10 @@
     }
   ],
   "hints": [
-    "`python /opt/ProteinMPNN/helper_scripts/parse_multiple_chains.py --input_path=backbones/ --output_path=parsed.jsonl`, then `python /opt/ProteinMPNN/protein_mpnn_run.py --jsonl_path parsed.jsonl --out_folder outputs --num_seq_per_target 2`."
+    "`proteinmpnn-helper parse_multiple_chains --input_path=backbones/ --output_path=parsed.jsonl`, then `proteinmpnn --jsonl_path parsed.jsonl --out_folder outputs --num_seq_per_target 2`."
   ],
   "solution": [
-    "python /opt/ProteinMPNN/helper_scripts/parse_multiple_chains.py --input_path=backbones/ --output_path=parsed.jsonl",
-    "python /opt/ProteinMPNN/protein_mpnn_run.py --jsonl_path parsed.jsonl --out_folder outputs --num_seq_per_target 2"
+    "proteinmpnn-helper parse_multiple_chains --input_path=backbones/ --output_path=parsed.jsonl",
+    "proteinmpnn --jsonl_path parsed.jsonl --out_folder outputs --num_seq_per_target 2"
   ]
 }
