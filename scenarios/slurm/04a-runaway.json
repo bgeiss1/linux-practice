@@ -66,7 +66,7 @@
     }
   ],
   "hints": [
-    "`htop` lists the busiest processes first. Find the row whose USER is you and whose Command is score_designs.py; the PID is the first column.",
+    "`htop` lists the busiest processes first. Find the row whose USER is you and whose Command is score_designs.py. The PID is the first column.",
     "The PID is {{pid}}. Stop the process with `kill PID`.",
     "Type {{pid}} in the answer box, then run `kill {{pid}}`."
   ],

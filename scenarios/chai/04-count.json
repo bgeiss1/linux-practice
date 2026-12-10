@@ -78,7 +78,7 @@
     }
   ],
   "hints": [
-    "`ls {{seq.0}}_chai` shows everything. The structures end in .cif; the .npz files hold scores.",
+    "`ls {{seq.0}}_chai` shows everything. The structures end in .cif, and the .npz files hold scores.",
     "`ls {{seq.0}}_chai/*.cif | wc -l` counts them."
   ],
   "solution": [

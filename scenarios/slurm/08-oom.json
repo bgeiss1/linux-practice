@@ -68,7 +68,7 @@
     }
   ],
   "hints": [
-    "`sacct` shows the job's State. `--mem` sets memory; this job needs about {{need}}G."
+    "`sacct` shows the job's State. `--mem` sets memory. This job needs about {{need}}G."
   ],
   "solution": [
     "sbatch relax_all.sh",

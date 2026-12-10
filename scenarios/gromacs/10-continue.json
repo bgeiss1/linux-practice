@@ -60,7 +60,7 @@
         "~/{{dir}}/md.mdp": "; md.mdp - 10 ns production run\nintegrator              = md        ; leap-frog integrator\nnsteps                  = 5000000   ; 2 * 5000000 = 10000 ps (10 ns)\ndt                      = 0.002     ; 2 fs\nnstxout-compressed      = 5000      ; save coordinates every 10.0 ps\nnstenergy               = 5000\nnstlog                  = 5000\ncontinuation            = no\nconstraints             = h-bonds\ncutoff-scheme           = Verlet\ncoulombtype             = PME\nrcoulomb                = 1.0\nrvdw                    = 1.0\ntcoupl                  = V-rescale\ntc-grps                 = Protein Non-Protein\ntau_t                   = 0.1     0.1\nref_t                   = 300     300\npcoupl                  = Parrinello-Rahman\ntau_p                   = 2.0\nref_p                   = 1.0\ncompressibility         = 4.5e-5\npbc                     = xyz\n",
         "~/{{dir}}/md.sh": "#!/bin/bash\n#SBATCH --job-name=md\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=8G\n#SBATCH --time=00:20:00\n#SBATCH --output=md-%j.out\n\nmodule load gromacs\ngmx mdrun -deffnm md -nb gpu\n",
         "~/{{dir}}/md.tpr": {
-          "binary": "GROMACS run input (.tpr). `gmx dump -s FILE` prints it as text; `gmx mdrun -deffnm NAME` runs it.",
+          "binary": "GROMACS run input (.tpr). `gmx dump -s FILE` prints it as text. `gmx mdrun -deffnm NAME` runs it.",
           "meta": {
             "atoms": 34304,
             "proteinAtoms": 1959,
@@ -76,7 +76,7 @@
           }
         },
         "~/{{dir}}/md.xtc": {
-          "binary": "GROMACS trajectory. Look at it in a viewer such as VMD, or analyse it with gmx tools.",
+          "binary": "GROMACS trajectory. Look at it in a viewer such as VMD, or analyze it with gmx tools.",
           "meta": {
             "kind": "md",
             "atoms": 34304,

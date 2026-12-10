@@ -35,8 +35,8 @@
     }
   ],
   "hints": [
-    "`module avail` gives you `module`; `module load chai-1` switches the environment on.",
-    "`chai-lab --help` lists the subcommands; `chai-lab fold --help` lists the options for folding.",
+    "`module avail` gives you `module`. `module load chai-1` switches the environment on.",
+    "`chai-lab --help` lists the subcommands. `chai-lab fold --help` lists the options for folding.",
     "Look at `--num-diffn-samples`."
   ],
   "solution": [

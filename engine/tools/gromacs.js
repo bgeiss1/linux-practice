@@ -523,7 +523,7 @@ function mdrun(ctx, args) {
     for (const [ext, key] of [['log', 'g'], ['edr', 'e'], ['trr', 'o'], ['gro', 'c']]) {
       if (ext === 'log') out(ctx, file(ext, key), `Log file opened on Sat Oct 24 15:00:00 2026\nGROMACS version:    ${VERSION}\nSteepest Descents converged to Fmax < ${meta.emtol} in ${e.steps} steps\nPotential Energy  = ${sci(e.final)}\n`);
       else if (ext === 'gro') out(ctx, file(ext, key), groText('Protein in water', meta.atoms, [7.1, 7.1, 7.1]));
-      else out(ctx, file(ext, key), null, { binary: ext === 'edr' ? 'GROMACS energy file (.edr). Read it with `gmx energy -f FILE`.' : 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyse it with gmx tools.', size: meta.atoms * (ext === 'trr' ? 40 : 2) + 1000, meta: { kind: 'em', ...meta, energies: e } });
+      else out(ctx, file(ext, key), null, { binary: ext === 'edr' ? 'GROMACS energy file (.edr). Read it with `gmx energy -f FILE`.' : 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyze it with gmx tools.', size: meta.atoms * (ext === 'trr' ? 40 : 2) + 1000, meta: { kind: 'em', ...meta, energies: e } });
     }
     goodbye(ctx);
     return 0;
@@ -558,12 +558,12 @@ function mdrun(ctx, args) {
           continue;
         }
         if (ext === 'log') write(ctx, ctx.sh.resolve(file(ext, key)), logText(upTo));
-        else write(ctx, ctx.sh.resolve(file(ext, key)), null, { binary: ext === 'edr' ? 'GROMACS energy file (.edr). Read it with `gmx energy -f FILE`.' : 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyse it with gmx tools.', size: meta.atoms * 2 + 1000, meta: meta2 });
+        else write(ctx, ctx.sh.resolve(file(ext, key)), null, { binary: ext === 'edr' ? 'GROMACS energy file (.edr). Read it with `gmx energy -f FILE`.' : 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyze it with gmx tools.', size: meta.atoms * 2 + 1000, meta: meta2 });
       }
     } else {
       out(ctx, file('log', 'g'), logText(upTo));
       out(ctx, file('edr', 'e'), null, { binary: 'GROMACS energy file (.edr). Read it with `gmx energy -f FILE`.', size: 4000 + upTo / 50, meta: meta2 });
-      out(ctx, file('xtc', 'x'), null, { binary: 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyse it with gmx tools.', size: meta.atoms * 2 + upTo, meta: meta2 });
+      out(ctx, file('xtc', 'x'), null, { binary: 'GROMACS trajectory. Look at it in a viewer such as VMD, or analyze it with gmx tools.', size: meta.atoms * 2 + upTo, meta: meta2 });
     }
     const cptAbs = ctx.sh.resolve(file('cpt', 'cpo'));
     write(ctx, cptAbs, null, { binary: 'GROMACS checkpoint. Continue a stopped run with `gmx mdrun -deffnm NAME -cpi NAME.cpt`.', size: meta.atoms * 30, meta: meta2 });
