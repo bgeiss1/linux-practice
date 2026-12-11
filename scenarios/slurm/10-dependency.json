@@ -4,7 +4,7 @@
   "order": 13,
   "tier": 3,
   "title": "One after the other",
-  "story": "ProteinMPNN (mpnn.sh) needs the backbones that RFdiffusion (rfd.sh) makes. Submit rfd.sh, then submit mpnn.sh so that it only starts after rfd.sh finishes successfully.",
+  "story": "ProteinMPNN (mpnn.sh) redesigns sequences for the backbones that RFD4 (rfd4.sh) makes. Submit rfd4.sh, then submit mpnn.sh so that it only starts after rfd4.sh finishes successfully.",
   "lesson": {
     "title": "Waiting for another job",
     "parts": [
@@ -38,12 +38,12 @@
     "cluster": {
       "cwd": "~/{{project}}",
       "files": {
-        "~/{{project}}/rfd.sh": "#!/bin/bash\n#SBATCH --job-name=rfd\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=02:00:00\n#SBATCH --mem=16G\n#SBATCH --output=slurm-%j.out\n\nmodule load rfd4\n\nrfd4-generate inputs=binder.yaml out_dir=outputs/bb num_replicates=10\n",
+        "~/{{project}}/rfd4.sh": "#!/bin/bash\n#SBATCH --job-name=rfd4\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=02:00:00\n#SBATCH --mem=16G\n#SBATCH --output=slurm-%j.out\n\nmodule load rfd4\n\nrfd4-generate inputs=binder.yaml out_dir=outputs/bb num_replicates=10\n",
         "~/{{project}}/mpnn.sh": "#!/bin/bash\n#SBATCH --job-name=mpnn\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --time=02:00:00\n#SBATCH --mem=16G\n#SBATCH --output=slurm-%j.out\n\nmodule load proteinmpnn\n\nproteinmpnn \\\n  --pdb_path inputs/target.pdb \\\n  --out_folder outputs/\n"
       },
       "jobRules": [
         {
-          "match": "rfd.sh",
+          "match": "rfd4.sh",
           "needsGpu": true,
           "runSteps": 4
         },
@@ -56,19 +56,19 @@
   },
   "tasks": [
     {
-      "text": "Submit rfd.sh",
+      "text": "Submit rfd4.sh",
       "check": {
         "jobSubmitted": {
-          "name": "rfd"
+          "name": "rfd4"
         }
       }
     },
     {
-      "text": "Submit mpnn.sh to start after rfd.sh succeeds",
+      "text": "Submit mpnn.sh to start after rfd4.sh succeeds",
       "check": {
         "jobSubmitted": {
           "name": "mpnn",
-          "after": "rfd"
+          "after": "rfd4"
         }
       }
     }
@@ -77,7 +77,7 @@
     "`sbatch --dependency=afterok:JOBID mpnn.sh` waits for job JOBID to finish without errors. sbatch printed the ID."
   ],
   "solution": [
-    "sbatch rfd.sh",
+    "sbatch rfd4.sh",
     "sbatch --dependency=afterok:48215 mpnn.sh"
   ]
 }

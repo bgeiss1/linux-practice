@@ -1,0 +1,83 @@
+{
+  "id": "rfd4-02-first",
+  "track": "rfd4",
+  "order": 2,
+  "tier": 1,
+  "title": "Your first design",
+  "story": "A spec file, binder.yaml, is ready in your project: it asks for a new chain of 80 to 130 residues against residues 17 to 133 of chain A of the IL-15 target. Get a GPU, load the module, and generate one design into runs/first.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "lesson": {
+    "title": "One rfd4-generate run",
+    "intro": "Every setting is KEY=VALUE. There are no --flags.",
+    "parts": [
+      {
+        "code": "rfd4-generate",
+        "note": "The design command from `module load rfd4`."
+      },
+      {
+        "code": "inputs=binder.yaml",
+        "note": "The spec file holding your designs. The only setting with no default."
+      },
+      {
+        "code": "out_dir=runs/first",
+        "note": "Where results go. Leave it out and they go to ./runs/inference."
+      }
+    ],
+    "why": "RFD4 is configured with Hydra, so the command line is a list of settings to override, not a list of flags.",
+    "without": "`rfd4-generate` on its own stops with 'Missing mandatory value: inputs'."
+  },
+  "tasks": [
+    {
+      "text": "Start an interactive job with one GPU and 32 GB of memory",
+      "check": {
+        "inInteractiveJob": {
+          "gpus": 1,
+          "memGB": 32
+        }
+      }
+    },
+    {
+      "text": "Load the RFD4 module",
+      "check": {
+        "moduleLoaded": "rfd4"
+      }
+    },
+    {
+      "text": "Generate the design into runs/first",
+      "check": {
+        "exists": "~/il15_binders/runs/first/inference_samples/binder_0/binder_0_generated.cif"
+      }
+    },
+    {
+      "text": "Type the file extension RFD4 writes designs as (no dot)",
+      "check": {
+        "answer": "cif"
+      }
+    }
+  ],
+  "hints": [
+    "`srun --gres=gpu:1 --mem=32G --pty bash` gets you a GPU. RFD4 needs about 20 GB for a target this size, so the 16 GB default is not enough.",
+    "Once the module is loaded: `rfd4-generate inputs=binder.yaml out_dir=runs/first`.",
+    "Then look at what it wrote: `ls runs/first/inference_samples/binder_0/`. RFD4 writes mmCIF, never PDB."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "module load rfd4",
+    "rfd4-generate inputs=binder.yaml out_dir=runs/first",
+    "ls runs/first/inference_samples/binder_0/",
+    {
+      "answer": "cif"
+    }
+  ]
+}

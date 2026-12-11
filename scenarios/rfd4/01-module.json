@@ -1,0 +1,48 @@
+{
+  "id": "rfd4-01-module",
+  "track": "rfd4",
+  "order": 1,
+  "tier": 1,
+  "title": "Where RFD4 lives",
+  "story": "RFD4-Proteina designs a protein backbone and its sequence at the same time, which is the job the lab used to do with RFdiffusion and then ProteinMPNN. Like every design tool on bgeissgpu-01 it comes from an Lmod module, and its commands appear only once you load it. Find the module, load it, then type the name of the command that generates designs.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~",
+      "files": {}
+    }
+  },
+  "tasks": [
+    {
+      "text": "List the modules on the server",
+      "check": {
+        "ran": "module",
+        "argHas": "avail"
+      }
+    },
+    {
+      "text": "Load the RFD4 module",
+      "check": {
+        "moduleLoaded": "rfd4"
+      }
+    },
+    {
+      "text": "Type the name of the command that generates designs, not the one that runs benchmarks",
+      "check": {
+        "answer": "rfd4-generate"
+      }
+    }
+  ],
+  "hints": [
+    "`module avail` lists every module on the server. Look for the one named after the tool.",
+    "`module load rfd4` loads it, and `module list` then shows it. The module gives you two commands.",
+    "The two commands are `rfd4-generate` and `rfd4-evaluate`. Designs come from `rfd4-generate`."
+  ],
+  "solution": [
+    "module avail",
+    "module load rfd4",
+    {
+      "answer": "rfd4-generate"
+    }
+  ]
+}

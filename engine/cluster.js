@@ -37,7 +37,7 @@ export const MODULES = [
   { name: 'haddock', version: '2026.11.0', provides: ['haddock3'] },
   { name: 'openmm', version: '8.6.1', provides: ['openmm-python'] },
   { name: 'proteinmpnn', version: '1.0.1', provides: ['proteinmpnn', 'proteinmpnn-helper'] },
-  { name: 'rfd4', version: '2026.11', provides: ['rfd4-generate', 'rfd4-evaluate'] },
+  { name: 'rfd4', version: '0.0.3', provides: ['rfd4-generate', 'rfd4-evaluate'] },
   { name: 'rosetta', version: '1.0.0', provides: ['relax.linuxgccrelease', 'rosetta_scripts.linuxgccrelease'] },
 ];
 

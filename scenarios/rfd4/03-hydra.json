@@ -1,0 +1,59 @@
+{
+  "id": "rfd4-03-hydra",
+  "track": "rfd4",
+  "order": 3,
+  "tier": 2,
+  "title": "Settings, not flags",
+  "story": "The notes from the student who left the project write the command with --flags, the way most tools work. Run it as written, read what Hydra says, then run it properly: two designs, and no out_dir at all this time.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        },
+        "~/il15_binders/NOTES.txt": "Handover notes\n\nRan the IL-15 binders with:\n  rfd4-generate --inputs binder.yaml --num_replicates 2\n\nCheck the designs before the group meeting.\n"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Run the command from NOTES.txt and read the error",
+      "check": {
+        "ran": "rfd4-generate",
+        "lineHas": "--inputs",
+        "ok": false
+      }
+    },
+    {
+      "text": "Generate two designs the way Hydra wants, without setting out_dir",
+      "check": {
+        "exists": "~/il15_binders/runs/inference/inference_samples/binder_1/binder_1_generated.cif"
+      }
+    },
+    {
+      "text": "List the folder the designs ended up in",
+      "check": {
+        "ran": "ls",
+        "argHas": "runs/inference"
+      }
+    }
+  ],
+  "hints": [
+    "`cat NOTES.txt` first. Hydra reads every argument as KEY=VALUE, so `--inputs binder.yaml` is not a setting it recognises.",
+    "Drop the dashes and the spaces: `rfd4-generate inputs=binder.yaml num_replicates=2`. out_dir has a default.",
+    "The default is ./runs/inference, so `ls runs/inference/inference_samples` shows binder_0 and binder_1."
+  ],
+  "solution": [
+    "cat NOTES.txt",
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate --inputs binder.yaml --num_replicates 2",
+    "rfd4-generate inputs=binder.yaml num_replicates=2",
+    "ls runs/inference/inference_samples"
+  ]
+}

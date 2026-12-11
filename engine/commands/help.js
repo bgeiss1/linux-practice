@@ -19,7 +19,7 @@ export const HELP = `Commands on this practice server (try "man NAME" for detail
   Design tools      boltz predict IN.fasta --out_dir OUT --use_msa_server  (module load boltz-2)
                     chai-lab fold IN.fasta OUT                    (module load chai-1)
                     proteinmpnn --pdb_path X.pdb --out_folder OUT  (module load proteinmpnn)
-                    rfd4-generate inputs=X.yaml out_dir=DIR       (module load rfd4)
+                    rfd4-generate inputs=X.yaml [out_dir=DIR]     (module load rfd4)
                     gmx pdb2gmx | editconf | solvate | grompp | genion | mdrun | energy
                     relax.linuxgccrelease   rosetta_scripts.linuxgccrelease   (module load rosetta)
   Your laptop       scp [-r] student@bgeissgpu-01:PATH LOCAL   scp LOCAL student@bgeissgpu-01:PATH

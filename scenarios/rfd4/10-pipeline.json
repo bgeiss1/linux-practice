@@ -1,0 +1,59 @@
+{
+  "id": "rfd4-10-pipeline",
+  "track": "rfd4",
+  "order": 10,
+  "tier": 4,
+  "title": "A scored campaign, start to finish",
+  "story": "Nothing is set up this time but the target. Write a spec called faceA that designs an 80 to 130 residue chain against chain A residues 17 to 133, with hotspots on residues 43, 62, 63, 65 and 88. Generate six scored designs into runs/final, find the one with the best iPTM, and copy its structure into a folder called best.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Generate six scored designs into runs/final",
+      "check": {
+        "exists": "~/il15_binders/runs/final/inference_metrics/per_example_metrics.csv"
+      }
+    },
+    {
+      "text": "Report the best iPTM",
+      "check": {
+        "answer": "46.3"
+      }
+    },
+    {
+      "text": "Copy the best design's structure into best/",
+      "check": {
+        "exists": "~/il15_binders/best/faceA_3_generated.cif"
+      }
+    }
+  ],
+  "hints": [
+    "The spec needs input, contig and a C_HOT condition; the run needs num_replicates, metrics_tags and a refolding oracle."
+  ],
+  "solution": [
+    {
+      "nano": "faceA.yaml",
+      "text": "faceA:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n  conditions:\n    C_HOT:\n      true:\n        - select: \"sel('A/*/[43,62,63,65,88]')\"\n"
+    },
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=faceA.yaml out_dir=runs/final num_replicates=6 metrics_tags='[ppi_refolding]' metrics/refolding_oracles=af2",
+    "cut -d, -f1,6 runs/final/inference_metrics/per_example_metrics.csv | sort -t, -k2 -g | tail -2",
+    {
+      "answer": "46.3"
+    },
+    "mkdir best",
+    "cp runs/final/inference_samples/faceA_3/faceA_3_generated.cif best/"
+  ]
+}

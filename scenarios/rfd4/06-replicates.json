@@ -1,0 +1,65 @@
+{
+  "id": "rfd4-06-replicates",
+  "track": "rfd4",
+  "order": 6,
+  "tier": 2,
+  "title": "Eight designs, then eight more",
+  "story": "One design tells you nothing: binder design is a numbers game. Generate eight designs from the same spec into runs/eight, count them, then get a second set without throwing the first away.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Generate eight designs into runs/eight",
+      "check": {
+        "exists": "~/il15_binders/runs/eight/inference_samples/binder_7/binder_7_generated.cif"
+      }
+    },
+    {
+      "text": "Count the design folders and report how many there are",
+      "check": {
+        "answer": "8"
+      }
+    },
+    {
+      "text": "Get a second set of eight without deleting the first",
+      "check": {
+        "any": [
+          {
+            "ran": "rfd4-generate",
+            "lineHas": "skip_existing=false"
+          },
+          {
+            "exists": "~/il15_binders/runs/more/inference_samples/binder_7/binder_7_generated.cif"
+          }
+        ]
+      }
+    }
+  ],
+  "hints": [
+    "`num_replicates=8` asks for eight designs per spec.",
+    "`ls runs/eight/inference_samples | wc -l` counts the folders, one per design.",
+    "Running the same command again writes nothing: designs that exist are left alone. Either write to a different `out_dir=`, or add `skip_existing=false`."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=binder.yaml out_dir=runs/eight num_replicates=8",
+    "ls runs/eight/inference_samples | wc -l",
+    {
+      "answer": "8"
+    },
+    "rfd4-generate inputs=binder.yaml out_dir=runs/more num_replicates=8"
+  ]
+}

@@ -319,6 +319,33 @@
       "available": false
     },
     {
+      "id": "rfd4",
+      "title": "Design binders with RFD4",
+      "group": "tools",
+      "blurb": "Write a design spec, read its contig and conditions, and run rfd4-generate: one design, then sixteen, then a scored campaign.",
+      "commands": [
+        "module load rfd4",
+        "rfd4-generate",
+        "nano",
+        "cut",
+        "sort",
+        "sbatch"
+      ],
+      "available": false,
+      "scenarios": [
+        "rfd4/01-module",
+        "rfd4/02-first",
+        "rfd4/03-hydra",
+        "rfd4/04-contig",
+        "rfd4/05-paths",
+        "rfd4/06-replicates",
+        "rfd4/07-metrics",
+        "rfd4/08-hotspots",
+        "rfd4/09-batch",
+        "rfd4/10-pipeline"
+      ]
+    },
+    {
       "id": "gromacs",
       "title": "Simulate with GROMACS",
       "group": "tools",

@@ -1,0 +1,66 @@
+{
+  "id": "rfd4-09-batch",
+  "track": "rfd4",
+  "order": 9,
+  "tier": 3,
+  "title": "Sixteen designs as a batch job",
+  "story": "Sixteen designs is longer than you want to sit in an interactive job, and it holds a GPU your classmates could use. Write run_rfd4.sh, submit it with sbatch, and wait for it to finish. Ask for one GPU, 32 GB and an hour, and name the job rfd4.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "liveJobs": true,
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Submit a job named rfd4 with one GPU and 32 GB",
+      "check": {
+        "jobSubmitted": {
+          "name": "rfd4",
+          "gpus": 1,
+          "memGB": 32,
+          "timeMin": 60
+        }
+      }
+    },
+    {
+      "text": "Wait for it to finish",
+      "check": {
+        "jobState": {
+          "name": "rfd4",
+          "state": "CD"
+        }
+      }
+    },
+    {
+      "text": "Check that all sixteen designs are there",
+      "check": {
+        "exists": "~/il15_binders/runs/batch/inference_samples/binder_15/binder_15_generated.cif"
+      }
+    }
+  ],
+  "hints": [
+    "A job script is #SBATCH headers, then the commands. The script has to load the module itself: a batch job starts with nothing loaded.",
+    "Headers: --job-name=rfd4, --gres=gpu:1, --mem=32G, --time=01:00:00. Then `module load rfd4` and the rfd4-generate line with num_replicates=16.",
+    "`sbatch run_rfd4.sh`, then `squeue --me` until it is gone, then `ls runs/batch/inference_samples | wc -l`."
+  ],
+  "solution": [
+    {
+      "nano": "run_rfd4.sh",
+      "text": "#!/bin/bash\n#SBATCH --job-name=rfd4\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=01:00:00\n#SBATCH --output=slurm-%j.out\n\nmodule load rfd4\nrfd4-generate inputs=binder.yaml out_dir=runs/batch num_replicates=16\n"
+    },
+    "sbatch run_rfd4.sh",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "squeue --me",
+    "ls runs/batch/inference_samples | wc -l"
+  ]
+}

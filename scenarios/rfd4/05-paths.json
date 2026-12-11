@@ -1,0 +1,61 @@
+{
+  "id": "rfd4-05-paths",
+  "track": "rfd4",
+  "order": 5,
+  "tier": 2,
+  "title": "Where a spec file looks for its input",
+  "story": "The spec has been tidied away into specs/, and now the run fails even though the structure is right there in inputs/. Paths inside a spec file are read from the spec file's own folder, not from the folder you are standing in. Fix the input path and generate a design into runs/paths.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/specs/binder.yaml": "binder:\n  input: il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Run the spec and read the error",
+      "check": {
+        "ran": "rfd4-generate",
+        "ok": false
+      }
+    },
+    {
+      "text": "Point the input line at the structure, relative to the spec file",
+      "check": {
+        "fileContains": {
+          "path": "~/il15_binders/specs/binder.yaml",
+          "text": "../inputs/il15_cropped.cif"
+        }
+      }
+    },
+    {
+      "text": "Generate a design into runs/paths",
+      "check": {
+        "exists": "~/il15_binders/runs/paths/inference_samples/binder_0/binder_0_generated.cif"
+      }
+    }
+  ],
+  "hints": [
+    "`rfd4-generate inputs=specs/binder.yaml out_dir=runs/paths` first. The file it cannot find is the structure, not the spec.",
+    "From inside specs/, the structure is one folder up and then into inputs/.",
+    "In specs/binder.yaml set `input: ../inputs/il15_cropped.cif`, then run it again."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=specs/binder.yaml out_dir=runs/paths",
+    {
+      "nano": "specs/binder.yaml",
+      "text": "binder:\n  input: ../inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n"
+    },
+    "rfd4-generate inputs=specs/binder.yaml out_dir=runs/paths"
+  ]
+}

@@ -4,7 +4,7 @@
   "order": 10,
   "tier": 4,
   "title": "How far along?",
-  "story": "Your RFdiffusion job is still running and writing to its log. Which design number is it working on right now?",
+  "story": "Your RFD4 job is still running and writing to its log. Which design number has it just written?",
   "vars": {
     "project": [
       "binder_design",
@@ -34,8 +34,8 @@
         "~/{{project}}/slurm-{{jobid}}.out": {
           "repeat": {
             "n": "{{ep}}",
-            "before": "Job started on bgeissgpu-01\nLoading weights\n",
-            "text": "Making design {{n}} of 100\n"
+            "before": "[rfd4-generate] Loading nvidia/RFD4-Proteina (cached)\n[rfd4-generate] Compiling the model for these lengths (torch.compile warm-up)\n",
+            "text": "[rfd4-generate] wrote runs/batch/inference_samples/binder_{{n}}/binder_{{n}}_generated.cif (chains B:104 A:117)\n"
           }
         }
       }

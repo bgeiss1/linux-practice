@@ -1,0 +1,61 @@
+{
+  "id": "rfd4-08-hotspots",
+  "track": "rfd4",
+  "order": 8,
+  "tier": 3,
+  "title": "Aiming at a patch of the target",
+  "story": "Unguided designs land wherever they like. This spec tries to mark a hotspot patch with C_HOT, but the selection is wrong, and RFD4 refuses it. Fix it so the hotspots are residues 43, 62, 63, 65 and 88 of chain A, then generate two designs into runs/faceA.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/faceA.yaml": "faceA:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n  conditions:\n    C_HOT:\n      true:\n        - select: \"sel('A/*/N')\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Run the spec and read the selection error",
+      "check": {
+        "ran": "rfd4-generate",
+        "ok": false
+      }
+    },
+    {
+      "text": "Fix the selection so it names those five residues",
+      "check": {
+        "fileContains": {
+          "path": "~/il15_binders/faceA.yaml",
+          "text": "43,62,63,65,88"
+        }
+      }
+    },
+    {
+      "text": "Generate two designs into runs/faceA",
+      "check": {
+        "exists": "~/il15_binders/runs/faceA/inference_samples/faceA_1/faceA_1_generated.cif"
+      }
+    }
+  ],
+  "hints": [
+    "Read the SelectionSyntaxError. Inside sel() the fields are positional: chain, then residue name, then residue number, then atom name.",
+    "So 'N' landed in the residue-number field. A list of residue numbers goes in square brackets in that same field.",
+    "The selection is sel('A/*/[43,62,63,65,88]'). Then `rfd4-generate inputs=faceA.yaml out_dir=runs/faceA num_replicates=2`."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=faceA.yaml out_dir=runs/faceA",
+    {
+      "nano": "faceA.yaml",
+      "text": "faceA:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n  conditions:\n    C_HOT:\n      true:\n        - select: \"sel('A/*/[43,62,63,65,88]')\"\n"
+    },
+    "rfd4-generate inputs=faceA.yaml out_dir=runs/faceA num_replicates=2"
+  ]
+}

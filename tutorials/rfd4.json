@@ -1,0 +1,338 @@
+{
+ "track": "rfd4",
+ "lessons": [
+  {
+   "id": "what",
+   "title": "What RFD4-Proteina does",
+   "summary": "One model that designs a backbone and its sequence together, replacing the old two-step.",
+   "before": "rfd4-01-module",
+   "blocks": [
+    {
+     "text": "RFdiffusion made backbones, and then ProteinMPNN had to invent a sequence for each one. RFD4-Proteina does both at once: it is a flow-matching model from the Institute for Protein Design and NVIDIA that generates coordinates and sequence together, so a design comes out of one run with both."
+    },
+    {
+     "text": "You tell it what to keep and what to invent. Keep a target protein, invent a new chain next to it, and you have a binder design. Keep two ends of a loop, invent the middle, and you have motif scaffolding. That description lives in a small YAML file called a condition spec, not on the command line."
+    },
+    {
+     "text": "Two commands come from `module load rfd4`. `rfd4-generate` makes designs. `rfd4-evaluate` runs the packaged benchmarks, which is not the same as scoring your own designs, and catches a lot of people out."
+    },
+    {
+     "tip": "One design takes about 24 seconds on one of this machine's GPUs, against several minutes per trajectory for BindCraft2. That changes how you work: generate a lot, then filter hard."
+    },
+    {
+     "try": {
+      "text": "Load the RFD4 module and check that its command is on your PATH.",
+      "cwd": "~",
+      "files": {},
+      "tasks": [
+       {
+        "text": "Load the module",
+        "check": {
+         "moduleLoaded": "rfd4"
+        }
+       },
+       {
+        "text": "Show where rfd4-generate comes from",
+        "check": {
+         "ran": "which",
+         "argHas": "rfd4-generate"
+        }
+       }
+      ],
+      "hint": "`module load rfd4`, then `which rfd4-generate`.",
+      "solution": [
+       "module load rfd4",
+       "which rfd4-generate"
+      ]
+     }
+    },
+    {
+     "quiz": {
+      "q": "You have a target structure and want a new binder against it. What else do you need before RFD4 can run?",
+      "options": [
+       "A sequence for the binder, from ProteinMPNN",
+       "A spec file saying what to keep and how long the new chain should be",
+       "An MSA of the target",
+       "A PDB file of a known binder to copy"
+      ],
+      "answer": 1,
+      "why": "RFD4 codesigns the sequence itself, so no inverse-folding step is needed. What it does need is the spec: which residues to keep, and how much to invent."
+     }
+    }
+   ]
+  },
+  {
+   "id": "command",
+   "title": "The rfd4-generate command line",
+   "summary": "Hydra settings, the ones with defaults, and the ones without.",
+   "before": "rfd4-02-first",
+   "blocks": [
+    {
+     "command": {
+      "name": "rfd4-generate",
+      "stands": "RFD4 generate",
+      "syntax": "rfd4-generate KEY=VALUE [KEY=VALUE ...]",
+      "what": "Reads one or more design specs and writes designs as mmCIF files."
+     }
+    },
+    {
+     "text": "RFD4 is configured with Hydra, so the command line is a list of settings to override rather than flags. There are no `--options` except `--help` and `--cfg job`. Nested settings use dots, and whole config groups use a slash."
+    },
+    {
+     "flags": [
+      [
+       "inputs=FILE.yaml",
+       "required",
+       "The spec file. The only setting with no default."
+      ],
+      [
+       "out_dir=DIR",
+       "./runs/inference",
+       "Where results go."
+      ],
+      [
+       "num_replicates=N",
+       "1",
+       "How many designs per spec."
+      ],
+      [
+       "metrics_tags='[TAG]'",
+       "[]",
+       "Which metrics to compute. Empty, so nothing is scored."
+      ],
+      [
+       "metrics/refolding_oracles=af2",
+       "none",
+       "Which predictor refolds designs. A config group, hence the slash."
+      ],
+      [
+       "seed=N",
+       "null",
+       "A new random seed every run unless you set one."
+      ],
+      [
+       "skip_existing=false",
+       "true",
+       "Regenerate designs that are already written."
+      ],
+      [
+       "generation.args.nsteps=N",
+       "60",
+       "Model evaluations per design. A nested setting, hence the dots."
+      ]
+     ]
+    },
+    {
+     "example": {
+      "cmd": "rfd4-generate inputs=binder.yaml out_dir=runs/first",
+      "out": "[rfd4-generate] Loading nvidia/RFD4-Proteina (cached)\n[rfd4-generate] Compiling the model for these lengths (torch.compile warm-up)\n[rfd4-generate] seed=4736, 1 design spec in binder.yaml: binder\n[rfd4-generate] binder: keeping A17-133 from il15_cropped.cif, designing 80-130, 1 replicate\n[rfd4-generate] wrote runs/first/inference_samples/binder_0/binder_0_generated.cif (chains B:105 A:117)\n[rfd4-generate] No metrics requested, so nothing was scored (metrics_tags=[])\n[rfd4-generate] Done: 1 design in runs/first/inference_samples/",
+      "note": "Designs are mmCIF, one folder per design. The warm-up costs a few minutes once per run; `compile_lengths=null` skips it when you are only testing a spec."
+     }
+    },
+    {
+     "warn": "A GPU tool needs a GPU from Slurm, and RFD4 needs more memory than the 16 GB a GPU gets by default. Use `srun --gres=gpu:1 --mem=32G --pty bash`, or `--mem=32G` in a job script."
+    },
+    {
+     "quiz": {
+      "q": "Which of these does rfd4-generate accept?",
+      "options": [
+       "rfd4-generate --inputs binder.yaml",
+       "rfd4-generate -i binder.yaml",
+       "rfd4-generate inputs=binder.yaml",
+       "rfd4-generate binder.yaml"
+      ],
+      "answer": 2,
+      "why": "Hydra reads every argument as KEY=VALUE. Anything else stops the run with an override parsing error."
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "title": "The spec file and its contig",
+   "summary": "What to keep, what to invent, and where paths are read from.",
+   "before": "rfd4-04-contig",
+   "blocks": [
+    {
+     "text": "A spec file holds one block per design, named by you. The name becomes the name of the output folder and of every file in it, so `binder` gives `binder_0`, `binder_1`, and so on."
+    },
+    {
+     "example": {
+      "cmd": "cat binder.yaml",
+      "out": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"",
+      "note": "input is the structure to design against. contig says what the output is made of."
+     }
+    },
+    {
+     "text": "A contig is a comma-separated list read left to right. Each token is either a segment preserved from the input, a length to invent, or a chain break."
+    },
+    {
+     "flags": [
+      [
+       "A17-133",
+       "preserved",
+       "Chain A residues 17 to 133, kept from the input with their real coordinates"
+      ],
+      [
+       "A52",
+       "preserved",
+       "A single residue"
+      ],
+      [
+       "80-130",
+       "expandable",
+       "A new stretch, somewhere between 80 and 130 residues long, sampled per design"
+      ],
+      [
+       "E1:80-130",
+       "named expandable",
+       "The same, but named so conditions can select it by residue name"
+      ],
+      [
+       "/0",
+       "chain break",
+       "Ends this output chain and starts a new one"
+      ]
+     ]
+    },
+    {
+     "text": "So `\"80-130, /0, A17-133\"` means: a brand new chain of 80 to 130 residues, then a break, then the target. At least one segment has to be preserved; a contig of pure lengths is refused, because the model would have nothing to hold on to. Anything the contig does not mention is dropped from the output, and output residues are renumbered from 1."
+    },
+    {
+     "warn": "Paths inside a spec file are read from the folder the spec file is in, not the folder you ran the command from. Move a spec into specs/ and `input: inputs/x.cif` stops working, even though `ls inputs/` shows the file."
+    },
+    {
+     "try": {
+      "text": "This contig keeps residues the cropped structure does not have. Run it, read the error, and fix the contig.",
+      "cwd": "~/design",
+      "files": {
+       "~/design/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-250\"\n",
+       "~/design/inputs/il15_cropped.cif": {
+        "lib": "cif:target"
+       }
+      },
+      "check": {
+       "fileContains": {
+        "path": "~/design/binder.yaml",
+        "text": "A17-133"
+       }
+      },
+      "hint": "`module load rfd4` and run it: the error names the residues chain A really has. Then edit the contig with nano.",
+      "solution": [
+       "module load rfd4",
+       "rfd4-generate inputs=binder.yaml out_dir=runs/t",
+       {
+        "nano": "binder.yaml",
+        "text": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n"
+       }
+      ]
+     }
+    },
+    {
+     "quiz": {
+      "q": "What does \"A17-133, /0, 60-90\" produce?",
+      "options": [
+       "One chain of 60 to 90 residues",
+       "Two chains: the kept target, and a new chain of 60 to 90 residues",
+       "An error, because the lengths come last",
+       "Residues 17 to 133 redesigned in place"
+      ],
+      "answer": 1,
+      "why": "The chain break splits the output in two. Order does not matter to the model, only to which chain each piece ends up in."
+     }
+    }
+   ]
+  },
+  {
+   "id": "conditions",
+   "title": "Conditions and the sel() language",
+   "summary": "Hotspots, forbidden residues, and the field order that trips everyone.",
+   "before": "rfd4-08-hotspots",
+   "blocks": [
+    {
+     "text": "Conditions are how you aim a design. Each one names an annotation, a value, and a selection of atoms or residues it applies to. `C_HOT` marks hotspots, the patch of the target you want the binder to touch. `C_SEQ` keeps residue identities, `C_CRD` keeps coordinates, and `C_SEQ_PROB_CYS: 0.0` forbids cysteines, which is how you ask for a binder with no disulfides."
+    },
+    {
+     "example": {
+      "out": "faceA:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n  conditions:\n    C_HOT:\n      true:\n        - select: \"sel('A/*/[43,62,63,65,88]')\"",
+      "note": "Five hotspot residues on chain A. Every selection sits under a value (here true), and a value can carry several selections."
+     }
+    },
+    {
+     "text": "Inside `sel()` the path is chain / residue name / residue number / atom name. Fields are positional and missing ones default to a wildcard, so writing three fields means the third is a residue number, whatever you meant by it. Square brackets hold a list or a range: `sel('A/*/[43,62,63]')`, `sel('A/*/[17-40]')`."
+    },
+    {
+     "warn": "`sel('B/*/N')` does not select backbone N atoms. It puts N in the residue-number field and fails. The atom name needs all four fields: `sel('B/*/*/N')`."
+    },
+    {
+     "text": "Named expandable segments have no residue numbers yet, so you select them by name, in the residue-name field: `sel('*/E1')`."
+    },
+    {
+     "quiz": {
+      "q": "You want the backbone CA atoms of chain A. Which selection is right?",
+      "options": [
+       "sel('A/CA')",
+       "sel('A/*/CA')",
+       "sel('A/*/*/CA')",
+       "sel('CA')"
+      ],
+      "answer": 2,
+      "why": "Chain, residue name, residue number, atom name. Anything shorter puts CA in the wrong field."
+     }
+    }
+   ]
+  },
+  {
+   "id": "metrics",
+   "title": "Scoring, and what the numbers mean",
+   "summary": "Metrics are off by default, and the scales are not the ones you are used to.",
+   "before": "rfd4-07-metrics",
+   "blocks": [
+    {
+     "text": "A finished run says nothing about whether the designs are any good, because `metrics_tags` is an empty list by default. Ask for metrics and RFD4 writes inference_metrics/per_example_metrics.csv beside the designs, one row per design, with the settings that made it embedded in the row, so the table doubles as a record of the run."
+    },
+    {
+     "flags": [
+      [
+       "metrics_tags='[ppi_refolding]'",
+       "interfaces",
+       "Refold each design and score the interface"
+      ],
+      [
+       "metrics_tags='[design]'",
+       "geometry",
+       "Cheap geometric checks, no refolding"
+      ],
+      [
+       "metrics/refolding_oracles=af2",
+       "oracle",
+       "Which predictor does the refolding. Required for any refolding tag"
+      ]
+     ]
+    },
+    {
+     "text": "Refolding is the honest test: take the design's own sequence, fold it from scratch with a predictor that has never seen the design, and see whether the complex still comes out. The oracle runs in a container on this machine, and only AlphaFold2 is installed, so the small-molecule refolding tag is unavailable here."
+    },
+    {
+     "warn": "RFD4 reports iPTM and pLDDT on a 0 to 100 scale and pAE in Angstroms. BindCraft2 reports iPTM 0 to 1. An iPTM of 45 from RFD4 and 0.45 from BindCraft2 are the same number, and comparing them unconverted has fooled people in this lab."
+    },
+    {
+     "text": "Treat the geometry-only columns with suspicion. In our own IL-15 runs every design passed the pre-oracle geometric screen, with pre_oracle_pass of 1.0, while refolding gave iPTM around 10 and put the binder 12 to 13 Angstroms away from where it was designed to sit. The screen checks that a design looks like a protein, not that it binds anything."
+    },
+    {
+     "quiz": {
+      "q": "Your run finished and wrote designs, but there is no per_example_metrics.csv. Why?",
+      "options": [
+       "The run crashed before scoring",
+       "You did not ask for any metrics",
+       "The oracle is not installed",
+       "Metrics only appear for batch jobs"
+      ],
+      "answer": 1,
+      "why": "metrics_tags defaults to an empty list. No tags, no table."
+     }
+    }
+   ]
+  }
+ ]
+}

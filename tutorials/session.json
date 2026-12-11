@@ -88,7 +88,7 @@
       "summary": "What the GPUs are for, and how to see which ones are busy.",
       "blocks": [
         {
-          "text": "A GPU (graphics processing unit) does thousands of small calculations at once. Structure prediction and design tools like ColabFold, Chai-1 and RFdiffusion need one; on a normal processor they would take days instead of minutes.\n\nbgeissgpu-01 has 8 GPUs, numbered 0 to 7, shared by everyone in the class and the lab. Before asking for one, it helps to see how busy they are."
+          "text": "A GPU (graphics processing unit) does thousands of small calculations at once. Structure prediction and design tools like ColabFold, Chai-1 and RFD4-Proteina need one; on a normal processor they would take days instead of minutes.\n\nbgeissgpu-01 has 8 GPUs, numbered 0 to 7, shared by everyone in the class and the lab. Before asking for one, it helps to see how busy they are."
         },
         {
           "command": {

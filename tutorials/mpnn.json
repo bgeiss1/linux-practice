@@ -8,7 +8,7 @@
       "summary": "Inverse folding: from a backbone to sequences that should fold into it.",
       "blocks": [
         {
-          "text": "Structure prediction goes from sequence to structure. ProteinMPNN goes the other way: given a protein backbone (from RFdiffusion, a crystal structure, or anywhere else), it designs amino acid sequences likely to fold into that shape. It's a message-passing neural network (MPNN) from the Baker lab, and it's fast: designing a sequence takes about a second."
+          "text": "Structure prediction goes from sequence to structure. ProteinMPNN goes the other way: given a protein backbone (from a design tool like RFD4, a crystal structure, or anywhere else), it designs amino acid sequences likely to fold into that shape. It's a message-passing neural network (MPNN) from the Baker lab, and it's fast: designing a sequence takes about a second."
         },
         {
           "text": "ProteinMPNN comes from its own Lmod module. `module load proteinmpnn` puts two commands on your PATH: `proteinmpnn`, which does the designing, and `proteinmpnn-helper`, which prepares the input files for bigger jobs. Nothing is on your PATH before you load it."

@@ -31,7 +31,7 @@
     "cluster": {
       "cwd": "~/{{project}}",
       "files": {
-        "~/{{project}}/README.txt": "Project: binders against {{target}}\nTarget chain: {{chain}}\nDesign tools: RFdiffusion, ProteinMPNN\n",
+        "~/{{project}}/README.txt": "Project: binders against {{target}}\nTarget chain: {{chain}}\nDesign tools: RFD4-Proteina, ProteinMPNN\n",
         "~/{{project}}/inputs/target.pdb": {
           "lib": "pdb:complex"
         }

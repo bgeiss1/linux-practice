@@ -1,0 +1,76 @@
+{
+  "id": "rfd4-07-metrics",
+  "track": "rfd4",
+  "order": 7,
+  "tier": 3,
+  "title": "Nothing is scored unless you ask",
+  "story": "A finished run tells you nothing about whether the designs are any good: RFD4 scores nothing by default. Generate four designs into runs/scored with interface refolding turned on, then read the metrics table it writes.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "lesson": {
+    "title": "Asking for interface metrics",
+    "parts": [
+      {
+        "code": "metrics_tags='[ppi_refolding]'",
+        "note": "Which metrics to compute. The default is an empty list, so nothing is scored."
+      },
+      {
+        "code": "metrics/refolding_oracles=af2",
+        "note": "Which predictor refolds the designs. This one is a config group, so it takes a slash, not a dot."
+      }
+    ],
+    "why": "Refolding is the honest test: fold the design's own sequence from scratch and see whether it still binds. RFD4 reports iPTM and pLDDT on a 0 to 100 scale and pAE in Angstroms, so these numbers are not the 0 to 1 ones BindCraft2 prints.",
+    "without": "The run finishes, writes designs, and says nothing about them."
+  },
+  "tasks": [
+    {
+      "text": "Generate four scored designs into runs/scored",
+      "check": {
+        "exists": "~/il15_binders/runs/scored/inference_metrics/per_example_metrics.csv"
+      }
+    },
+    {
+      "text": "Report the best iPTM in the table",
+      "check": {
+        "answer": "39.3"
+      }
+    },
+    {
+      "text": "Report how many of the four pass RFD4's own ppi.pass test",
+      "check": {
+        "answer": "0"
+      }
+    }
+  ],
+  "hints": [
+    "Metrics need two settings: `metrics_tags='[ppi_refolding]'` and `metrics/refolding_oracles=af2`.",
+    "The table is runs/scored/inference_metrics/per_example_metrics.csv. `head -1` names the columns; iptm is the sixth and ppi.pass the fifth.",
+    "`cut -d, -f1,6 runs/scored/inference_metrics/per_example_metrics.csv | sort -t, -k2 -g | tail -2` gives the best iPTM. Remember iPTM here runs 0 to 100, so the best of four is still a long way from good, and nothing passes."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=binder.yaml out_dir=runs/scored num_replicates=4 metrics_tags='[ppi_refolding]' metrics/refolding_oracles=af2",
+    "head -1 runs/scored/inference_metrics/per_example_metrics.csv",
+    "cut -d, -f1,6 runs/scored/inference_metrics/per_example_metrics.csv | sort -t, -k2 -g | tail -2",
+    {
+      "answer": "39.3"
+    },
+    "cut -d, -f5 runs/scored/inference_metrics/per_example_metrics.csv | sort | uniq -c",
+    {
+      "answer": "0"
+    }
+  ]
+}

@@ -68,7 +68,7 @@ Keys are paths (`~` is the home folder). A key ending in `/` is a folder.
 | --- | --- |
 | `"text"` | a file with that content |
 | `{}` | an empty folder |
-| `{ "lib": "pdb:small" }` | a file from the shared library (`pdb:small`, `pdb:complex`, `fasta:designs`, `text:readme`, `slurm:mpnn`, `log:finished`) |
+| `{ "lib": "pdb:small" }` | a file from the shared library (`pdb:small`, `pdb:complex`, `cif:target`, `fasta:designs`, `text:readme`, `slurm:mpnn`, `log:finished`) |
 | `{ "count": 5 }` with `{{i}}` in the key | 5 files, `{{i}}` = 01..05 |
 | `"age": "3d"` | modified 3 days ago (`30m`, `2h`, `3d`, `1w`) |
 | `"size": "150M"` | reports that size to `ls -l` and `find -size` |
@@ -114,9 +114,18 @@ output close to the real tool's, and writes small outputs with the real file nam
   `>ligand|name=Y` (SMILES on the next line); `pred.model_idx_N.cif` out. OUT must be empty.
 - `proteinmpnn` and `proteinmpnn-helper` (module proteinmpnn): reads real chains from the
   PDB; writes `OUT/seqs/NAME.fa`. Runs on a CPU.
-- `rfd4-generate inputs=X.yaml out_dir=DIR` (module rfd4): YAML specs with `input` and
-  `contig`; designs in `DIR/inference_samples/`. The real tool's sample file names and log
-  lines aren't documented, so these are stand-ins.
+- `rfd4-generate inputs=X.yaml [out_dir=DIR]` (module rfd4): Hydra settings, so `KEY=VALUE`
+  only. `inputs=` is the one mandatory setting; `out_dir` defaults to `./runs/inference`.
+  The spec file holds one named block per design with `input`, `contig` and optional
+  `conditions` (see `engine/tools/rfd4spec.js` for the contig tokens, the `sel()` fields and
+  the condition annotations). Designs are mmCIF, one folder per design:
+  `DIR/inference_samples/<id>/<id>_generated.cif`. Nothing is scored unless `metrics_tags`
+  asks for it, and refolding tags also need `metrics/refolding_oracles=af2`; metrics land in
+  `DIR/inference_metrics/per_example_metrics.csv` with iPTM and pLDDT on a 0-100 scale and
+  pAE in Angstroms. The Hydra snapshot goes to `./hydra_outputs`, not into `out_dir`.
+  `skip_existing` is true, so a second run over the same `out_dir` writes nothing.
+  `rfd4-evaluate` is a benchmark harness, not a way to score your own designs. Per-design
+  metric values are stand-ins; the scales, file layout and error messages are real.
 - `gmx` (module gromacs): pdb2gmx, editconf, solvate, grompp, genion, mdrun and energy, as
   in the lysozyme tutorial. Atom counts and charges are checked like the real thing, so a
   missing `-p topol.top` or skipped genion fails at grompp. Menus need a pipe

@@ -48,6 +48,44 @@ export const LIBRARY = {
       'END',
     ].join('\n') + '\n',
 
+  // A cropped target structure as mmCIF, which is what RFD4 reads and writes.
+  'cif:target': () => {
+    const res = [[17, 'ASN'], [18, 'TRP'], [19, 'VAL'], [131, 'SER'], [132, 'PHE'], [133, 'VAL']];
+    const rows = [];
+    let id = 0;
+    for (const [num, name] of res) {
+      for (const atom of ['N', 'CA', 'C', 'O']) {
+        id++;
+        const x = (12.418 + id * 1.27).toFixed(3);
+        const y = (4.202 + id * 0.61).toFixed(3);
+        const z = (31.07 + id * 0.44).toFixed(3);
+        rows.push(`ATOM ${id} ${atom} ${name} A ${num} ${x} ${y} ${z} 1.00 42.11`);
+      }
+    }
+    return [
+      'data_TARGET',
+      '#',
+      '_entry.id TARGET_CROPPED',
+      '#',
+      "_struct.title 'Design target, cropped (teaching example)'",
+      '#',
+      'loop_',
+      '_atom_site.group_PDB',
+      '_atom_site.id',
+      '_atom_site.label_atom_id',
+      '_atom_site.label_comp_id',
+      '_atom_site.label_asym_id',
+      '_atom_site.label_seq_id',
+      '_atom_site.Cartn_x',
+      '_atom_site.Cartn_y',
+      '_atom_site.Cartn_z',
+      '_atom_site.occupancy',
+      '_atom_site.B_iso_or_equiv',
+      ...rows,
+      '#',
+    ].join('\n') + '\n';
+  },
+
   'fasta:designs': () =>
     [
       '>design_001 score=-1.42',

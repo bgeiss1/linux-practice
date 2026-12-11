@@ -4,7 +4,7 @@
   "order": 5,
   "tier": 2,
   "title": "Many folders in one go",
-  "story": "Your RFdiffusion script expects its outputs in {{project}}/runs/{{run}}/outputs/pdbs, and it won't create the folders itself. Make the whole path with one command.",
+  "story": "Your next RFD4 campaign keeps its spec files in {{project}}/runs/{{run}}/inputs/specs, and nothing creates those folders for you. Make the whole path with one command.",
   "vars": {
     "project": [
       "binder_design",
@@ -37,17 +37,17 @@
   },
   "tasks": [
     {
-      "text": "Make runs/{{run}}/outputs/pdbs inside {{project}}",
+      "text": "Make runs/{{run}}/inputs/specs inside {{project}}",
       "check": {
-        "isDir": "~/{{project}}/runs/{{run}}/outputs/pdbs"
+        "isDir": "~/{{project}}/runs/{{run}}/inputs/specs"
       }
     }
   ],
   "hints": [
     "Plain `mkdir` fails when the folders above don't exist yet. It has an option to make the parents too.",
-    "`mkdir -p runs/{{run}}/outputs/pdbs` makes every missing folder on the way."
+    "`mkdir -p runs/{{run}}/inputs/specs` makes every missing folder on the way."
   ],
   "solution": [
-    "mkdir -p runs/{{run}}/outputs/pdbs"
+    "mkdir -p runs/{{run}}/inputs/specs"
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "id": "rfd4-04-contig",
+  "track": "rfd4",
+  "order": 4,
+  "tier": 2,
+  "title": "A contig that asks for too much",
+  "story": "This spec asks to keep chain A residues 17 to 200 of the target, but the cropped structure does not go that far. Run it, read what RFD4 says the structure really has, fix the contig, and generate a design into runs/fixed.",
+  "vars": {},
+  "machines": {
+    "cluster": {
+      "cwd": "~/il15_binders",
+      "modules": [
+        "rfd4"
+      ],
+      "files": {
+        "~/il15_binders/binder.yaml": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-200\"\n",
+        "~/il15_binders/inputs/il15_cropped.cif": {
+          "lib": "cif:target"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "text": "Run the spec and read the error",
+      "check": {
+        "ran": "rfd4-generate",
+        "ok": false
+      }
+    },
+    {
+      "text": "Fix the contig in binder.yaml",
+      "check": {
+        "fileContains": {
+          "path": "~/il15_binders/binder.yaml",
+          "text": "A17-133"
+        }
+      }
+    },
+    {
+      "text": "Generate a design into runs/fixed",
+      "check": {
+        "exists": "~/il15_binders/runs/fixed/inference_samples/binder_0/binder_0_generated.cif"
+      }
+    }
+  ],
+  "hints": [
+    "Run it and read the ValueError: it names the residues chain A actually has.",
+    "`nano binder.yaml` and change the preserved segment to the range the error gave you.",
+    "The contig becomes \"80-130, /0, A17-133\". Then `rfd4-generate inputs=binder.yaml out_dir=runs/fixed`."
+  ],
+  "solution": [
+    "srun --gres=gpu:1 --mem=32G --pty bash",
+    "rfd4-generate inputs=binder.yaml out_dir=runs/fixed",
+    {
+      "nano": "binder.yaml",
+      "text": "binder:\n  input: inputs/il15_cropped.cif\n  contig: \"80-130, /0, A17-133\"\n"
+    },
+    "rfd4-generate inputs=binder.yaml out_dir=runs/fixed"
+  ]
+}
