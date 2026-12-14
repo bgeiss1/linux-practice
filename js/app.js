@@ -100,11 +100,9 @@ const stepDone = (t, s) => (s.kind === 'lesson' ? lessonDone(t, s.lesson) : isDo
 const stepHref = (t, s) => (s.kind === 'lesson' ? `#/learn/${esc(t.id)}/${esc(s.lesson.id)}` : `#/s/${esc(s.def.id)}`);
 const stepTitle = (s) => (s.kind === 'lesson' ? `Lesson: ${s.lesson.title}` : s.def.title);
 
-// A step opens once every step before it is done. Lessons only hold up the
-// practice after them when the instructor requires them.
-function stepOpen(t, i) {
-  const all = steps(t);
-  return all.slice(0, i).every((s) => stepDone(t, s) || (s.kind === 'lesson' && !lessonsRequired()));
+// Every lesson and practice step is open from the start, so students can go straight to any of them.
+function stepOpen() {
+  return true;
 }
 
 // The first step in a track that isn't done yet.
@@ -231,7 +229,7 @@ function renderTrack(trackId) {
     num = groups[groups.length - 1].ex.length + 1;
     const d = s.def;
     const rec = progress.done[d.id];
-    const inner = `<span class="n">${num}</span><span class="ex-title">${esc(d.title)}</span><span class="pill">Tier ${d.tier} · ${TIERS[d.tier].name}</span>${rec ? starsHTML(rec.stars) : open ? '<span class="muted">Start</span>' : '<span class="muted">Locked</span>'}`;
+    const inner = `<span class="n">${num}</span><span class="ex-title">${esc(d.title)}</span>${rec ? starsHTML(rec.stars) : open ? '<span class="muted">Start</span>' : '<span class="muted">Locked</span>'}`;
     groups[groups.length - 1].ex.push(open
       ? `<li><a class="ex${rec ? ' done' : ''}" href="${stepHref(t, s)}">${inner}</a></li>`
       : `<li><div class="ex locked" aria-disabled="true">${inner}</div></li>`);
@@ -252,7 +250,7 @@ function renderTrack(trackId) {
     <section class="track">
       <div style="display:grid;gap:8px;max-width:68ch">
         <h1>${esc(t.title)}</h1>
-        <p class="muted">${esc(t.blurb)} ${t.tutorial ? 'Each lesson explains the commands the practice after it uses.' : ''} Steps open in order, and hints get shorter as you climb.</p>
+        <p class="muted">${esc(t.blurb)} ${t.tutorial ? 'Each lesson explains the commands the practice after it uses.' : ''} Hints get shorter as you go.</p>
       </div>
       ${t.id === 'session' || t.id === 'slurm' || t.group === 'tools' ? GUIDE_LINK : ''}
       <ol class="lesson-groups">${rows.join('')}</ol>
@@ -400,7 +398,6 @@ function renderPanel(coach = null) {
   const { def, session, track, index } = current;
   const panel = document.getElementById('panel');
   if (!panel) return;
-  const tierInfo = TIERS[session.tier];
   const cur = session.current;
   const all = track ? steps(track) : [];
   const next = all[all.findIndex((s) => s.def === def) + 1];
@@ -416,7 +413,7 @@ function renderPanel(coach = null) {
   panel.replaceChildren(
     h(`
     <div style="display:grid;gap:6px">
-      ${track ? `<div class="row"><span class="pill">Tier ${session.tier} · ${tierInfo.name}</span><span class="label">${index + 1} of ${track.defs.length}</span></div>` : ''}
+      ${track ? `<div class="row"><span class="label">${index + 1} of ${track.defs.length}</span></div>` : ''}
       <h2>${esc(session.def.title)}</h2>
     </div>
     <p class="story">${fmt(session.def.story)}</p>
