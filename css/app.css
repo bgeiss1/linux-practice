@@ -214,3 +214,6 @@ a.guide-link:hover { border-color: var(--accent); }
    height and scrolls its own output instead. */
 html.in-frame .screen { max-height: 560px; }
 html.in-frame .live-pre, html.in-frame .nano-text { max-height: 520px; }
+
+/* A track that has not opened yet, in the numbered track bar */
+.tool.later { opacity: 0.55; border-color: var(--line); cursor: default; }

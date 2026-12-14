@@ -491,9 +491,27 @@ function recordCompletion() {
 
 // ---------- routing ----------
 
+// The numbered track bar under the header, the same circles as the other MIP 662 labs.
+function trackBar(currentId) {
+  let bar = document.querySelector('nav.lessonbar');
+  if (!bar) {
+    bar = document.createElement('nav');
+    bar.className = 'lessonbar';
+    bar.setAttribute('aria-label', 'Tracks');
+    document.querySelector('header.top').after(bar);
+  }
+  bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Tracks</span><span class="tools">${manifest.tracks.map((t, i) => {
+    const on = t.id === currentId;
+    const cls = `tool${on ? ' on' : ''}${trackDone(t) ? ' done' : ''}`;
+    if (!t.defs.length || !isOpen(t)) return `<span class="${cls} later" title="${esc(t.title)}">${i + 1}</span>`;
+    return `<a class="${cls}" href="#/track/${esc(t.id)}" title="${esc(t.title)}"${on ? ' aria-current="page"' : ''}>${i + 1}</a>`;
+  }).join('')}</span></div>`;
+}
+
 function route() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [kind, id, sub] = hash.split('/');
+  trackBar(kind === 'track' || kind === 'learn' ? id : kind === 's' ? scenarios.get(id)?.track : null);
   if (kind === 'track') renderTrack(id);
   else if (kind === 'learn') renderLesson(id, sub);
   else if (kind === 's') renderScenario(id);
