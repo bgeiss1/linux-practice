@@ -175,6 +175,41 @@ function flash(msg, kind = 'ok') {
   setTimeout(() => el.remove(), 4000);
 }
 
+// ---------- done editing ----------
+
+// The master dashboard opens this editor and passes its own address as ?mdash=. "Done editing"
+// saves the draft, ticks the item off over there, and closes this tab. A tab the browser will
+// not let us close just stays open, which is harmless.
+const dashboardOrigin = () =>
+  new URLSearchParams(location.search).get('mdash') || 'http://localhost:8010';
+
+async function markDone(page, child) {
+  const res = await fetch(`${dashboardOrigin()}/api/done`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ site: 'linux-practice', page, child }),
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok || d.error) throw new Error(d.error || `the dashboard said ${res.status}`);
+  return d;
+}
+
+async function finishEditing(page, child, what) {
+  saveWork();
+  try {
+    await markDone(page, child);
+  } catch (err) {
+    flash(`Saved, but could not tick ${what} off in the master dashboard: ${err.message}`, 'bad');
+    return;
+  }
+  flash(`Saved. ${what} is ticked off in the master dashboard.`);
+  setTimeout(() => {
+    window.close();
+    // Only a window opened by script can close itself, so say so if nothing happened.
+    setTimeout(() => flash('Saved and ticked off. Close this tab when you are ready.'), 300);
+  }, 700);
+}
+
 const editHref = (path) => `#/edit/${path}`;
 
 // ---------- nav ----------
@@ -398,6 +433,7 @@ function renderEditor(path) {
       <div class="page-head">
         <div><h1 id="ed-title">${esc(def.title)}</h1><p class="muted mono small">scenarios/${esc(path)}.json ${statusBadge(path)}</p></div>
         <div class="row">
+          <button type="button" id="ed-done" class="primary">Save and done editing</button>
           <button type="button" id="ed-dl">Download JSON</button>
           ${path in published.files ? '<button type="button" id="ed-revert">Revert to live version</button>' : ''}
         </div>
@@ -422,6 +458,8 @@ function renderEditor(path) {
       </div>
     </section>`),
   );
+  app.querySelector('#ed-done').addEventListener('click', () =>
+    finishEditing(trackOf(path).id, path, `This scenario`));
   app.querySelector('#ed-dl').addEventListener('click', () => download(`${work.files[path].id}.json`, scenarioText(work.files[path])));
   app.querySelector('#ed-revert')?.addEventListener('click', () => {
     if (!confirm('Throw away your changes to this scenario?')) return;
@@ -920,6 +958,7 @@ function renderLessonEditor(id, index) {
         <div class="row">
           ${index > 0 ? `<a class="btn" href="${lessonHref(esc(id), index - 1)}">← Previous</a>` : ''}
           ${index < count - 1 ? `<a class="btn" href="${lessonHref(esc(id), index + 1)}">Next →</a>` : ''}
+          <button type="button" id="lz-done" class="primary">Save and done editing</button>
           <button type="button" id="lz-delete">Delete lesson</button>
         </div>
       </div>
@@ -942,6 +981,8 @@ function renderLessonEditor(id, index) {
       </div>
     </section>`),
   );
+  app.querySelector('#lz-done').addEventListener('click', () =>
+    finishEditing(id, null, `The ${t.title} lessons are`));
   app.querySelector('#lz-delete').addEventListener('click', () => {
     if (!confirm(`Delete the lesson "${currentLesson().title}"? You can undo this from Publish until you publish.`)) return;
     work.tutorials[id].lessons.splice(index, 1);
