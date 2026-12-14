@@ -144,17 +144,17 @@
       "id": "modules",
       "title": "Loading software with modules",
       "before": "session-03-module-avail",
-      "summary": "Why software isn't there until you load it, and the module commands.",
+      "summary": "Modules help you run complicated software without having to deal with installing it yourself. ",
       "blocks": [
         {
-          "text": "bgeissgpu-01 has many programs installed, sometimes several versions of the same one. If all of them were switched on at once they would clash. Instead, software is packaged as modules that you load when you need them.\n\nLoading a module adds the program to your PATH, the list of folders the shell searches when you type a command name. Before you load it, typing the program's name gives `command not found`."
+          "text": "We need a number of fairly large programs for this class and it would be inefficient if everyone installed their own copies. Instead, software is packaged as modules that you load when you need them. This is a common setup in shared high-performance computing (HPC) servers. \n\nLoading a module adds the program to your PATH during your current session so you can access it without manually installing it on your PATH. Before you load a module, typing the program's name gives `command not found`. After you load the module, you can run the program normally. "
         },
         {
           "command": {
             "name": "module",
             "stands": "environment modules",
             "syntax": "module avail | list | load NAME | unload NAME | purge",
-            "what": "Manages which software is switched on in this terminal. The word after `module` says what to do."
+            "what": "`module` manages which software is switched on in this terminal. The word after `module` says what to do."
           }
         },
         {
@@ -206,7 +206,7 @@
         },
         {
           "try": {
-            "text": "Load ColabFold, then check it's loaded.",
+            "text": "Load the indicated module, then check if it's loaded.",
             "files": {
               "~/README.txt": {
                 "lib": "text:readme"
@@ -235,7 +235,7 @@
           }
         },
         {
-          "tip": "Modules last until you close the terminal or the job ends. Every new login, and every batch job, starts with nothing loaded, so job scripts load their modules at the top."
+          "tip": "Modules last until you close the terminal or the job ends. Every new login or batch job starts with nothing loaded, so job scripts load their modules at the top."
         },
         {
           "quiz": {
