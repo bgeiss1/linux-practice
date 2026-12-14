@@ -982,7 +982,7 @@ function renderLessonEditor(id, index) {
     </section>`),
   );
   app.querySelector('#lz-done').addEventListener('click', () =>
-    finishEditing(id, null, `The ${t.title} lessons are`));
+    finishEditing(id, `lesson:${lesson.id}`, 'This lesson'));
   app.querySelector('#lz-delete').addEventListener('click', () => {
     if (!confirm(`Delete the lesson "${currentLesson().title}"? You can undo this from Publish until you publish.`)) return;
     work.tutorials[id].lessons.splice(index, 1);
