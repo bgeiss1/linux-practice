@@ -8,17 +8,17 @@
       "summary": "What bgeissgpu-01 is, how you reach it, and two commands that confirm you landed in the right place.",
       "blocks": [
         {
-          "text": "bgeissgpu-01 is a shared computer in the lab with 8 powerful GPUs and about 188 GB of memory. You don't sit at it. You reach it over the network from your own laptop and type commands into a terminal: a window where you type a command, press Enter, and read what it prints.\n\nYou connect with `ssh` (secure shell). On the real bgeissgpu-01 the command is `ssh YOURUSERNAME@bgeissgpu-01.cvmbs.colostate.edu`, where YOURUSERNAME is the account IT set up for you. You have to be on the campus network for that to work, so from anywhere else you connect Global Protect VPN first. Then you type your password, and nothing appears on screen as you type it, which is normal. From then on, everything you type runs on bgeissgpu-01, not on your laptop. This site skips the login and drops you straight into a practice copy, where your user name is `student`."
+          "text": "bgeissgpu-01 is a shared server for this course with 8 powerful GPUs and about 188 GB of memory. You can access the server over the network from your own laptop and type commands into a terminal on your own computer.\n\nYou connect with `ssh` (secure shell). On the real bgeissgpu-01 server the command is `ssh YOURUSERNAME@bgeissgpu-01.cvmbs.colostate.edu`, where YOURUSERNAME is the account IT set up for you. You have to be on the campus network to log in to bgeissgpu-01, so from anywhere off campus you'll need to connect Global Protect VPN first. You'll be asked to enter your password, and from then on, everything you type into that terminal runs on bgeissgpu-01 and not on your laptop. This site skips the login and drops you straight into a practice copy of the bgeissgpu-01 server where your user name is `student`."
         },
         {
-          "text": "The prompt at the start of each line tells you who and where you are: `student@bgeissgpu-01:~$` means user `student`, on the computer `bgeissgpu-01`, in the folder `~`. The `$` means it's waiting for you."
+          "text": "The prompt at the start of each line tells you who and where you are. `student@bgeissgpu-01:~$` means user `student` on the server `bgeissgpu-01` in the folder `~`. The `$` means you've accessed the server and waiting for your command. Easy peasy..."
         },
         {
           "command": {
             "name": "whoami",
             "stands": "who am I",
             "syntax": "whoami",
-            "what": "Prints the user name you are logged in as. Your files, jobs and permissions all belong to this name."
+            "what": "This command prints the user name you are logged in as. Your files, jobs and permissions all belong to this name."
           }
         },
         {
@@ -43,7 +43,7 @@
             "name": "hostname",
             "stands": "host name",
             "syntax": "hostname",
-            "what": "Prints the name of the computer you are on. When you have several terminals open, some on your laptop and some on the cluster, this tells you which is which."
+            "what": "`hostname` prints the name of the computer your terminal is currently connected to. When you have several terminals open (which happens a lot), this tells you which is which."
           }
         },
         {
@@ -64,7 +64,7 @@
           }
         },
         {
-          "tip": "Commands are case sensitive. `whoami` works; `WhoAmI` doesn't. Almost every Linux command is lowercase."
+          "tip": "Commands are case sensitive. `whoami` works, but `WhoAmI` doesn't. Almost every Linux command is lowercase, so as a general rule always try lowercase first."
         },
         {
           "quiz": {
