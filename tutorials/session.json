@@ -88,21 +88,21 @@
       "summary": "What the GPUs are for, and how to see which ones are busy.",
       "blocks": [
         {
-          "text": "A GPU (graphics processing unit) does thousands of small calculations at once. Structure prediction and design tools like ColabFold, Chai-1 and RFdiffusion need one; on a normal processor they would take days instead of minutes.\n\nbgeissgpu-01 has 8 GPUs, numbered 0 to 7, shared by everyone in the class and the lab. Before asking for one, it helps to see how busy they are."
+          "text": "The mighty GPU (graphics processing unit) was originally designed to render graphics on computers (primarily for video games), but was recognized as a powerful system for machine learning applications because it does thousands of small calculations all in parallel. Structure prediction and design tools like ColabFold, Chai-1 and RFdiffusion use GPUs to run the models they run, which on a normal processor would take days instead of minutes.\n\nbgeissgpu-01 has 8 GPUs, numbered 0 to 7, shared by everyone in the class. Before asking for one, it helps to see how busy they are."
         },
         {
           "command": {
             "name": "nvidia-smi",
             "stands": "NVIDIA System Management Interface",
             "syntax": "nvidia-smi",
-            "what": "Prints a table of the GPUs: each one's number, how much of its memory is in use, how busy it is, and which programs are running on it."
+            "what": "`nvidia-smi` prints a table of the GPUs on the system, showing each one's number, how much of its memory each has in use, how busy it is, and which programs are running on each GPU. "
           }
         },
         {
           "example": {
             "cmd": "nvidia-smi",
             "out": "| GPU  Name                  | Memory-Usage          | GPU-Util |\n|   0  RTX PRO 6000 Blackwell |  71234MiB / 97887MiB  |    98%   |\n|   1  RTX PRO 6000 Blackwell |      0MiB / 97887MiB  |     0%   |",
-            "note": "GPU 0 is busy: most of its memory is used and it's at 98%. GPU 1 is idle. A GPU with memory in use and a process listed below the table belongs to someone's job."
+            "note": "In this example, GPU 0 is busy. You can see that most of its memory (7123g MiB (~72 gigabytes) is used and it's running at 98% capacity. GPU 1 is idle and is not currently being used. A GPU with memory in use and a process listed below the table belongs to someone's job, and the system won't let you use it."
           }
         },
         {
