@@ -306,6 +306,13 @@ function visibleJobs(cluster) {
 
 export function squeue(ctx) {
   const { cluster, user } = ctx.sh;
+  // squeue has no -m option, so the common slip -me (one dash) is an error, as on the real server.
+  const slip = ctx.args.find((a) => /^-m/.test(a));
+  if (slip) {
+    ctx.err(`squeue: invalid option -- 'm'\nTry "squeue --help" for more information\n`);
+    ctx.coach('squeue-me', 'Use two dashes: `squeue --me` shows only your jobs.');
+    return 1;
+  }
   const cli = {};
   readOptions(ctx.args.filter((a) => a !== '--me'), cli);
   let jobs = visibleJobs(cluster);

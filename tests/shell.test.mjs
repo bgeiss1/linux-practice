@@ -371,3 +371,12 @@ test('python scripts: arguments, imports, tracebacks and ./script.py', () => {
   sh.run('chmod +x old.py');
   assert.match(errors(sh.run('./old.py')), /'python': No such file or directory/);
 });
+
+test('squeue -me is an invalid option, as on the real server; squeue --me shows only your jobs', () => {
+  const sh = shell();
+  const bad = sh.run('squeue -me');
+  assert.match(errors(bad), /invalid option -- 'm'/);
+  const good = sh.run('squeue --me');
+  const users = text(good).trim().split('\n').slice(1).map((l) => l.trim().split(/\s+/)[3]);
+  assert.ok(users.every((u) => u === 'student'));
+});
