@@ -67,15 +67,24 @@ function blockHTML(block, bi) {
   }
 }
 
+// Like VMD Lab: the explanation before the first hands-on block sits in a "Read this first"
+// box that opens and closes. The try-its and quizzes follow it, in their original order.
+function readingHTML(blocks) {
+  const html = blocks.map(blockHTML);
+  let k = blocks.findIndex((b) => ['try', 'quiz'].includes(blockType(b)));
+  if (k < 0) k = blocks.length;
+  if (k === 0) return html.join('');
+  return `<details class="reading" open><summary>Read this first</summary><div class="reading-body">${html.slice(0, k).join('')}</div></details>${html.slice(k).join('')}`;
+}
+
 export function lessonPageHTML(track, lesson, n, { done = false } = {}) {
   return `<article class="lz">
-    <nav class="crumbs"><a href="#/">Tracks</a> / <a href="#/track/${esc(track.id)}">${esc(track.title)}</a> / Lesson ${n}</nav>
     <header class="lz-head">
       <span class="label">Lesson ${n}${done ? ' · done' : ''}</span>
       <h1>${esc(lesson.title)}</h1>
       ${lesson.summary ? `<p class="lede">${esc(lesson.summary)}</p>` : ''}
     </header>
-    ${lesson.blocks.map(blockHTML).join('')}
+    ${readingHTML(lesson.blocks)}
     <div class="lz-end" id="lesson-end"></div>
   </article>`;
 }

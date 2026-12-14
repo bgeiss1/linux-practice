@@ -217,3 +217,113 @@ html.in-frame .live-pre, html.in-frame .nano-text { max-height: 520px; }
 
 /* A track that has not opened yet, in the numbered track bar */
 .tool.later { opacity: 0.55; border-color: var(--line); cursor: default; }
+
+/* ---------- VMD Lab look ----------
+   Brings Shell Lab in line with the other MIP 662 labs (VMD Lab is the template): the same
+   page width and gutters, black body text, Poppins labels instead of monospace capitals,
+   green outline buttons, 12px cards, and the big italic Bodoni numbers on the track cards
+   that match the circles in the track bar. Terminals keep their green on black. */
+.wrap { max-width: 1320px; padding-left: max(16px, 3vw); padding-right: max(16px, 3vw); }
+.intro { gap: 8px; max-width: 80ch; }
+.intro .lede, .guide .lede, .lz-head .lede { color: var(--fg); font-size: 1rem; }
+
+.label { font-family: var(--f-body); font-size: 0.72rem; letter-spacing: 0.07em; font-weight: 600; }
+.pill { font-family: var(--f-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; padding: 1px 8px; }
+.lesson-pill { background: var(--csu-gold); color: var(--csu-green); }
+.guide th, .lz-flags th { font: 600 0.74rem var(--f-body); letter-spacing: 0.06em; }
+
+button, .btn { font: 500 0.9rem var(--f-body); padding: 8px 14px; border-radius: 8px; border-color: var(--csu-green); color: var(--csu-green); }
+button:hover, .btn:hover { background: var(--tan); color: var(--csu-green); }
+button.primary, .btn.primary { background: var(--csu-green); border-color: var(--csu-green); color: #fff; font-weight: 600; }
+button.primary:hover, .btn.primary:hover { background: var(--oval-green); filter: none; color: #fff; }
+/* Buttons that live inside the black terminal keep the terminal's own look. */
+.term button, .term button:hover { background: transparent; border-radius: 5px; }
+.tabs button { border-color: #ffffff22; color: var(--term-dim); }
+.tabs button[aria-selected="true"] { color: var(--term-path); border-color: var(--term-path); }
+.nano-keys button, .live-keys button, .nano-keys button:hover, .live-keys button:hover { border: 0; color: var(--term-fg); }
+
+.pass, .guide-link, .up-next, .lz-try, .lz-quiz, .table-wrap, .guide .breakdown, .bench { border-radius: 12px; }
+.pass { padding: 16px 18px; gap: 12px; }
+.slot { border-style: solid; }
+.lesson, .lz-cmd { border-radius: 12px; }
+
+/* Track cards, laid out like VMD Lab's lesson cards with the track's number on the left. */
+.home { gap: 18px; padding-block: 24px 56px; counter-reset: track; }
+.tracks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.track-card { counter-increment: track; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 14px 16px; border-radius: 12px; }
+.track-card::before { content: counter(track); grid-row: 1 / span 5; align-self: center; font: italic 400 1.7rem var(--font-display); color: var(--accent); width: 1.6em; text-align: center; }
+.track-card > * { grid-column: 2; }
+.track-card h3 { color: var(--fg); }
+.track-card .muted { font-size: 0.86rem; }
+.track-card .cmds { font-size: 0.78rem; }
+.track-card .label { font-family: var(--f-mono); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+a.track-card:hover { border-color: var(--csu-green); box-shadow: inset 0 0 0 1px var(--csu-green); }
+.track-card.complete { border-color: var(--ok); }
+
+/* Track page rows: white cards like the rest of the lab, lessons marked by a gold tag. */
+.track { padding-block: 24px 56px; gap: 18px; }
+.scen { border-radius: 12px; padding: 10px 16px; }
+.lesson-row .scen { background: var(--surface); border-color: var(--line); border-left: 4px solid var(--csu-gold); }
+a.scen:hover, .lesson-row a.scen:hover { border-color: var(--csu-green); box-shadow: inset 0 0 0 1px var(--csu-green); }
+.scen .num { font: italic 400 1.25rem var(--font-display); color: var(--accent); }
+.scen.locked .num { color: var(--muted); }
+
+/* Track page, organised like VMD Lab's lessons: a card per lesson with its practice inside. */
+.lesson-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lesson-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: grid; gap: 12px; }
+.lesson-group.done { border-color: var(--ok); }
+.lg-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.lg-num { font: italic 400 1.7rem var(--font-display); color: var(--accent); width: 1.6em; text-align: center; }
+.lg-body { display: grid; gap: 2px; }
+.lg-body h2 { font-size: 1.3rem; }
+.lg-body h2 a { color: inherit; text-decoration: none; }
+.lg-body h2 a:hover { text-decoration: underline; }
+.lg-body .muted { font-size: 0.86rem; }
+.lesson-group.locked .lg-num, .lesson-group.locked h2 { color: var(--muted); }
+.ex-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lg-head + .ex-list { padding-top: 12px; border-top: 1px solid var(--line); }
+.ex { display: inline-flex; gap: 8px; align-items: center; font-size: 0.88rem; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; }
+a.ex:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ex .n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 999px; background: var(--tan); color: var(--csu-green); font: 600 0.78rem var(--font-mono); }
+.ex.done .n { background: var(--oval-green); color: #fff; }
+.ex.locked { opacity: 0.55; cursor: not-allowed; }
+.ex .pill { font-size: 0.68rem; }
+@media (max-width: 560px) { .lg-head { grid-template-columns: auto minmax(0, 1fr); } .lg-status { grid-column: 2; } .ex .pill { display: none; } }
+
+/* Front page, laid out like VMD Lab's: numbered cards in a grid, the count on the right. */
+.home-group { display: grid; gap: 12px; }
+ol.tracks { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.track-card { display: block; padding: 0; border: 0; background: none; counter-increment: track; }
+.track-card::before { content: none; }
+.track-card .tc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--fg); height: 100%; }
+a.tc:hover { border-color: var(--csu-green); box-shadow: inset 0 0 0 1px var(--csu-green); }
+.track-card .num::before { content: counter(track); }
+.track-card .num { font: italic 400 1.7rem var(--font-display); color: var(--accent); width: 1.6em; text-align: center; }
+.track-card .body { display: grid; gap: 2px; }
+.track-card .body .muted { font-size: 0.86rem; }
+.track-card .count { font: 0.8rem var(--font-mono); color: var(--muted); }
+.track-card.complete .tc { border-color: var(--ok); }
+.track-card.complete .count { color: var(--ok); font-weight: 600; }
+.track-card.soon { opacity: 0.6; }
+.home > .backup { border-top: 0; padding-top: 0; }
+.linkish, .linkish:hover { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; font: inherit; }
+.track-card .body .label { font-family: var(--f-body); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; }
+
+/* A lesson's exercises as numbered tabs, as in VMD Lab. */
+.ex-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-tabs a, .ex-tabs span.locked { display: inline-flex; gap: 8px; align-items: center; font-size: 0.88rem; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; }
+.ex-tabs .lesson-tab { padding-left: 12px; border-left: 4px solid var(--csu-gold); }
+.ex-tabs .n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 999px; background: var(--tan); color: var(--csu-green); font: 600 0.78rem var(--font-mono); }
+.ex-tabs .done .n { background: var(--oval-green); color: #fff; }
+.ex-tabs a:hover { border-color: var(--accent); }
+.ex-tabs a[aria-selected=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.ex-tabs .locked { opacity: 0.55; cursor: not-allowed; }
+.bench { margin-top: 12px; }
+.lz > .ex-tabs { margin-bottom: -4px; }
+
+/* "Read this first", as in VMD Lab. */
+.reading { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; }
+.reading summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.reading[open] summary { margin-bottom: 10px; }
+.reading-body { display: grid; gap: 14px; padding-bottom: 6px; }
+.bench { margin-top: 24px; } .ex-tabs + .bench { margin-top: 12px; } main > .ex-tabs { margin-top: 24px; }

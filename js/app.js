@@ -128,10 +128,8 @@ function starsHTML(n) {
 // ---------- home ----------
 
 function renderHome() {
-  const done = finishedTracks();
-  const shown = manifest.tracks.filter((t) => isOpen(t) || trackDone(t));
-  const upNext = manifest.tracks.filter(isOpen).map((t) => ({ t, n: nextStep(t) })).find((x) => x.n);
-
+  // Laid out like VMD Lab's front page: the intro, the numbered cards, the extra cards, and the
+  // progress file controls in small print at the bottom.
   app.replaceChildren(
     h(`
     <section class="home">
@@ -141,52 +139,26 @@ function renderHome() {
         <div class="row"><a class="btn" href="#/sandbox">Free play terminal</a></div>
       </div>
 
-      ${upNext ? `<a class="up-next" href="${stepHref(upNext.t, upNext.n.step)}">
-        <span style="display:grid;gap:2px"><span class="label">Up next · ${esc(upNext.t.title)}</span><strong>${esc(stepTitle(upNext.n.step))}</strong></span>
-        <span class="btn primary" aria-hidden="true">Continue</span>
-      </a>` : ''}
-
-      <section class="pass" aria-labelledby="pass-title">
-        <div class="pass-head">
-          <h2 id="pass-title">Your progress</h2>
-          <span class="muted">${done.length} of ${shown.length} tracks finished</span>
-        </div>
-        <div class="slots">${shown
-          .map((t) => {
-            const finished = trackDone(t);
-            return `<div class="slot ${finished ? 'earned' : ''}"><span class="label">${esc(t.title)}</span>${
-              finished ? '<span class="word">Finished</span>' : `<span class="word">${t.defs.filter((d) => isDone(d.id)).length} of ${t.defs.length}</span>`
-            }</div>`;
-          })
-          .join('')}</div>
-        <p class="muted">${done.length === shown.length && shown.length ? 'Every open track is finished.' : 'Work through a track\'s scenarios to finish it.'}</p>
-        <div class="backup">
-          <p class="muted small">Your progress is saved in this browser, and stays until you clear its history. Other browsers can't see it, and Safari clears it if you don't visit for about a week. Save a progress file now and then, and restore it here if your progress goes missing or you switch computers.</p>
-          <div class="row">
-            <button type="button" id="pg-save">Save my progress</button>
-            <button type="button" id="pg-restore">Restore from a file</button>
-            <input type="file" id="pg-file" accept=".json,application/json" hidden>
-            <span class="small" id="pg-msg" role="status"></span>
-          </div>
-        </div>
+      <section class="home-group" aria-labelledby="tracks-title">
+        <h2 id="tracks-title">Linux and Slurm</h2>
+        <ol class="tracks">
+          ${manifest.tracks.filter((t) => t.group !== 'tools').map(trackCard).join('')}
+        </ol>
       </section>
+
+
 
       ${GUIDE_LINK}
 
-      <section style="display:grid;gap:14px" aria-labelledby="tracks-title">
-        <h2 id="tracks-title">Linux and Slurm</h2>
-        <div class="tracks">
-          ${manifest.tracks.filter((t) => t.group !== 'tools').map(trackCard).join('')}
+      <div class="backup">
+        <p class="muted small">Your progress is saved in this browser, and stays until you clear its history. Other browsers can't see it, and Safari clears it if you don't visit for about a week. Save a progress file now and then, and restore it here if your progress goes missing or you switch computers.</p>
+        <div class="row">
+          <button type="button" class="linkish" id="pg-save">Save my progress</button>
+          <button type="button" class="linkish" id="pg-restore">Restore from a file</button>
+          <input type="file" id="pg-file" accept=".json,application/json" hidden>
+          <span class="small" id="pg-msg" role="status"></span>
         </div>
-      </section>
-
-      ${manifest.tracks.some((t) => t.group === 'tools') ? `<section style="display:grid;gap:14px" aria-labelledby="tools-title">
-        <h2 id="tools-title">Design tools</h2>
-        <p class="muted">Each tool gets its own track. Finish Start a session and Run Slurm jobs first: these tracks assume you can get a GPU with srun and submit a job with sbatch.</p>
-        <div class="tracks">
-          ${manifest.tracks.filter((t) => t.group === 'tools').map(trackCard).join('')}
-        </div>
-      </section>` : ''}
+      </div>
     </section>`),
   );
 
@@ -221,19 +193,14 @@ function opensText(t) {
 function trackCard(t) {
   const total = t.defs.length;
   if (!total || !isOpen(t)) {
-    return `<div class="track-card soon"><span class="label">${total ? opensText(t) : 'Coming soon'}</span><h3>${esc(t.title)}</h3><p class="muted">${esc(t.blurb)}</p><p class="cmds">${t.commands.map(esc).join(' · ')}</p></div>`;
+    return `<li class="track-card soon"><div class="tc"><span class="num"></span><span class="body"><span class="label">${total ? opensText(t) : 'Coming soon'}</span><strong>${esc(t.title)}</strong><span class="muted">${esc(t.blurb)}</span><span class="cmds">${t.commands.map(esc).join(' · ')}</span></span><span class="count"></span></div></li>`;
   }
   const n = t.defs.filter((d) => isDone(d.id)).length;
-  const lessons = t.tutorial?.lessons ?? [];
-  const read = lessons.filter((l) => lessonDone(t, l)).length;
-  const stars = t.defs.reduce((s, d) => s + (progress.done[d.id]?.stars ?? 0), 0);
-  return `<a class="track-card ${n === total ? 'complete' : ''}" href="#/track/${esc(t.id)}">
-    <span class="label">${n === total ? 'Complete' : `${lessons.length ? `${read} of ${lessons.length} lessons · ` : ''}${n} of ${total} practice`} · ${stars} ★</span>
-    <h3>${esc(t.title)}</h3>
-    <p class="muted">${esc(t.blurb)}</p>
-    <p class="cmds">${t.commands.map(esc).join(' · ')}</p>
-    <div class="bar"><span style="width:${(n / total) * 100}%"></span></div>
-  </a>`;
+  return `<li class="track-card${n === total ? ' complete' : ''}"><a class="tc" href="#/track/${esc(t.id)}">
+    <span class="num"></span>
+    <span class="body"><strong>${esc(t.title)}</strong><span class="muted">${esc(t.blurb)}</span><span class="cmds">${t.commands.map(esc).join(' · ')}</span></span>
+    <span class="count">${n}/${total}</span>
+  </a></li>`;
 }
 
 const GUIDE_LINK = `<a class="guide-link" href="#/guide">
@@ -249,32 +216,77 @@ function renderTrack(trackId) {
   const all = steps(t);
   let num = 0;
   let lessonNum = 0;
-  const rows = all.map((s, i) => {
+  // Laid out like VMD Lab's lessons: each lesson is a card, and the practice that follows it
+  // sits inside that card as numbered tabs. Practice before the first lesson gets a card too.
+  const groups = [];
+  all.forEach((s, i) => {
     const open = stepOpen(t, i);
     const done = stepDone(t, s);
     if (s.kind === 'lesson') {
       lessonNum++;
-      const inner = `<span class="num">L${lessonNum}</span><span><strong>${esc(s.lesson.title)}</strong>${s.lesson.summary ? `<span class="muted small" style="display:block">${esc(s.lesson.summary)}</span>` : ''}</span><span class="pill lesson-pill">Lesson</span>${done ? '<span class="good-text">Done ✓</span>' : open ? '<span class="muted">Read</span>' : '<span class="muted">Locked</span>'}`;
-      return `<li class="lesson-row">${open ? `<a class="scen" href="${stepHref(t, s)}">${inner}</a>` : `<div class="scen locked" aria-disabled="true">${inner}</div>`}</li>`;
+      groups.push({ lesson: { s, open, done, n: lessonNum }, ex: [] });
+      return;
     }
-    num++;
+    if (!groups.length) groups.push({ lesson: null, ex: [] });
+    num = groups[groups.length - 1].ex.length + 1;
     const d = s.def;
     const rec = progress.done[d.id];
-    const inner = `<span class="num">${String(num).padStart(2, '0')}</span><span>${esc(d.title)}</span><span class="pill">Tier ${d.tier} · ${TIERS[d.tier].name}</span>${rec ? starsHTML(rec.stars) : open ? '<span class="muted">Start</span>' : '<span class="muted">Locked</span>'}`;
-    return `<li>${open ? `<a class="scen" href="${stepHref(t, s)}">${inner}</a>` : `<div class="scen locked" aria-disabled="true">${inner}</div>`}</li>`;
+    const inner = `<span class="n">${num}</span><span class="ex-title">${esc(d.title)}</span><span class="pill">Tier ${d.tier} · ${TIERS[d.tier].name}</span>${rec ? starsHTML(rec.stars) : open ? '<span class="muted">Start</span>' : '<span class="muted">Locked</span>'}`;
+    groups[groups.length - 1].ex.push(open
+      ? `<li><a class="ex${rec ? ' done' : ''}" href="${stepHref(t, s)}">${inner}</a></li>`
+      : `<li><div class="ex locked" aria-disabled="true">${inner}</div></li>`);
+  });
+  const rows = groups.map(({ lesson, ex }) => {
+    let head = '';
+    if (lesson) {
+      const { s, open, done, n } = lesson;
+      const status = done ? '<span class="good-text">Done ✓</span>' : open ? `<a class="btn" href="${stepHref(t, s)}">Read</a>` : '<span class="muted">Locked</span>';
+      const title = open ? `<a href="${stepHref(t, s)}">${esc(s.lesson.title)}</a>` : esc(s.lesson.title);
+      head = `<div class="lg-head"><span class="lg-num">${n}</span><div class="lg-body"><span class="label">Lesson ${n}</span><h2>${title}</h2>${s.lesson.summary ? `<p class="muted">${esc(s.lesson.summary)}</p>` : ''}</div><div class="lg-status">${status}</div></div>`;
+    }
+    const cls = `lesson-group${lesson && !lesson.open ? ' locked' : ''}${lesson && lesson.done ? ' done' : ''}`;
+    return `<li class="${cls}">${head}${ex.length ? `<ol class="ex-list">${ex.join('')}</ol>` : ''}</li>`;
   });
   app.replaceChildren(
     h(`
     <section class="track">
-      <nav class="crumbs"><a href="#/">Tracks</a> / ${esc(t.title)}</nav>
       <div style="display:grid;gap:8px;max-width:68ch">
         <h1>${esc(t.title)}</h1>
         <p class="muted">${esc(t.blurb)} ${t.tutorial ? 'Each lesson explains the commands the practice after it uses.' : ''} Steps open in order, and hints get shorter as you climb.</p>
       </div>
       ${t.id === 'session' || t.id === 'slurm' || t.group === 'tools' ? GUIDE_LINK : ''}
-      <ol class="scen-list">${rows.join('')}</ol>
+      <ol class="lesson-groups">${rows.join('')}</ol>
     </section>`),
   );
+}
+
+// ---------- lesson exercise tabs ----------
+
+// The steps that belong to the lesson at or before step i: the lesson itself, then the practice
+// up to the next lesson. VMD Lab shows a lesson's exercises as numbered tabs, and so do we.
+function lessonGroup(t, i) {
+  const all = steps(t);
+  let a = i;
+  while (a > 0 && all[a].kind !== 'lesson') a--;
+  let b = a + 1;
+  while (b < all.length && all[b].kind !== 'lesson') b++;
+  return all.slice(a, b).map((s, k) => ({ s, i: a + k }));
+}
+
+function exTabsHTML(t, i) {
+  let n = 0;
+  const tabs = lessonGroup(t, i).filter(({ s }) => s.kind !== 'lesson').map(({ s, i: j }) => {
+    const open = stepOpen(t, j);
+    const done = stepDone(t, s);
+    const on = j === i;
+    const badge = s.kind === 'lesson' ? '' : `<span class="n">${++n}</span>`;
+    const text = s.kind === 'lesson' ? 'Lesson' : esc(s.def.title);
+    const cls = `${done ? 'done' : ''}${s.kind === 'lesson' ? ' lesson-tab' : ''}`;
+    return open
+      ? `<a class="${cls}" href="${stepHref(t, s)}"${on ? ' aria-selected="true" aria-current="page"' : ''}>${badge}${text}</a>`
+      : `<span class="${cls} locked" aria-disabled="true">${badge}${text}</span>`;
+  });
+  return tabs.length ? `<nav class="ex-tabs" aria-label="This lesson's exercises">${tabs.join('')}</nav>` : '';
 }
 
 // ---------- lesson ----------
@@ -289,6 +301,7 @@ function renderLesson(trackId, lessonId) {
   const n = all.slice(0, i + 1).filter((s) => s.kind === 'lesson').length;
   const next = all[i + 1];
   app.replaceChildren(h(lessonPageHTML(t, lesson, n, { done: lessonDone(t, lesson) })));
+  app.querySelector('.lz').insertAdjacentHTML('afterbegin', exTabsHTML(t, i));
   const finish = () => {
     if (!lessonDone(t, lesson)) {
       progress.lessons[lessonKey(t, lesson)] = { at: new Date().toISOString() };
@@ -343,7 +356,6 @@ function renderScenario(id) {
 
   app.replaceChildren(
     h(`
-    <nav class="crumbs" style="padding-top:20px"><a href="#/">Tracks</a>${t ? ` / <a href="#/track/${esc(t.id)}">${esc(t.title)}</a> / ${index + 1}` : ' / Free play'}</nav>
     <div class="bench">
       <aside class="panel" id="panel"></aside>
       <div class="term">
@@ -357,6 +369,7 @@ function renderScenario(id) {
       </div>
     </div>`),
   );
+  if (t) app.querySelector('.bench').insertAdjacentHTML('beforebegin', exTabsHTML(t, steps(t).findIndex((s) => s.def === def)));
   const opts = { session: current.session, afterRun };
   const term = new Terminal(document.getElementById('screen-cluster'), { ...opts, machine: 'cluster' });
   renderPanel();
@@ -497,10 +510,10 @@ function trackBar(currentId) {
   if (!bar) {
     bar = document.createElement('nav');
     bar.className = 'lessonbar';
-    bar.setAttribute('aria-label', 'Tracks');
+    bar.setAttribute('aria-label', 'Lessons');
     document.querySelector('header.top').after(bar);
   }
-  bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Tracks</span><span class="tools">${manifest.tracks.map((t, i) => {
+  bar.innerHTML = `<div class="lessonbar-inner"><span class="label">Lessons</span><span class="tools">${manifest.tracks.filter((t) => t.group !== 'tools').map((t, i) => {
     const on = t.id === currentId;
     const cls = `tool${on ? ' on' : ''}${trackDone(t) ? ' done' : ''}`;
     if (!t.defs.length || !isOpen(t)) return `<span class="${cls} later" title="${esc(t.title)}">${i + 1}</span>`;

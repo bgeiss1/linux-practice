@@ -56,7 +56,6 @@ const table = (head, rows, { codeFirst = true } = {}) => `<div class="table-wrap
 
 export function guideHTML() {
   return `<article class="guide">
-    <nav class="crumbs"><a href="#/">Tracks</a> / Guide</nav>
     <header style="display:grid;gap:8px">
       <h1>Asking Slurm for GPUs, memory and time</h1>
       <p class="lede">bgeissgpu-01 has 8 GPUs, about 190 GB of memory and 64 CPU cores, and the whole class shares them. Slurm hands them out. You get exactly what you ask for: nothing more, and nothing you forgot to ask for.</p>
