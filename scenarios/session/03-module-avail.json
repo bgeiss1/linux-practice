@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "What software is installed?",
-  "story": "Shared software on bgeissgpu-01 comes as modules, and nothing is on your PATH until you load one. Your project needs {{mod.0}}. Find out which version is installed.",
+  "story": "Shared software on bgeissgpu-01 comes as modules so you don't have to create environments or set up software. This is primarily because the neural network models used many protein tools we're using are quite large and it's not space efficient for everyone to install their own. \n\nFor this example, your project needs {{mod.0}}. Find out which version is installed.",
   "vars": {
     "mod": [
       [

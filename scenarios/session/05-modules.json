@@ -4,7 +4,7 @@
   "order": 5,
   "tier": 2,
   "title": "Load a software module",
-  "story": "Every design tool on bgeissgpu-01 comes from a module: ProteinMPNN from proteinmpnn, Chai-1 from chai-1, RFD4-Proteina from rfd4. There is no conda here, so nothing is on your PATH until you load it. Load the {{env}} module.",
+  "story": "Every design tool on bgeissgpu-01 is housed in a module. For example, ProteinMPNN is in module proteinmpnn, Chai-1 is in module chai-1, and RFD4-Proteina is in module rfd4. You don't need to set up a conda environment to run any of these programs. Load the {{env}} module.",
   "vars": {
     "env": [
       "proteinmpnn",
