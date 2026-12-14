@@ -259,14 +259,14 @@
       "summary": "Slurm hands out the GPUs fairly. srun gets you one to work on interactively.",
       "blocks": [
         {
-          "text": "With many people sharing 8 GPUs, something has to decide who gets which one, so two jobs never fight over the same GPU. That something is Slurm, the job scheduler. You tell Slurm what you need; it finds free resources, reserves them for you, and gives them back when you're done.\n\nThe resources Slurm hands out are GPUs, memory (RAM), CPU cores and time. Together they're called an allocation, and a running allocation is a job."
+          "text": "With many people sharing 8 GPUs, something has to decide who gets which one so two jobs aren't fighting over the same GPU. That something is Slurm, the job scheduler. You tell Slurm what you need and it finds free resources, reserves them for you, and gives them back for others to use when you're done, all automatically. Think of Slurm as a helpful assistant with a weird name.\n\nThe resources Slurm hands out are GPUs, memory (RAM), CPU cores and time. Together they're called an allocation, and a running allocation is a job."
         },
         {
           "command": {
             "name": "srun",
             "stands": "Slurm run",
             "syntax": "srun [OPTIONS] COMMAND",
-            "what": "Asks Slurm for resources and runs COMMAND inside them. With `--pty bash`, the command is a new shell you can type in, so you get an interactive session on the GPU."
+            "what": "Asks Slurm for resources and runs COMMAND inside them. With `--pty bash`, the command is a new shell you can type in, so you get an interactive session on the GPU. Useful for quick work, not for long jobs."
           }
         },
         {
@@ -289,7 +289,7 @@
             [
               "--partition=compute",
               "partition",
-              "Which queue. bgeissgpu-01 has one, compute, and it is the default"
+              "Which queue. bgeissgpu-01 has one called compute."
             ],
             [
               "--pty",
@@ -325,7 +325,7 @@
             "name": "exit",
             "stands": "exit the shell",
             "syntax": "exit",
-            "what": "Leaves the interactive job and gives the GPU back. Always exit when you're done; an idle session still holds a GPU someone else could use."
+            "what": "Leaves the interactive job and gives the GPU back. Always exit when you're done, since an idle session still holds a GPU someone else could use."
           }
         },
         {
@@ -432,7 +432,7 @@
           }
         },
         {
-          "text": "Ask for what the work needs: enough that it doesn't get killed, not so much that you hold resources others are waiting for. Memory is written with a unit: `--mem=48G` is 48 gigabytes. bgeissgpu-01 has about 190 GB for the whole class, and in this course each student can hold at most 2 GPUs and 48 GB at a time. Time is `hours:minutes:seconds`, or `days-hours:minutes:seconds` for long jobs."
+          "text": "Ask for what the work needs: enough that it doesn't get killed, not so much that you hold resources others are waiting for. Memory is written with a unit: `--mem=48G` is 48 gigabytes. bgeissgpu-01 has about 190 GB for the whole class, and in this course each student can hold at most 1 GPU and 16 GB at a time. Time is `hours:minutes:seconds`, or `days-hours:minutes:seconds` for long jobs."
         },
         {
           "flags": [
