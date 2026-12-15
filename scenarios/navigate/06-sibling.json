@@ -4,7 +4,7 @@
   "order": 6,
   "tier": 2,
   "title": "Next door",
-  "story": "You're in the inputs folder of {{pair.0}}. The target structures for {{pair.1}} are in the folder next door. Get to {{pair.1}}/inputs using .. in your path.",
+  "story": "You're in the inputs folder of {{pair.0}}. The target structures for {{pair.1}} are in a parallel folder. Get to {{pair.1}}/inputs using .. in your path.",
   "vars": {
     "pair": {
       "pick": 2,

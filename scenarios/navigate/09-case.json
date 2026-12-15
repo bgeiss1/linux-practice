@@ -4,7 +4,7 @@
   "order": 9,
   "tier": 3,
   "title": "It said Projects",
-  "story": "Your labmate's message says: \"the {{target}} structures are in Projects/{{project}}/Structures, read the README there.\" Get there and read it.",
+  "story": "Your labmate's message says: \"the {{target}} structures are in Projects/{{project}}/Structures, read the README there. Thx\" Get there and read it.",
   "vars": {
     "project": [
       "binder_design",

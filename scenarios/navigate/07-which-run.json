@@ -4,7 +4,7 @@
   "order": 7,
   "tier": 3,
   "title": "Which run worked?",
-  "story": "Five RFdiffusion runs, but only one actually wrote output files. The rest crashed with empty outputs folders. Find the run that worked and go into its outputs folder.",
+  "story": "You've run five RFdiffusion runs, but only one actually wrote output files. The rest crashed with empty outputs folders. Find the run that worked and go into its outputs folder.",
   "vars": {
     "project": [
       "binder_design",
