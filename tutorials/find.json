@@ -5,10 +5,10 @@
       "id": "find-name",
       "title": "Finding files by name",
       "before": "find-01-by-name",
-      "summary": "find searches a folder and everything below it.",
+      "summary": "find searches a folder and every subfolder below it.",
       "blocks": [
         {
-          "text": "Projects grow fast: a few runs, each with its own folders, and soon you can't remember where a file went. `ls` only shows one folder at a time. `find` looks in a folder and every folder inside it."
+          "text": "Projects grow fast and soon you can't remember where a file you want went. `ls` only shows one folder at a time. `find` looks in a folder and every folder inside it, making it easier to find that file you need."
         },
         {
           "command": {
@@ -60,7 +60,7 @@
           }
         },
         {
-          "text": "find prints paths relative to WHERE: searching `~` prints `/home/student/binder_design/inputs/il7r_target.pdb`, and that folder is where you `cd` to."
+          "text": "`find` prints paths relative to where you tell it to look. For example, searching `~` prints `/home/student/binder_design/inputs/il7r_target.pdb`. Then you can simply copy that path and  `cd` to it."
         },
         {
           "quiz": {
@@ -90,7 +90,7 @@
           "flags": [
             [
               "*",
-              "any characters",
+              "any character(s)",
               "`*.pdb` matches every name ending in .pdb; `design_*` every name starting with design_"
             ],
             [
@@ -147,7 +147,7 @@
           }
         },
         {
-          "warn": "With find, put the pattern in quotes: `find . -name \"*.pdb\"`. Without them, the shell expands `*.pdb` first, using only the files in the folder you're in, and find gets the wrong question."
+          "warn": "With `find`, put the pattern in quotes: `find . -name \"*.pdb\"`."
         },
         {
           "try": {
@@ -209,13 +209,13 @@
       "id": "tests",
       "title": "Narrowing the search, and counting",
       "before": "find-04-all-fasta",
-      "summary": "Only files or only folders, see every folder at once, and count results with a pipe.",
+      "summary": "See every file or folder at once and count results with a pipe (but not the type you smoke).",
       "blocks": [
         {
-          "text": "`ls -R` (recursive) lists a folder and every folder inside it, one block per folder. Fine for a small tree; for a big one, find is easier to read."
+          "text": "`ls -R` (recursive) lists a folder and every folder inside it, one block per folder. `ls -R` is fine for a small tree, but for a big tree the output from `find` is easier to read."
         },
         {
-          "text": "find takes tests after WHERE. Each test narrows the results; give several and a file must pass them all."
+          "text": "`find` takes flags after WHERE (often `.` or `~`). Each flag narrows the results, and if you give several a file or folder must pass them all to show up."
         },
         {
           "flags": [
@@ -227,17 +227,17 @@
             [
               "-iname \"*.PDB\"",
               "name, ignore case",
-              "Same, but upper and lower case match each other"
+              "Same, but upper and lower case don't matter"
             ],
             [
               "-type f",
               "type: file",
-              "Only files"
+              "Only show files"
             ],
             [
               "-type d",
               "type: directory",
-              "Only folders"
+              "Only show folders"
             ],
             [
               "-maxdepth 1",
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "text": "To count results, send find's output into `wc -l` (word count, lines only) with a pipe `|`. The pipe takes everything the first command prints and feeds it to the second, so `wc -l` counts the lines: one per file found."
+          "text": "To count results, send find's output into `wc -l` (word count, lines only) with a pipe `|`. The pipe (usually on the shifted button above the return or enter button) takes everything the first command prints and feeds it to the second, so `wc -l` counts the lines: one per file found."
         },
         {
           "try": {
@@ -357,14 +357,14 @@
       "id": "grep-r",
       "title": "Searching inside files",
       "before": "find-06-grep-id",
-      "summary": "When you know what's in the file but not its name.",
+      "summary": "When you know what's in the file but forgot its name.",
       "blocks": [
         {
           "command": {
             "name": "grep",
             "stands": "global regular expression print",
-            "syntax": "grep [OPTIONS] TEXT FILES",
-            "what": "Prints every line in FILES that contains TEXT. The Read files track covers grep in depth; here it's used to find which file holds something."
+            "syntax": "grep [OPTIONS or FLAGS] TEXT WHERE",
+            "what": "`grep` prints every line in FILES that contains TEXT. We'll cover `grep` in more depth later, but will do a quick introduction here. TEXT should be in qoutes, and WHERE is often `.`, `~` or a directory you want to start from, or you can search in specific file types (such as *.pdb)."
           }
         },
         {
@@ -451,7 +451,7 @@
       "id": "age-size",
       "title": "Finding by age and size",
       "before": "find-07-today",
-      "summary": "What changed recently, and what's eating your space.",
+      "summary": "Find what changed recently and what's eating up all your space.",
       "blocks": [
         {
           "flags": [
@@ -555,7 +555,7 @@
           }
         },
         {
-          "tip": "Your home folder has a quota. When it fills up, jobs fail in odd ways. `find ~ -size +100M` is the quickest way to find the culprits; move big data to /scratch."
+          "tip": "Your home folder has a limit to how much data it can store, and when it fills up your jobs fail in odd ways. Using `find ~ -size +100M` is the quickest way to find the culprits so you can move them elsewhere."
         },
         {
           "quiz": {
