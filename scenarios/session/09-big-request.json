@@ -4,7 +4,7 @@
   "order": 9,
   "tier": 3,
   "title": "Ask for more",
-  "story": "Your AlphaFold job needs {{gpus}} GPUs and {{mem}} GB of memory. Start an interactive session with exactly that.",
+  "story": "Your AlphaFold3 job needs {{gpus}} GPUs and {{mem}} GB of memory. Start an interactive session with exactly that.",
   "lesson": {
     "title": "Asking for several GPUs and more memory",
     "open": true,

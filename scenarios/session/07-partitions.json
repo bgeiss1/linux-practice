@@ -4,7 +4,7 @@
   "order": 7,
   "tier": 2,
   "title": "Pick a partition",
-  "story": "Slurm groups nodes into partitions, which are queues, and each one can carry a time limit. Many clusters give you a short queue for quick tests and a longer one for real work. You have a {{mins}}-minute test to run, so look at what bgeissgpu-01 actually offers and report the name of the partition you would send it to.",
+  "story": "Slurm groups nodes into partitions, which are queues, and each one can carry a time limit. Many clusters give you a short queue for quick tests and a longer one for real work. bgeissgpu-01 is set up with only one partition `compute`, so in general you won't have to worry about it. However, in larger HPC systems (such as CSU's Riveria or Bighorn clusters) you will.\n\nYou have a {{mins}}-minute test to run, so look at what bgeissgpu-01 actually offers and report the name of the partition you would send it to.",
   "lesson": {
     "title": "Partitions are queues, and this cluster has one",
     "parts": [

@@ -3,7 +3,7 @@
   "track": "session",
   "order": 10,
   "tier": 3,
-  "title": "Which Python is this?",
+  "title": "Which Python?",
   "story": "bgeissgpu-01 runs Ubuntu, where the system Python is `python3` and plain `python` does not exist at all. People expect a module to bring its own Python along. Load {{env}} and find out whether it does.",
   "vars": {
     "env": [

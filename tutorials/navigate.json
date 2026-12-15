@@ -5,10 +5,10 @@
       "id": "tree",
       "title": "Folders, paths and your home",
       "before": "navigate-01-where-am-i",
-      "summary": "How files are organized on bgeissgpu-01, and the two commands that tell you where you are and what is around you.",
+      "summary": "How files are organized on bgeissgpu-01 and the two commands that tell you where you are and what's around you.",
       "blocks": [
         {
-          "text": "Everything on bgeissgpu-01 lives in one big tree of folders (Linux calls them directories). The top of the tree is `/`, called the root. Every other folder hangs below it: `/home`, `/scratch`, `/opt`, and so on.\n\nYou have your own folder at `/home/student`. It's called your home folder, and the shortcut `~` (tilde) always means it. When you log in, you start there."
+          "text": "Everything on bgeissgpu-01 lives in one big tree of folders (Linux calls them directories). The top of the tree is `/`, called the root. Every other folder hangs below it: `/home`, `/scratch`, `/opt`, and so on.\n\nYou have your own folder at `/home/[YOURUSERNAME]`. Mine is `/home/bgeiss`. It's called your home folder, and the shortcut for your home folder is `~` (tilde). For me, `~` = `/home/bgeiss`, for you `~` = `/home/[YOURUSERNAME]`. In the examples below, `~` = `/home/student`. When you log into the server, that's where you start out."
         },
         {
           "example": {
@@ -17,14 +17,14 @@
           }
         },
         {
-          "text": "At any moment your terminal is \"in\" one folder, called the working directory. Commands look for files there unless you say otherwise. The prompt shows it: `student@bgeissgpu-01:~$` means you are in `~`."
+          "text": "At any moment your terminal is \"in\" one folder, called the working directory. Commands look for files in the working directory unless you point them to another directory. The prompt shows it: `student@bgeissgpu-01:~$` means you are in `~` and the system is ready for a command."
         },
         {
           "command": {
             "name": "pwd",
             "stands": "print working directory",
             "syntax": "pwd",
-            "what": "Prints the full path of the folder you are in. Use it whenever you're not sure where you are."
+            "what": "Prints the full path of the folder you are currently in. Use it whenever you're not sure where you are."
           }
         },
         {
@@ -59,7 +59,7 @@
             "name": "ls",
             "stands": "list",
             "syntax": "ls [OPTIONS] [FOLDER]",
-            "what": "Lists what is in a folder. With no folder named, it lists the folder you are in. Folders are shown in blue here."
+            "what": "Lists what is in a folder. With no folder named, it lists the folder you are in. Folders are shown as bolded text here."
           }
         },
         {
@@ -90,7 +90,7 @@
           }
         },
         {
-          "text": "You can also list a folder without going into it: `ls binder_design` shows what is inside binder_design, and you stay where you are."
+          "text": "You can also list a folder without going into it. For example, `ls binder_design` shows what is inside binder_design, and you stay where you are. This only works with directories underneath your current directory. If you have to list what's in a directory up the tree, you have to give it the path, such as `ls /home`.\n\nA handy trick working with linux is using the tab button to autocomplete a file or directory name based on what letter(s) you type. In `~`, try typing `ls b` and then press tab. You should see `ls binder-design` appear. If more than one file/directory starts with b, you'll have to add more letters. "
         },
         {
           "try": {
@@ -146,7 +146,7 @@
             "name": "cd",
             "stands": "change directory",
             "syntax": "cd [FOLDER]",
-            "what": "Moves you into another folder. It prints nothing when it works; the prompt changes to show where you are now."
+            "what": "`cd` moves you into another folder, and you'll use this command a lot. It prints nothing when it works, although the prompt changes to show where you are now. "
           }
         },
         {
@@ -184,7 +184,7 @@
             [
               "..",
               "parent",
-              "The folder one level up, the one that contains this one"
+              "The folder one level up, the one that contains this one. Think of it as going back one directory."
             ],
             [
               ".",
@@ -194,7 +194,7 @@
             [
               "~",
               "home",
-              "Your home folder, /home/student"
+              "Your home folder `/home/student`"
             ]
           ]
         },
@@ -210,7 +210,7 @@
         },
         {
           "try": {
-            "text": "You're deep inside a run folder. Climb up one level with `..`.",
+            "text": "You're deep inside a run folder (sort of like Dungeon Crawler Carl...). Climb up one level with `..`.",
             "cwd": "~/binder_design/runs/run1/outputs",
             "files": {
               "~/binder_design/README.txt": "Binder design project for IL-7R.\n",
@@ -281,13 +281,13 @@
       "id": "hidden",
       "title": "Hidden files and ls options",
       "before": "navigate-03-hidden-files",
-      "summary": "What the letters after a dash do, and the files ls doesn't show you.",
+      "summary": "What the letters after a dash do and the files plain ls doesn't show you.",
       "blocks": [
         {
-          "text": "Most commands take options (also called flags) that change what they do. An option starts with a dash: `ls -a`. Single letters can be combined: `ls -la` is the same as `ls -l -a`."
+          "text": "Most commands take options (also called flags) that change what they do. An option starts with a dash: `ls -a`. Single letters can be combined: `ls -la` is the same as `ls -l -a`. \n\nI often just use ls -lah to show everything with lots of info."
         },
         {
-          "text": "Files and folders whose names start with a dot, like `.bashrc`, are hidden: plain `ls` skips them. Programs keep their settings in hidden files so they don't clutter your listing."
+          "text": "Files and folders whose names start with a dot, like `.bashrc`, are hidden from normal view and are often are configuration files that you don't often need to access. plain `ls` skips hidden files. Programs keep their settings in hidden files so they don't clutter your listing."
         },
         {
           "flags": [
@@ -405,7 +405,7 @@
       "id": "paths",
       "title": "Relative and absolute paths",
       "before": "navigate-04-one-path",
-      "summary": "Go several folders at once, and name any folder from anywhere.",
+      "summary": "Moving several folders at once and to any folder, anywhere.",
       "blocks": [
         {
           "text": "You don't have to `cd` one folder at a time. Join the names with `/` and go in one move: `cd binder_design/runs/run1`."
@@ -418,17 +418,17 @@
             [
               "runs/run1",
               "relative",
-              "From the folder you're in, go into runs, then run1"
+              "From the folder you're currently in, go into runs, then run1"
             ],
             [
               "/scratch/student",
               "absolute",
-              "From the root, wherever you are"
+              "From the root directory"
             ],
             [
               "~/binder_design",
               "absolute (home)",
-              "From your home folder, wherever you are"
+              "From your home folder "
             ],
             [
               "../run2",
@@ -519,7 +519,7 @@
           "text": "Linux treats upper and lower case as different letters. `Projects` and `projects` are two different names, and `cd projects` fails if the folder is really called `Projects`."
         },
         {
-          "text": "A space separates the parts of a command, so a name with a space in it confuses `cd`: `cd my runs` looks like two names. Put the name in quotes, `cd \"my runs\"`, or put a backslash before the space, `cd my\\ runs`. Tab completion adds the backslash for you."
+          "text": "A space separates the parts of a command, so a name with a space in it confuses `cd`: `cd my runs` looks like two names. Put the name in quotes, `cd \"my runs\"`, or put a backslash before the space, `cd my\\ runs`. Tab completion adds the backslash for you. You'll see a lot of programmers just putting an underscore into the name `my_run` instead of using qoutation marks `\"my run\"` to save time and headaches."
         },
         {
           "try": {
