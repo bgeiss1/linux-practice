@@ -5,9 +5,10 @@ pretend copy of **bgeissgpu-01** (8 RTX PRO 6000 Blackwell GPUs, about 190 GB RA
 the browser. There is no real shell or server behind it, so nothing a student types can
 break anything.
 
-- **Tracks:** Start a session, Navigate, Find files, Read files, Manage files, Run bash
-  jobs, Run Slurm jobs, Transfer files. Each track has 12 scenarios in four tiers, from
-  fully guided to a short problem the student solves alone.
+- **Tracks, in teaching order:** Start a session, Navigate, Read files, Manage files, Run
+  bash jobs, Find files, Run Python scripts, Run Slurm jobs, Transfer files. Most tracks
+  have 12 scenarios in four tiers, from fully guided to a short problem the student solves
+  alone. A track can be shorter or longer where the material calls for it.
 - **No memorizing:** file names, folders, and numbers are drawn fresh on every attempt,
   and tasks check the result (where you are, what exists, what's in the queue), not the
   exact command typed.
@@ -110,3 +111,17 @@ describes the format. The tests replay every Try it.
 On the dashboard's Scenarios page, **What students can open** sets each track to Open,
 Closed, or Opens on a date, and whether students must finish each lesson before the
 practice after it. **Preview as a student** shows every track, open or not.
+
+### Why the tracks are in this order
+
+A scenario may only ask for a command some earlier lesson has already shown. That is what
+puts **Find files** sixth rather than third: its tier 4 scenarios find the files and then
+do something with them, which needs `cat` from Read files, `cp`, `mkdir` and `rm` from
+Manage files, and running a script from Run bash jobs. Nothing in those three tracks needs
+anything from Find files, so the move costs no content.
+
+`tests/order.test.mjs` enforces this. It walks the tracks in the order `tracks.json` lists
+them, and inside a track walks lessons and practice in the order a student meets them,
+collecting every command the lessons put in front of the student. Any scenario that reaches
+forward fails the test by name. Reorder the track, teach the command earlier, give the
+scenario its own "How it works" box, or add it to the test's `ALLOWED` list with a reason.

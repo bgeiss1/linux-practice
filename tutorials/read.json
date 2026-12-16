@@ -308,10 +308,10 @@
       "id": "columns",
       "title": "Columns, sorting and pipes",
       "before": "read-07-column",
-      "summary": "Rank designs by a score column, and chain commands together.",
+      "summary": "Rank designs by a score column, count repeats, and chain commands together.",
       "blocks": [
         {
-          "text": "Score files are tables: one row per design, columns separated by spaces or commas. Three commands work on columns: `sort` puts rows in order, `cut` keeps only some columns, and `head` or `tail` picks the top or bottom."
+          "text": "Score files are tables: one row per design, columns separated by spaces or commas. Four commands work on columns: `sort` puts rows in order, `cut` keeps only some columns, `uniq` counts repeats, and `head` or `tail` picks the top or bottom."
         },
         {
           "command": {
@@ -419,6 +419,46 @@
             "stands": "cut out columns",
             "syntax": "cut -d SEP -f LIST FILE",
             "what": "Keeps only the columns (fields) you list. `cut -d , -f 1,3 summary.csv` prints the name and ipTM columns."
+          }
+        },
+        {
+          "text": "Once a column is sorted, `uniq` collapses neighbouring repeats into one line, and `uniq -c` counts them. `sort` first and `uniq` second is the standard pair for the question \"how many of each?\", because uniq only ever compares a line with the one above it."
+        },
+        {
+          "command": {
+            "name": "uniq",
+            "stands": "unique",
+            "syntax": "uniq [-c] [-d] [-u] FILE",
+            "what": "Drops a line when it is the same as the line before it. Sort the input first, or repeats that are not neighbours survive. -c puts the count in front of each line."
+          }
+        },
+        {
+          "try": {
+            "text": "Count how many designs share each pLDDT value in `summary.csv` (column 2, comma-separated).",
+            "cwd": "~/project",
+            "files": {
+              "~/project/README.txt": "Target: IL-7R, chain A.\nRun ProteinMPNN with 8 sequences per backbone.\n",
+              "~/project/slurm-48120.out": "step 1: loss 0.89\nstep 2: loss 0.88\nstep 3: loss 0.87\nstep 4: loss 0.86\nstep 5: loss 0.85\nstep 6: loss 0.84\nstep 7: loss 0.83\nstep 8: loss 0.82\nstep 9: loss 0.81\nstep 10: loss 0.80\nstep 11: loss 0.79\nstep 12: loss 0.78\nstep 13: loss 0.77\nstep 14: loss 0.76\nstep 15: loss 0.75\nstep 16: loss 0.74\nstep 17: loss 0.73\nstep 18: loss 0.72\nstep 19: loss 0.71\nstep 20: loss 0.70\nstep 21: loss 0.69\nstep 22: loss 0.68\nstep 23: loss 0.67\nstep 24: loss 0.66\nstep 25: loss 0.65\nstep 26: loss 0.64\nstep 27: loss 0.63\nstep 28: loss 0.62\nstep 29: loss 0.61\nstep 30: loss 0.60\nFinished: 8 designs written\n",
+              "~/project/designs.fasta": {
+                "lib": "fasta:designs"
+              },
+              "~/project/target.pdb": {
+                "lib": "pdb:small"
+              },
+              "~/project/scores.txt": "design_1 -312.4 0.81\ndesign_2 -298.1 0.77\ndesign_3 -330.9 0.85\ndesign_4 -301.7 0.79\n",
+              "~/project/relax.log": "Starting relax\nWARNING: residue 47 has clashes\nRelax round 1 done\nwarning: low confidence loop\nDone\n",
+              "~/project/summary.csv": "name,plddt,iptm\ndesign_1,84.1,0.71\ndesign_2,90.3,0.82\ndesign_3,77.5,0.64\n",
+              "~/project/config_old.txt": "num_seqs=8\ntemperature=0.1\nmodel=v_48_020\n",
+              "~/project/config_new.txt": "num_seqs=8\ntemperature=0.2\nmodel=v_48_020\n"
+            },
+            "check": {
+              "ran": "uniq",
+              "lineHas": "sort"
+            },
+            "hint": "cut the column out, sort it, then uniq -c",
+            "solution": [
+              "cut -d , -f 2 summary.csv | sort | uniq -c"
+            ]
           }
         },
         {

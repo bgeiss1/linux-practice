@@ -606,6 +606,59 @@
           }
         }
       ]
+    },
+    {
+      "id": "peek",
+      "title": "Look inside a file where you stand",
+      "before": "navigate-09-case",
+      "summary": "Printing a short file with cat, so you can check you landed in the right place.",
+      "blocks": [
+        {
+          "text": "Moving around is more useful once you can see what you found. `cat` prints a whole file to the screen, which is the quickest way to confirm that the README in a folder is the one you wanted, or to read a short note you left yourself.\n\nThis is a first look, not the whole story. The Read files track comes back to it and adds the tools for files that are too long to print."
+        },
+        {
+          "command": {
+            "name": "cat",
+            "stands": "concatenate",
+            "syntax": "cat FILE",
+            "what": "Prints the whole file to the screen. Give it a path and it prints that file from wherever you are. Fine for a README or a short note, far too much for a 200,000 line trajectory."
+          }
+        },
+        {
+          "try": {
+            "text": "Read the README in `binder_design` without moving out of your home folder.",
+            "cwd": "~",
+            "files": {
+              "~/binder_design/README.txt": "Binder design project for IL-7R.\n",
+              "~/binder_design/inputs/target.pdb": {
+                "lib": "pdb:small"
+              },
+              "~/notes.txt": "Ask Brian about GPU hours.\n"
+            },
+            "check": {
+              "ran": "cat",
+              "argHas": "README.txt"
+            },
+            "hint": "cat takes a path, so you can read a file in a folder you are not in",
+            "solution": [
+              "cat binder_design/README.txt"
+            ]
+          }
+        },
+        {
+          "quiz": {
+            "q": "You are in your home folder and want to see what is in `runs/run2/log.txt`. Which works?",
+            "options": [
+              "cd runs/run2/log.txt",
+              "cat runs/run2/log.txt",
+              "ls runs/run2/log.txt",
+              "pwd runs/run2/log.txt"
+            ],
+            "answer": 1,
+            "why": "cd moves between folders and a file is not a folder. ls tells you the file is there. cat is what prints what is inside it."
+          }
+        }
+      ]
     }
   ]
 }

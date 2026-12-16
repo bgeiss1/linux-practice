@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "term": "Spring 2027",
   "tracks": [
     {
@@ -39,7 +39,8 @@
         "pwd",
         "cd",
         "ls",
-        "ls -a"
+        "ls -a",
+        "cat"
       ],
       "scenarios": [
         "navigate/01-where-am-i",
@@ -57,31 +58,6 @@
       ]
     },
     {
-      "id": "find",
-      "title": "Find files",
-      "blurb": "Track down files by name, pattern, size, date, or what's inside them.",
-      "commands": [
-        "find",
-        "ls -R",
-        "grep -r",
-        "*"
-      ],
-      "scenarios": [
-        "find/01-by-name",
-        "find/02-wildcard",
-        "find/03-recursive",
-        "find/04-all-fasta",
-        "find/05-folders",
-        "find/06-grep-id",
-        "find/07-today",
-        "find/08-big-files",
-        "find/09-oom-log",
-        "find/10-design-number",
-        "find/11-moved-script",
-        "find/12-passed"
-      ]
-    },
-    {
       "id": "read",
       "title": "Read files",
       "blurb": "Look inside PDB, FASTA, log, and score files without an editor.",
@@ -92,6 +68,7 @@
         "less",
         "wc",
         "grep",
+        "uniq",
         "sort",
         "cut"
       ],
@@ -163,6 +140,31 @@
         "bash/10-stderr",
         "bash/11-every-run",
         "bash/12-write-tool"
+      ]
+    },
+    {
+      "id": "find",
+      "title": "Find files",
+      "blurb": "Track down files by name, pattern, size, date, or what's inside them.",
+      "commands": [
+        "find",
+        "ls -R",
+        "grep -r",
+        "*"
+      ],
+      "scenarios": [
+        "find/01-by-name",
+        "find/02-wildcard",
+        "find/03-recursive",
+        "find/04-all-fasta",
+        "find/05-folders",
+        "find/06-grep-id",
+        "find/07-today",
+        "find/08-big-files",
+        "find/09-oom-log",
+        "find/10-design-number",
+        "find/11-moved-script",
+        "find/12-passed"
       ]
     },
     {
