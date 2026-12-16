@@ -84,7 +84,7 @@
             "name": "head",
             "stands": "head of the file",
             "syntax": "head [-n N] FILE",
-            "what": "Prints the first 10 lines, or the first N with `-n N`. Good for headers: the top of a PDB or a CSV."
+            "what": "`head` prints the first 10 lines, or the first N with `-n N`. This command is good for looking at file headers, such as the top of a PDB or CSV file."
           }
         },
         {
@@ -121,7 +121,7 @@
             "name": "tail",
             "stands": "tail of the file",
             "syntax": "tail [-n N] [-f] FILE",
-            "what": "Prints the last 10 lines, or the last N. A job's log usually ends with whether it finished or why it failed, so tail is the first thing to run on a log."
+            "what": "`tail` prints the last 10 lines, or the last N lines you tell it. A job's log usually ends with whether it finished or why it failed, so tail is the first thing to run on a log. I use `tail -n 20 -f FILE` heavily to see if a run has finished successfully. "
           }
         },
         {
@@ -129,7 +129,7 @@
             [
               "-n 3",
               "number of lines",
-              "Last 3 lines"
+              "Show the last 3 lines"
             ],
             [
               "-n +20",
@@ -191,14 +191,14 @@
       "id": "grep",
       "title": "Finding lines with grep",
       "before": "read-04-count-seqs",
-      "summary": "Pull out just the lines you care about, or count them.",
+      "summary": "A handly tool for looking for text in files. ",
       "blocks": [
         {
           "command": {
             "name": "grep",
             "stands": "global regular expression print",
             "syntax": "grep [OPTIONS] TEXT FILE...",
-            "what": "Prints only the lines that contain TEXT. Put TEXT in quotes if it has spaces or symbols like > or *."
+            "what": "`grep` prints only the lines that contain TEXT. Put TEXT in quotes if it has spaces or symbols like > or *."
           }
         },
         {
