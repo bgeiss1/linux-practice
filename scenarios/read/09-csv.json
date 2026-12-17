@@ -4,7 +4,7 @@
   "order": 9,
   "tier": 3,
   "title": "Highest confidence",
-  "story": "af2_summary.csv lists every AlphaFold prediction with its pLDDT in the third column. Report the design with the highest pLDDT.",
+  "story": "The af2_summary.csv file lists every AlphaFold prediction with its pLDDT in the third column. Report the design with the highest pLDDT.",
   "vars": {
     "project": [
       "binder_design",

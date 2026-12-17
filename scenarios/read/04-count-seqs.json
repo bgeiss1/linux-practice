@@ -4,7 +4,7 @@
   "order": 4,
   "tier": 2,
   "title": "How many sequences?",
-  "story": "ProteinMPNN wrote designs.fasta. Every sequence starts with a line beginning with >. Report how many sequences the file holds.",
+  "story": "ProteinMPNN wrote the file designs.fasta. Every sequence in the file starts with a line beginning with >. Report how many sequences the file holds.",
   "vars": {
     "project": [
       "binder_design",

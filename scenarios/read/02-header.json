@@ -4,7 +4,7 @@
   "order": 2,
   "tier": 1,
   "title": "Just the top",
-  "story": "target.pdb is long, but the facts you need are in its first few lines. Show only the start of the file and report the resolution in angstroms.",
+  "story": "target.pdb is a long file, but the info you need are in its first few lines. Show only the start of the file and report the resolution in angstroms.",
   "vars": {
     "project": [
       "binder_design",

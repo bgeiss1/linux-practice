@@ -311,7 +311,7 @@
       "summary": "Rank designs by a score column, count repeats, and chain commands together.",
       "blocks": [
         {
-          "text": "Score files are tables: one row per design, columns separated by spaces or commas. Four commands work on columns: `sort` puts rows in order, `cut` keeps only some columns, `uniq` counts repeats, and `head` or `tail` picks the top or bottom."
+          "text": "Score files are tables with one row per design and columns separated by spaces or commas. Four commands work on columns: `sort` puts rows in order, `cut` keeps only some columns, `uniq` counts repeats, and `head` or `tail` shows the top or bottom of a file."
         },
         {
           "command": {
@@ -480,14 +480,14 @@
       "id": "diff",
       "title": "Comparing two files",
       "before": "read-11-diff",
-      "summary": "Spot exactly what changed between two versions.",
+      "summary": "Compare two files to see what's different between them.",
       "blocks": [
         {
           "command": {
             "name": "diff",
             "stands": "difference",
             "syntax": "diff OLD NEW",
-            "what": "Prints only the lines that differ. Lines from the first file start with `<`, lines from the second with `>`. No output means the files are identical."
+            "what": "`diff` prints only the lines that differ. Lines from the first file start with `<`, lines from the second with `>`. No output means the files are identical."
           }
         },
         {

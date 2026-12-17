@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "Did it finish?",
-  "story": "Job {{jobid}} wrote a long log. The last line says how many designs it wrote. Show only the end of the log and report that number.",
+  "story": "Job {{jobid}} wrote a long log and the last line says how many designs it wrote. Show only the end of the log and report that number.",
   "vars": {
     "project": [
       "binder_design",

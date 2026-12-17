@@ -4,7 +4,7 @@
   "order": 5,
   "tier": 2,
   "title": "Find the warning",
-  "story": "Somewhere in the 200-line relax log there's a WARNING about a clash. Report the residue it names.",
+  "story": "Somewhere in the 200-line relax.log file there's a WARNING about a clash. Report the residue the warning names.",
   "vars": {
     "project": [
       "binder_design",
