@@ -215,14 +215,14 @@
       "id": "rm",
       "title": "Deleting safely",
       "before": "manage-04-clean-logs",
-      "summary": "There's no trash can on Linux.",
+      "summary": "There's no trash can on Linux. Once a file is deleted, it's gone...",
       "blocks": [
         {
           "command": {
             "name": "rm",
             "stands": "remove",
             "syntax": "rm [-r] [-i] FILE...",
-            "what": "Deletes files for good. There is no trash can and no undo."
+            "what": "`rm` deletes files for good, and there is no undo. Make sure you actually want to delete something before using this command!!"
           }
         },
         {
@@ -328,7 +328,7 @@
       "summary": "mkdir -p, cp -r, and making a script runnable.",
       "blocks": [
         {
-          "text": "Two options save a lot of typing: `mkdir -p` makes a whole chain of folders at once, and `cp -r` copies a folder with everything in it."
+          "text": "`mkdir` has an option that will save a lot of typing, `mkdir -p` will make a whole chain of folders at once. `cp -r` copies an entire folder with everything in it into a new folder, which is useful for backing up."
         },
         {
           "flags": [
@@ -417,14 +417,14 @@
           }
         },
         {
-          "text": "Every file has permissions: who may read it (r), change it (w) and run it as a program (x). `ls -l` shows them as `-rwxr-xr-x`: the owner's three letters, then the group's, then everyone else's."
+          "text": "Every file has permissions including who may read it (r), change it (w) and run it as a program (x). `ls -l` shows them as `-rwxr-xr-x`. The owner's three letters, then the group's, then everyone else's."
         },
         {
           "command": {
             "name": "chmod",
             "stands": "change mode",
             "syntax": "chmod +x FILE   |   chmod 755 FILE",
-            "what": "Changes permissions. `+x` adds execute permission so you can run a script with `./name.sh`."
+            "what": "`chmod` Changes permissions. `+x` adds execute permission so you can run a script with `./name.sh`."
           }
         },
         {
