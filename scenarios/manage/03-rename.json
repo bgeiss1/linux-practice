@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "Give it a real name",
-  "story": "ProteinMPNN wrote its sequences to a file called seqs.fa, which will be confusing next week. Rename it to {{target}}_{{run}}.fasta. Linux renames with the same command it uses to move.",
+  "story": "ProteinMPNN wrote its sequences to a file called seqs.fa, which will be confusing next week. Rename it to {{target}}_{{run}}.fasta. Linux renames with the same command it uses to move files `mv`.",
   "vars": {
     "target": [
       "pdl1",
