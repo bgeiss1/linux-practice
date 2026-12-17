@@ -482,14 +482,14 @@
       "id": "du-tar",
       "title": "Disk space and archives",
       "before": "manage-08-disk-usage",
-      "summary": "See what takes up space, and bundle a folder into one file.",
+      "summary": "See what takes up space on your disk and bundle a folder into one file.",
       "blocks": [
         {
           "command": {
             "name": "du",
             "stands": "disk usage",
             "syntax": "du -sh PATH...",
-            "what": "Shows how much space files and folders take. -s gives one total per path; -h writes sizes as K, M, G."
+            "what": "`du` shows how much space files and folders take. The `-s` flag gives one total per path and the `-h` flag writes sizes as human-readable K (kilobyte), M (megabyte), and G (gigabyte)."
           }
         },
         {
@@ -534,7 +534,7 @@
             "name": "tar",
             "stands": "tape archive",
             "syntax": "tar -czf OUT.tar.gz FOLDER   |   tar -tzf FILE   |   tar -xzf FILE",
-            "what": "Bundles many files into one archive file, usually compressed (.tar.gz). Easier to copy, share and back up than thousands of small files."
+            "what": "`'tar` is a utility that bundles many files into one archive file, usually compressed (.tar.gz). It's similar to a .zip file on Windows. .tar files are easier to copy, share and back up than thousands of small files."
           }
         },
         {
