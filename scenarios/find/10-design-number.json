@@ -25,7 +25,8 @@
       ]
     },
     "target": {
-      "fromVar": "ds"
+      "fromVar": "ds",
+      "index": 0
     }
   },
   "machines": {

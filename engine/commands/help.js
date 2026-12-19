@@ -61,7 +61,8 @@ chmod 644 notes    owner can write, everyone can read`),
 -size +100M       bigger than 100 MB (k, M, G)
 -mtime -1         changed less than 1 day ago
 -mmin -30         changed less than 30 minutes ago
--maxdepth N       don't go deeper than N levels`),
+-maxdepth N       don't go deeper than N levels
+-exec CMD {} \\;   run CMD on each match ({} is the file; + runs it once for all)`),
   cat: page('cat - print files', 'cat [-n] FILE...', '-n    number the lines'),
   less: page('less - page through a file', 'less FILE', 'Space or arrows to move, /word to search, q to quit.'),
   head: page('head - first lines of a file', 'head [-n N] FILE', 'Shows the first 10 lines, or N with -n.'),

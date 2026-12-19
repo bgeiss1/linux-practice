@@ -363,6 +363,8 @@ export function find(ctx) {
   const tests = [];
   let maxdepth = Infinity;
   let mindepth = 0;
+  let exec = null;
+  let printing = null;
   const now = sh.cluster.clock();
   const cmp = (spec, value) => {
     const n = parseFloat(spec.replace(/^[+-]/, ''));
@@ -396,15 +398,39 @@ export function find(ctx) {
       }
       case '-maxdepth': maxdepth = Number(needVal()); break;
       case '-mindepth': mindepth = Number(needVal()); break;
-      case '-print': break;
+      case '-print': printing = true; break;
+      case '-exec': {
+        // -exec CMD {} \;  runs CMD once per match, -exec CMD {} +  runs it once
+        // with every match appended. The parser hands us `;` or `+` as a word.
+        const cmd = [];
+        while (args.length && args[0] !== ';' && args[0] !== '+') cmd.push(args.shift());
+        const term = args.shift();
+        if (!term) throw new ShellError('ARG', `missing argument to \`${opt}'`);
+        if (!cmd.length) throw new ShellError('ARG', `missing argument to \`${opt}'`);
+        exec = { cmd, batch: term === '+' };
+        break;
+      }
       default:
         ctx.err(`find: unknown predicate \`${opt}'\n`);
-        ctx.coach('find-pred', 'This practice server supports `-name`, `-iname`, `-type`, `-size`, `-mtime`, `-mmin`, `-empty` and `-maxdepth`.');
+        ctx.coach('find-pred', 'This practice server supports `-name`, `-iname`, `-type`, `-size`, `-mtime`, `-mmin`, `-empty`, `-maxdepth` and `-exec`.');
         return 1;
     }
   }
 
   let code = 0;
+  const show = printing ?? !exec;
+  const batched = [];
+  // Run one -exec command line, with {} replaced by the paths it was given.
+  const runExec = (paths) => {
+    const argv = [];
+    for (const word of exec.cmd) {
+      if (word === '{}') argv.push(...paths);
+      else argv.push(word.includes('{}') ? word.replace('{}', paths[0]) : word);
+    }
+    const name = argv.shift();
+    const r = sh.exec(name, { ...ctx, name, args: argv, stdin: null });
+    if (r) code = 1;
+  };
   for (const start of starts) {
     const abs = sh.resolve(start);
     if (!sh.vfs.get(abs)) {
@@ -416,8 +442,13 @@ export function find(ctx) {
       if (depth > maxdepth || depth < mindepth) continue;
       const rel = path.slice(abs.length).replace(/^\//, '');
       const shown = rel ? (start.endsWith('/') ? start + rel : start + '/' + rel) : start;
-      if (tests.every((t) => t(path, node, shown))) ctx.out(shown + '\n', classOf(node));
+      if (!tests.every((t) => t(path, node, shown))) continue;
+      if (show) ctx.out(shown + '\n', classOf(node));
+      if (!exec) continue;
+      if (exec.batch) batched.push(shown);
+      else runExec([shown]);
     }
   }
+  if (exec?.batch && batched.length) runExec(batched);
   return code;
 }

@@ -50,7 +50,9 @@ export function drawVars(spec = {}, rand) {
       out[name] = a + Math.floor(rand() * (b - a + 1));
     } else if (v.fromVar) {
       const pool = [out[v.fromVar]].flat();
-      out[name] = pool[Math.floor(rand() * pool.length)];
+      // "index" takes a fixed position instead of a random one, for when the story
+      // already names that member and the two must agree.
+      out[name] = v.index === undefined ? pool[Math.floor(rand() * pool.length)] : pool[v.index];
     } else if (v.from) {
       const excluded = [v.excluding ?? []].flat().flatMap((x) => [out[x]].flat());
       const pool = shuffle(v.from.filter((x) => !excluded.includes(x)), rand);

@@ -53,7 +53,7 @@ file paths, file contents, tasks, hints, and solution.
 | --- | --- |
 | `["a", "b", "c"]` | one value |
 | `{ "pick": 3, "from": [...] }` | 3 different values in random order, used as `{{name.0}}`, `{{name.1}}` |
-| `{ "fromVar": "runs" }` | one value from another list variable |
+| `{ "fromVar": "runs" }`, `{ "fromVar": "runs", "index": 0 }` | one value from another list variable, random or at a fixed position |
 | `{ "from": [...], "excluding": "other" }` | one value that isn't the other variable's |
 | `{ "range": [3, 7] }` | a whole number |
 
@@ -226,7 +226,7 @@ Tasks complete in order and stay complete. Pick checks that look at the outcome.
 | --- | --- |
 | `{ "cwd": "~/x" }` | the student is in that folder |
 | `{ "exists": path }`, `notExists`, `isDir`, `isFile`, `executable` | the path is in that state |
-| `{ "fileContains": { "path": p, "text": t } }` | the file contains the text |
+| `{ "fileContains": { "path": p, "text": t } }` | the file contains the text, or any one text in a list |
 | `{ "dirHas": { "path": p, "names": [...], "only": true } }` | the folder has those entries (and only those) |
 | `{ "moduleLoaded": "proteinmpnn" }` | environment state |
 | `{ "inInteractiveJob": 1 }`, `{ "inInteractiveJob": { "gpus": 2, "memGB": 64 } }`, `{ "notInInteractiveJob": true }` | inside an `srun --pty` job with at least that much, or not |

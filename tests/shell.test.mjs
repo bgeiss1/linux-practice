@@ -50,6 +50,26 @@ test('find by name and type', () => {
   assert.equal(text(sh.run('find proj -type d')), 'proj\nproj/inputs\n');
 });
 
+test('find -exec acts on what it finds, once per match or once for all', () => {
+  const sh = shell();
+  sh.run('mkdir keep');
+  assert.equal(text(sh.run('find proj -name "*.pdb" -exec cp {} keep/ \\;')), '');
+  assert.equal(text(sh.run('ls keep')), 'a.pdb  b.pdb\n');
+
+  // + appends every match to one command line instead of running it per file.
+  const batch = shell();
+  batch.run('mkdir keep');
+  batch.run('find proj -name "*.pdb" -exec cp {} keep/ +');
+  assert.equal(text(batch.run('ls keep')), 'a.pdb  b.pdb\n');
+
+  // -print still prints alongside -exec, and -exec can delete.
+  const both = shell();
+  assert.match(text(both.run('find proj -name "a.pdb" -print -exec rm {} \\;')), /proj\/inputs\/a\.pdb/);
+  assert.equal(text(both.run('find proj -name "a.pdb"')), '');
+
+  assert.match(errors(shell().run('find proj -name "*.pdb" -exec cp {}')), /missing argument to `-exec'/);
+});
+
 test('errors match bash and give a tip', () => {
   const sh = shell();
   const r = sh.run('cd Proj');

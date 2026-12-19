@@ -40,10 +40,27 @@
     {
       "text": "Write list_inputs.sh with the line ls -l inputs",
       "check": {
-        "fileContains": {
-          "path": "~/{{project}}/list_inputs.sh",
-          "text": "ls -l inputs"
-        }
+        "all": [
+          {
+            "fileContains": {
+              "path": "~/{{project}}/list_inputs.sh",
+              "text": [
+                "ls -l",
+                "ls -al",
+                "ls -hl",
+                "ls -tl",
+                "ls -rl",
+                "ls --long"
+              ]
+            }
+          },
+          {
+            "fileContains": {
+              "path": "~/{{project}}/list_inputs.sh",
+              "text": "inputs"
+            }
+          }
+        ]
       }
     },
     {

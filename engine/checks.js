@@ -24,10 +24,12 @@ const CHECKS = {
   isFile: (sh, v) => sh.vfs.get(norm(sh, v))?.type === 'file',
   executable: (sh, v) => !!(sh.vfs.get(norm(sh, v))?.mode & 0o100),
 
-  // { "fileContains": { "path": "~/notes.txt", "text": "helix" } }
+  // { "fileContains": { "path": "~/notes.txt", "text": "helix" } }. A list of texts
+  // passes when any one of them is in the file, the same way "ran" takes a list.
   fileContains: (sh, v) => {
     const node = sh.vfs.get(norm(sh, v.path));
-    return node?.type === 'file' && node.content.includes(v.text);
+    if (node?.type !== 'file') return false;
+    return [v.text].flat().some((t) => node.content.includes(t));
   },
 
   // { "dirHas": { "path": "~/review", "names": ["a.pdb", "b.pdb"], "only": true } }
