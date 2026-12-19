@@ -4,7 +4,7 @@
   "order": 7,
   "tier": 2,
   "title": "Change one setting",
-  "story": "prep_target.sh prepares one target, set by the TARGET= line near the top. It's set to {{old}}, but you need {{target}}. Edit that line, then run the script.",
+  "story": "The script prep_target.sh prepares one target, set by the TARGET= line near the top. It's set to {{old}}, but you need {{target}}. Edit that line, then run the script.",
   "vars": {
     "project": [
       "binder_design",

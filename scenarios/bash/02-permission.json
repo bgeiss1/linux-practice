@@ -4,7 +4,7 @@
   "order": 2,
   "tier": 1,
   "title": "Permission denied",
-  "story": "You copied prep.sh from a shared folder. It copies your inputs into a prepared folder, but when you run it, Linux refuses. Fix that and run it.",
+  "story": "You copied prep.sh from a shared folder. It copies your inputs into a prepared folder, but when you run it with `./prep.sh`, Linux refuses. Fix the files permissions and run it.",
   "vars": {
     "project": [
       "binder_design",

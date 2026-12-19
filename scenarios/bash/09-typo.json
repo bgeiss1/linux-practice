@@ -4,7 +4,7 @@
   "order": 9,
   "tier": 3,
   "title": "Fix the broken script",
-  "story": "setup_run.sh is supposed to make a run folder and copy the target into it, but it stops partway. Run it, read the error, fix the script, and run it again.",
+  "story": "setup_run.sh is supposed to make a run folder and copy the target into it, but it stops partway through the run. Run it, read the error, fix the script, and run it again.",
   "vars": {
     "project": [
       "binder_design",

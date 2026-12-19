@@ -4,7 +4,7 @@
   "order": 12,
   "tier": 4,
   "title": "Write a tool",
-  "story": "You keep counting sequences in FASTA files by hand. Write count_seqs.sh: it should take a FASTA file as its first argument and print how many sequences it has. Make it runnable, then use it to find how many sequences are in {{fa}}.fasta.",
+  "story": "You keep counting sequences in FASTA files by hand. Write a new script called count_seqs.sh, which should take a FASTA file as its first argument and print how many sequences it has. Make it runnable, then use it to find how many sequences are in {{fa}}.fasta.",
   "vars": {
     "project": [
       "binder_design",
