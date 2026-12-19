@@ -55,11 +55,11 @@
     "parts": [
       {
         "code": "which python3",
-        "note": "Shows which python3 you are getting. On bgeissgpu-01 it is always /usr/bin/python3."
+        "note": "Shows which python3 you are getting. On your account it is /usr/bin/python3, before and after any module load."
       },
       {
         "code": "which python",
-        "note": "Answers `which: no python in (...)`. There is no `python` on this machine, only `python3`."
+        "note": "Answers `which: no python in (...)`. There is no `python` on your PATH here, only `python3`."
       },
       {
         "code": "python3 -c \"import numpy\"",
@@ -67,6 +67,6 @@
       }
     ],
     "why": "Loading a module puts that tool's own commands on your PATH, but it does not change what `python3` can import. The modules here ship whole programs, not Python packages for you to import.",
-    "without": "Expect `module load {{env}}` to give you a Python with that tool's packages in it and your own scripts will fail with ModuleNotFoundError. If you need numpy or Biopython, make a virtual environment."
+    "without": "Expect `module load {{env}}` to give you a Python with that tool's packages in it and your own scripts will fail with ModuleNotFoundError. If a script needs numpy or Biopython, rewrite it around the standard library or ask for the package to be installed, because the system Python has no pip and `python3 -m venv` needs a system package you cannot add yourself."
   }
 }

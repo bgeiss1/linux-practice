@@ -400,3 +400,16 @@ test('squeue -me is an invalid option, as on the real server; squeue --me shows 
   const users = text(good).trim().split('\n').slice(1).map((l) => l.trim().split(/\s+/)[3]);
   assert.ok(users.every((u) => u === 'student'));
 });
+
+test('neither pip nor venv can install anything on this machine', () => {
+  const sh = shell();
+  assert.match(errors(sh.run('python3 -m pip install pandas')), /No module named pip/);
+  const venv = errors(sh.run('python3 -m venv ~/venvs/analysis'));
+  assert.match(venv, /ensurepip is not\navailable/);
+  assert.match(venv, /apt install python3\.12-venv/);
+  assert.match(venv, /Failing command: \/home\/student\/venvs\/analysis\/bin\/python3/);
+  assert.match(errors(sh.run('python3 -m venv')), /the following arguments are required: ENV_DIR/);
+  // Anything else is a stand-in rather than a claim about what is installed.
+  assert.match(text(sh.run('python3 -m json.tool')), /not simulated/);
+  assert.match(text(sh.run('pip install pandas')), /command not found/);
+});

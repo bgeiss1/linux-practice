@@ -67,7 +67,7 @@
     }
   ],
   "hints": [
-    "`ModuleNotFoundError: No module named 'Bio'` means this Python has no Biopython, and there is no module or conda environment here that adds it. Look at what else is in the folder with `ls`.",
+    "`ModuleNotFoundError: No module named 'Bio'` means this Python has no Biopython, and no `module load` will add it. Look at what else is in the folder with `ls`.",
     "python3 gc_content_stdlib.py genes.fasta, then type 55.6."
   ],
   "solution": [

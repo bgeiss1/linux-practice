@@ -163,7 +163,8 @@ export class Cluster {
   }
 
   missingCommandTip(cmd) {
-    if (cmd === 'conda' || cmd === 'micromamba' || cmd === 'mamba') return 'There is no conda on bgeissgpu-01. Every tool comes from an Lmod module: run `module avail` to see them, then `module load NAME`.';
+    if (cmd === 'pip' || cmd === 'pip3') return 'There is no pip on your PATH here, and the system Python has none either. Keep a script inside the standard library, or ask for the package to be installed.';
+    if (cmd === 'conda' || cmd === 'micromamba' || cmd === 'mamba') return 'There is no conda on your PATH on bgeissgpu-01. Every tool comes from an Lmod module: run `module avail` to see them, then `module load NAME`.';
     const mod = MODULES.find((m) => m.provides.includes(cmd));
     if (mod) return `\`${cmd}\` comes from a module. Try \`module avail\`, then \`module load ${mod.name}\`.`;
     const script = repoScriptNamed(cmd);

@@ -133,7 +133,7 @@
       "summary": "Why imports fail on the server, and what to do about it.",
       "blocks": [
         {
-          "text": "A script's `import` lines name the packages it needs: `import pandas`, `from Bio import SeqIO`. A script only runs if the Python running it has everything it imports.\n\nbgeissgpu-01 has one Python, `/usr/bin/python3`, and it carries Python's standard library and nothing else: csv, json, os, sys, math and friends. It has no numpy, no pandas, no Biopython. Loading a module does not change this, because the design-tool modules bring their own private Pythons for their own commands, not for yours. So an `import` of anything outside the standard library fails, and the fix is either a version of the script that stays inside the standard library, or a virtual environment of your own that you install the packages into."
+          "text": "A script's `import` lines name the packages it needs: `import pandas`, `from Bio import SeqIO`. A script only runs if the Python running it has everything it imports.\n\nbgeissgpu-01 has one Python, `/usr/bin/python3`, and it carries Python's standard library and nothing else: csv, json, os, sys, math and friends. It has no numpy, no pandas, no Biopython. Loading a module does not change this, because the design-tool modules bring their own private Pythons for their own commands, not for yours. So an `import` of anything outside the standard library fails, and you cannot install your way out of it here. There is no `pip` for this Python, and `python3 -m venv` stops on a system package that is missing and that only an administrator can add. What is left is a version of the script that stays inside the standard library, or asking whoever runs the machine to install the package."
         },
         {
           "example": {
@@ -147,7 +147,7 @@
             "name": "which",
             "stands": "which program will run",
             "syntax": "which python3   |   which -a python3",
-            "what": "Shows the path of the program a name points to. Here it is always /usr/bin/python3, and `which python` finds nothing at all."
+            "what": "Shows the path of the program a name points to. On your account it is /usr/bin/python3, and `which python` finds nothing at all."
           }
         },
         {
@@ -205,19 +205,19 @@
           }
         },
         {
-          "warn": "You cannot `pip install` into the system Python: it is marked externally managed, so pip refuses. Make a virtual environment instead (`python3 -m venv ~/venvs/analysis`), activate it, and install into that."
+          "warn": "There is no `pip` for the system Python, so `python3 -m pip install pandas` answers `No module named pip`, and `python3 -m venv ~/venvs/analysis` stops on the missing python3-venv package, which needs administrator rights to install. Keep a script inside the standard library, or ask for the package you need."
         },
         {
           "quiz": {
             "q": "A script fails with `ModuleNotFoundError: No module named 'pandas'`. What do you do?",
             "options": [
               "Edit the script to remove the import",
-              "Make a virtual environment, install pandas into it, and run the script from there",
+              "Rewrite it around the standard library, or ask for pandas to be installed",
               "sudo pip install pandas",
               "module load pandas"
             ],
             "answer": 1,
-            "why": "There is no system pandas and no module that adds one, and you have no administrator rights. A virtual environment of your own is the way in."
+            "why": "There is no system pandas and no module that adds one, and you have no administrator rights. This Python has no pip either, and `python3 -m venv` cannot finish here, so you cannot build an environment of your own."
           }
         }
       ]

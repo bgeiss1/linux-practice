@@ -92,7 +92,7 @@ export function python(ctx) {
   const { cluster } = ctx.sh;
   if (ctx.name === 'python') {
     ctx.err('bash: python: command not found\n');
-    ctx.coach('python', 'On Ubuntu the command is `python3`, not `python`. There is no conda on bgeissgpu-01.');
+    ctx.coach('python', 'On Ubuntu the command is `python3`, not `python`. Nothing on your PATH here provides a `python`.');
     return 127;
   }
   if (ctx.args[0] === '--version' || ctx.args[0] === '-V') {
@@ -108,6 +108,8 @@ export function python(ctx) {
     if (ctx.args[1] === undefined) { ctx.err('Argument expected for the -c option\n'); return 2; }
     return runSnippet(ctx, ctx.args[1], ctx.args.slice(2));
   }
+  // python3 -m MODULE. The two students reach for are the two that aren't here.
+  if (arg === '-m') return runModule(ctx, ctx.args[1], ctx.args.slice(2));
   const path = ctx.sh.resolve(arg);
   if (REPO_SCRIPTS[path]) return runRepoScript(ctx, path, ctx.args.slice(1));
   if (!ctx.sh.vfs.get(path)) {
@@ -127,6 +129,42 @@ export function python(ctx) {
     return 1;
   }
   return runUserScript(ctx, path, arg, ctx.args.slice(1));
+}
+
+// The system Python has no pip, and python3-venv is not installed, so neither
+// of the usual ways to add a package gets anywhere on this machine.
+const NO_INSTALL = 'Keep the script inside the standard library, or ask whoever runs the machine to install the package.';
+
+function runModule(ctx, mod, rest) {
+  if (mod === undefined) { ctx.err('Argument expected for the -m option\n'); return 2; }
+  if (mod === 'pip') {
+    ctx.err('/usr/bin/python3: No module named pip\n');
+    ctx.coach('py-install', `The system Python has no pip, so there is nothing to install packages with. ${NO_INSTALL}`);
+    return 1;
+  }
+  if (mod === 'venv') {
+    const target = rest.find((a) => !a.startsWith('-'));
+    if (!target) {
+      ctx.err('usage: venv [-h] [--system-site-packages] ENV_DIR [ENV_DIR ...]\nvenv: error: the following arguments are required: ENV_DIR\n');
+      return 2;
+    }
+    ctx.err(`The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.12-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: ${ctx.sh.resolve(target)}/bin/python3
+
+`);
+    ctx.coach('py-install', `\`python3 -m venv\` needs the python3-venv package, which is not installed here and needs administrator rights to add. ${NO_INSTALL}`);
+    return 1;
+  }
+  ctx.out(`(practice site: \`python3 -m ${mod}\` is not simulated. Only -m pip and -m venv are.)\n`, 'dim');
+  return 0;
 }
 
 export function sudo(ctx) {

@@ -111,12 +111,13 @@ Finished jobs leave the queue; use sacct to see them.`),
   sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', 'bgeissgpu-01 has one partition, compute, with no time limit. -o "%P %m %c" also shows memory and cores.'),
   srun: page('srun - run inside a Slurm allocation', 'srun [OPTIONS] COMMAND', `srun --gres=gpu:1 --pty bash   interactive shell with one GPU
 exit                            leave and give the GPU back`),
-  python3: page('python3 - run a Python script', 'python3 SCRIPT.py [ARGUMENTS...]   python3 -c "CODE"   python3 --version', `/usr/bin/python3 is the only Python on bgeissgpu-01, and it has the
-standard library and nothing else. No module adds packages to it, so a
-script that imports numpy, pandas or Biopython needs a virtual
-environment of its own, or a version that sticks to the standard library.
+  python3: page('python3 - run a Python script', 'python3 SCRIPT.py [ARGUMENTS...]   python3 -c "CODE"   python3 --version', `/usr/bin/python3 is the only Python on your PATH on bgeissgpu-01, and it
+has the standard library and nothing else. No module adds packages to it, and you
+cannot add your own: this Python has no pip, and python3 -m venv stops on a
+missing system package. A script that imports numpy, pandas or Biopython needs a
+version that sticks to the standard library.
 A traceback is read from the bottom up: the error, then the line that failed.`),
-  python: page('python - run a Python script', 'python SCRIPT.py [ARGUMENTS...]', 'There is no `python` on bgeissgpu-01, only `python3`. See "man python3".'),
+  python: page('python - run a Python script', 'python SCRIPT.py [ARGUMENTS...]', 'There is no `python` on your PATH here, only `python3`. See "man python3".'),
   ps: page('ps - list running processes', 'ps | ps -u USER | ps ux | ps aux | ps -ef | ps -p PID', `ps          processes started from this terminal
 ps -u NAME  every process that NAME owns
 ps ux       all of your processes, with CPU and memory

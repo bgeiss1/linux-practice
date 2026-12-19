@@ -14,11 +14,13 @@
 
 const STDLIB = new Set(['sys', 'os', 're', 'csv', 'json', 'math', 'glob', 'argparse', 'pathlib', 'collections', 'random', 'time', 'subprocess', 'shutil', 'itertools', 'statistics', 'string', 'datetime', 'gzip', 'typing', 'functools', 'textwrap', 'io', 'tempfile', 'logging', 'pickle', 'copy', 'operator', 'heapq', 'bisect', 'zipfile', 'tarfile', 'urllib', 'hashlib', '__future__', 'dataclasses', 'enum', 'pprint', 'warnings', 'traceback', 'fnmatch', 'unittest']);
 
-// bgeissgpu-01 has one Python: /usr/bin/python3 (3.12.3), with the standard
-// library and nothing else. There is no conda, loading an Lmod module does not
-// change what python3 can import, and the system Python is PEP 668
-// externally-managed, so `pip install` into it fails. A student who needs
-// numpy or Biopython makes a virtual environment.
+// A student's PATH on bgeissgpu-01 has one Python: /usr/bin/python3 (3.12.3),
+// with the standard library and nothing else. No conda is on their PATH,
+// loading an Lmod module does not change what python3 can import, and there is
+// no pip for this Python at all, while `python3 -m venv` stops because
+// python3-venv is not installed and adding it needs root. So a student who
+// needs numpy or Biopython rewrites around the standard library or asks for an
+// install.
 export function packagesFor() {
   return new Set();
 }
@@ -87,7 +89,7 @@ export function runUserScript(ctx, abs, file, args) {
   for (const imp of importsOf(text)) {
     if (STDLIB.has(imp.module) || have.has(imp.module)) continue;
     traceback(ctx, file, imp.line, imp.text, 'ModuleNotFoundError', `No module named '${imp.module}'`);
-    ctx.coach('py-module', `The only Python on bgeissgpu-01 is \`/usr/bin/python3\`, which has the standard library and nothing else, so it cannot import \`${imp.module}\`. Either run a version of the script that sticks to the standard library, or make a virtual environment for the packages it needs.`);
+    ctx.coach('py-module', `The only Python on bgeissgpu-01 is \`/usr/bin/python3\`, which has the standard library and nothing else, so it cannot import \`${imp.module}\`. Run a version of the script that sticks to the standard library, or ask for the package to be installed. There is no pip for this Python, and \`python3 -m venv\` needs a system package you cannot add yourself.`);
     return 1;
   }
 
