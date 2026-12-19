@@ -137,7 +137,7 @@
       "summary": "Make one script work on any folder or file.",
       "blocks": [
         {
-          "text": "Arguments are the words after a command: in `ls runs`, `runs` is an argument. Scripts take arguments too. Inside the script, `$1` is the first argument, `$2` the second, and `$#` how many there are."
+          "text": "Arguments are the words after a command that tell the script what to do or what files/directories to work on. For example, in the command `ls runs`, `runs` is an argument describing the directory to look in. Scripts can take arguments too to make them easier to work with. Inside the script shown below, `$1` is a variable assigned to the the first argument, so that the script will always think the first argument is the directory to look for .pdb files in. You can add more arguments to your scripts, such as `$2` for the second and so on.  You can use `$#` to tell the script how many argument variables there are. You can add as many arguments as you need to a script, although the more you add the harder it will be for people to remember what they are and what order to add them. Following the KISS principle is always a good idea with scripts..."
         },
         {
           "example": {
@@ -148,7 +148,7 @@
         },
         {
           "try": {
-            "text": "Write `count.sh` that counts the PDBs in the folder given as `$1`, then run it on `runs/run2`.",
+            "text": "Use `nano count.sh` to write a new `count.sh` file using info from the example above that counts the number of PDBs in the folder given as the first argument after the script (`$1`), then run `count.sh` on `runs/run2`.",
             "cwd": "~/work",
             "files": {
               "~/work/count_designs.sh": "#!/bin/bash\n# Count the PDB files in designs/\nls designs/*.pdb | wc -l\n",
@@ -173,7 +173,7 @@
             },
             "tasks": [
               {
-                "text": "Save count.sh using $1",
+                "text": "Save `count.sh`",
                 "check": {
                   "fileContains": {
                     "path": "~/work/count.sh",
@@ -182,7 +182,7 @@
                 }
               },
               {
-                "text": "Run it on runs/run2",
+                "text": "Run `count.sh`  on runs/run2",
                 "check": {
                   "ran": "bash",
                   "argHas": "runs/run2"
@@ -216,12 +216,12 @@
     },
     {
       "id": "redirect",
-      "title": "Saving output: >, >> and 2>",
+      "title": "Saving your output to a file using >, >> and 2>",
       "before": "bash-04-save-output",
-      "summary": "Send output to a file instead of the screen.",
+      "summary": "Send output to a file instead of the screen helps you keep track of your program's output.",
       "blocks": [
         {
-          "text": "Programs print two streams: normal output (stdout) and error messages (stderr). Both go to your screen unless you redirect them."
+          "text": "Programs give you output in two ways (or two streams), normal output (stdout, or stream 1) that gives you information about the results of the program you ran and error messages (stderr, or stream 2) that tell you when something messed up. Both go to your screen by default and are not saved unless you redirect them to a file. Simple arguments like those below added after your command allow you to save your outputs and error messages for posterity (and your sanity).  "
         },
         {
           "flags": [
@@ -244,6 +244,11 @@
               "| command",
               "pipe",
               "Send output into another command instead of a file"
+            ],
+            [
+              "2>> file",
+              "append errors",
+              "Add errors to an existing file without overwriting it"
             ]
           ]
         },
@@ -333,26 +338,26 @@
           }
         },
         {
-          "warn": "A single `>` empties the file before writing. `ls runs/run1 > list.txt` would wipe the list you built. Use `>>` to add."
+          "warn": "A single `>` overwrites anything that was already in the file you're saving to. For example, `ls runs/run1 > list.txt` would overwrite the list.txt file you just wrote. Use `>>` to add additional information to an output file and `2>>` to add additional information to an error log."
         },
         {
           "quiz": {
             "q": "A script prints results and some error messages. How do you keep the errors in `errors.log` and still see the results?",
             "options": [
               "./run.sh > errors.log",
-              "./run.sh 2> errors.log",
+              "./run.sh 2>> errors.log",
               "./run.sh >> errors.log",
               "./run.sh | errors.log"
             ],
             "answer": 1,
-            "why": "2> redirects only stream 2, the errors. Normal output still goes to the screen."
+            "why": "2>> redirects only stream 2, the errors. Normal output still goes to the screen."
           }
         }
       ]
     },
     {
       "id": "nano-vars",
-      "title": "Writing scripts in nano, with variables",
+      "title": "Writing short scripts in nano",
       "before": "bash-06-first-script",
       "summary": "Edit text right in the terminal, and keep settings in one place.",
       "blocks": [
@@ -361,7 +366,7 @@
             "name": "nano",
             "stands": "a small text editor",
             "syntax": "nano FILE",
-            "what": "Opens FILE for editing in the terminal (or a new empty file). Type normally. The bottom lines list the shortcuts; ^ means the Ctrl key."
+            "what": "`nano` us a small built-in text editor in linux that opens a FILE for editing in the terminal (or a new empty file), which can be useful for quick changes to an existing script or making a quick script. `nano` isn't the best option for writing longer scripts (use VS Code or another IDE for that), but if you want to take a quick peek and maybe make a small change it can be handy. The bottom lines of the editor list the shortcuts for saving your script file and exiting `nano`. `^` means the `Ctrl` key."
           }
         },
         {
@@ -369,12 +374,12 @@
             [
               "Ctrl+O",
               "write Out",
-              "Save; press Enter to keep the name"
+              "Save your current file.  Press Enter to keep the file's name the same"
             ],
             [
               "Ctrl+X",
               "eXit",
-              "Leave nano; it asks to save if you changed something"
+              "Leave `nano`.  The command will ask to save your file if you changed something"
             ],
             [
               "Ctrl+K",
@@ -400,7 +405,7 @@
         },
         {
           "try": {
-            "text": "Create `hello.sh` in nano with two lines, `#!/bin/bash` and `echo hello`, save it, and run it with bash.",
+            "text": "Create `hello.sh` in nano with two lines, `#!/bin/bash` and `echo hello`, save it, and run it with bash. `echo` is linux's command to print some text.",
             "cwd": "~/work",
             "files": {
               "~/work/count_designs.sh": "#!/bin/bash\n# Count the PDB files in designs/\nls designs/*.pdb | wc -l\n",
