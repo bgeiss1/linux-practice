@@ -473,12 +473,12 @@
     },
     {
       "id": "loops",
-      "title": "Doing it to every file: for loops",
+      "title": "for loops do the same thing for every file",
       "before": "bash-08-loop",
       "summary": "Repeat a command for each file or folder.",
       "blocks": [
         {
-          "text": "A for loop runs the same commands once for each item in a list, with a variable holding the current item. With a wildcard, the list is every matching file."
+          "text": "A `for` loop runs the same commands once for each item in a list, with a variable holding the current item. This can be very useful for running the same command or program using a different input file, which is common with protein design campaigns. `for` looks for a list of files in the directory and goes down the list one-by-one. During each iteration (or loop) `for` assigns the name of the file as variable `f` and then does something with it (in the example below printing the file name with the `echo` command). Adding the `do` command before the command you want to run in the loop tells `for` what you want to do. Using a wildcard like `*` will only list files that matching the pattern you give it. Using `;` acts like a line break in a script so you can chain commands together in a single line. `for` will continue to loop until there are no more files in the directory to go through, and once that happens it the `done` command will exit the `for` loop. "
         },
         {
           "example": {
