@@ -65,8 +65,8 @@
     "If Python says No such file or directory for a file it is writing, the folder is missing. mkdir {{out}} first."
   ],
   "solution": [
-    "python split_fasta.py all.fasta {{out}}",
+    "python3 split_fasta.py all.fasta {{out}}",
     "mkdir {{out}}",
-    "python split_fasta.py all.fasta {{out}}"
+    "python3 split_fasta.py all.fasta {{out}}"
   ]
 }

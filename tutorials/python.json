@@ -3,26 +3,26 @@
   "lessons": [
     {
       "id": "run-script",
-      "title": "Running a Python script",
+      "title": "Running Python scripts",
       "before": "python-01-hello",
-      "summary": "A script is a text file of Python code. python runs it.",
+      "summary": "A script is a text file of Python code. python3 runs it in linux.",
       "blocks": [
         {
-          "text": "A Python script is a plain text file, usually ending in `.py`, full of Python code. You don't open it like a document; you hand it to the Python interpreter, which reads it top to bottom and runs it. Anything the script prints shows up in your terminal.\n\nbgeissgpu-01 has exactly one Python: `python`, at /usr/bin/python3. There is no plain `python` command, so `python script.py` gives you `command not found`. Always type `python`."
+          "text": "A Python script is a plain text file, usually ending in `.py`, full of Python code. You don't open it like a document; you hand it to the Python interpreter, which reads it top to bottom and runs it. Anything the script prints shows up in your terminal. You can save outputs to files as we worked on in previous exercises.\n\nbgeissgpu-01 has two Python: `python3`, at /usr/bin/python3. There is no plain `python` command, so `python script.py` gives you `command not found`. Always type `python3`."
         },
         {
           "command": {
-            "name": "python",
+            "name": "python3",
             "stands": "Python, version 3",
-            "syntax": "python SCRIPT.py [ARGUMENTS...]",
-            "what": "Runs the script. Your prompt comes back when it finishes. `python --version` tells you which version you have."
+            "syntax": "python3 SCRIPT.py [ARGUMENTS...]",
+            "what": "`python` runs the script immediately following. The output comes back into the the terminal when it finishes. Running `python3 --version` tells you which version of python you have."
           }
         },
         {
           "example": {
-            "cmd": "python hello.py",
+            "cmd": "python3 hello.py",
             "out": "Hello from bgeissgpu-01\nPython is working.",
-            "note": "`cat hello.py` would show you the code. `python hello.py` runs it."
+            "note": "Running `cat_hello.py` shows you the code for `cat_hello.py`. `python3 hello.py` runs it."
           }
         },
         {
@@ -33,13 +33,13 @@
               "~/scripts/hello.py": "print(\"Hello from bgeissgpu-01\")\nprint(\"Python is working.\")\n"
             },
             "check": {
-              "ran": "python",
+              "ran": "python3",
               "argHas": "hello.py",
               "ok": true
             },
-            "hint": "python hello.py",
+            "hint": "python3 hello.py",
             "solution": [
-              "python hello.py"
+              "python3 hello.py"
             ]
           }
         },
@@ -51,12 +51,12 @@
             "q": "You have `count.py` in the folder you're in. How do you run it?",
             "options": [
               "count.py",
-              "python count.py",
+              "python3 count.py",
               "open count.py",
               "cat count.py"
             ],
             "answer": 1,
-            "why": "python runs the code in the file. cat only shows the code; typing the bare name only works for a script made executable (a later lesson)."
+            "why": "python3 runs the code in the file. cat only shows the code; typing the bare name only works for a script made executable (a later lesson)."
           }
         }
       ]
@@ -65,24 +65,24 @@
       "id": "args-errors",
       "title": "Arguments, usage lines and tracebacks",
       "before": "python-02-arguments",
-      "summary": "Tell a script which file to work on, and read what it says when something goes wrong.",
+      "summary": "Arguments tell a script which file to work on and read what it says when something goes wrong.",
       "blocks": [
         {
-          "text": "Most useful scripts work on a file you name: `python count_residues.py inputs/target.fasta`. Everything after the script's name is an argument, passed to the script (inside it, they are in `sys.argv`). Paths work the same as for any command: relative to the folder you're in.\n\nIf you leave a required argument out, a well-written script prints a usage line and stops. Square brackets mean optional; plain words are what you must supply. Most scripts also answer `-h` with a short help page."
+          "text": "Most useful scripts work on a file you name: `python3 count_residues.py inputs/target.fasta`. Everything after the script's name is an argument, passed to the script (inside the script they are defined in in `sys.argv`). Paths work relative to the folder you're in.\n\nIf you leave a required argument out, a well-written script prints a usage line and stops. Square brackets mean text is supplied as the argument. Most scripts also answer `-h` with a short help page."
         },
         {
           "example": {
-            "cmd": "python count_residues.py",
+            "cmd": "python3 count_residues.py",
             "out": "usage: count_residues.py [-h] fasta\ncount_residues.py: error: the following arguments are required: fasta",
-            "note": "It wants one thing after its name: a FASTA file."
+            "note": "for `count_residues.py`, you can either supply `-h` to get help or the file name to run the script. "
           }
         },
         {
-          "text": "When a script crashes, Python prints a traceback. Read it from the bottom up. The last line says what went wrong; the line above it shows the code that failed; above that is the file name and line number."
+          "text": "When a script crashes, Python prints a traceback. Read it from the bottom up. The last line says what went wrong, the line above it shows the code that failed, and above that is the file name and line number."
         },
         {
           "example": {
-            "cmd": "python top_designs.py scores.csv",
+            "cmd": "python3 top_designs.py scores.csv",
             "out": "Traceback (most recent call last):\n  File \"top_designs.py\", line 8, in <module>\n    rows.sort(key=lambda r: float(r[\"pLDDT\"]), reverse=True)\nKeyError: 'pLDDT'",
             "note": "KeyError: the script looked up a column called `pLDDT`, and scores.csv doesn't have one. The fault is on line 8."
           }
@@ -118,7 +118,7 @@
               "Reinstall Python",
               "Fix the spelling of the file name",
               "Run it with sudo",
-              "Use python instead of python"
+              "Use python instead of python3"
             ],
             "answer": 1,
             "why": "The file it was told to open doesn't exist; 'targt' is a typo. ls inputs/ shows the real name."
@@ -130,43 +130,33 @@
       "id": "which-python",
       "title": "Which Python? Packages and imports",
       "before": "python-03-which-python",
-      "summary": "Why imports fail on a new account, and how to fix them with pip.",
+      "summary": "Why imports fail on the server, and what to do about it.",
       "blocks": [
         {
-          "text": "A script's `import` lines name the packages it needs: `import pandas`, `from Bio import SeqIO`. A script only runs if the Python running it has everything it imports.\n\nLogging in to bgeissgpu-01 puts you in your own conda environment, called `base`, which is why your prompt starts with `(base)`. You do not activate it and you do not load a module for it. A new one carries Python's standard library and little else: csv, json, os, sys, math and friends, but no numpy, no pandas, no Biopython. Loading a design-tool module does not change this, because those modules bring their own private Pythons for their own commands, not for your scripts.\n\nWhat does change it is `pip install`. That environment lives in your home folder, so it is yours to add to, with no administrator and no module involved."
+          "text": "A script's `import` lines name the packages it needs: `import pandas`, `from Bio import SeqIO`. A script only runs if the Python running it has everything it imports.\n\nbgeissgpu-01 has one Python, `/usr/bin/python3`, and it carries Python's standard library and nothing else: csv, json, os, sys, math and friends. It has no numpy, no pandas, no Biopython. Loading a module does not change this, because the design-tool modules bring their own private Pythons for their own commands, not for yours. So an `import` of anything outside the standard library fails, and the fix is either a version of the script that stays inside the standard library, or a virtual environment of your own that you install the packages into."
         },
         {
           "example": {
-            "cmd": "python gc_content.py genes.fasta",
+            "cmd": "python3 gc_content.py genes.fasta",
             "out": "Traceback (most recent call last):\n  File \"gc_content.py\", line 3, in <module>\n    from Bio import SeqIO\nModuleNotFoundError: No module named 'Bio'",
-            "note": "Nothing is wrong with the script. This environment just doesn't have Biopython in it yet."
+            "note": "Nothing is wrong with the script. This Python just doesn't have Biopython, and no `module load` will add it."
           }
-        },
-        {
-          "command": {
-            "name": "pip",
-            "stands": "the Python package installer",
-            "syntax": "pip install NAME   |   pip list   |   pip show NAME",
-            "what": "Installs a package into the environment you are in, which on your account is your own `base`. No sudo, no module. `pip list` shows what is already there."
-          }
-        },
-        {
-          "text": "The name you install is not always the name you import. `from Bio import SeqIO` comes from `pip install biopython`, `import sklearn` comes from `pip install scikit-learn`, and `import yaml` comes from `pip install pyyaml`. The error names the import, so when a plain `pip install` of it finds nothing, search for the package that provides it."
         },
         {
           "command": {
             "name": "which",
             "stands": "which program will run",
-            "syntax": "which python   |   which -a python3",
-            "what": "Shows the path of the program a name points to. On your account `python` is in your own miniconda folder. Ubuntu's own python3 is still installed further down your PATH, which `which -a python3` shows."
+            "syntax": "which python3   |   which -a python3",
+            "what": "Shows the path of the program a name points to. Here it is always /usr/bin/python3, and `which python` finds nothing at all."
           }
         },
         {
           "try": {
-            "text": "`gc_content.py` in ~/proj needs Biopython, which this account does not have yet. Run it, read the error, install what it needs, and run it again.",
+            "text": "Two versions of the same script are in ~/proj. Run the Biopython one, read the traceback, then run the standard-library one.",
             "cwd": "~/proj",
             "files": {
               "~/proj/gc_content.py": "\"\"\"GC content of every sequence in a FASTA file, with Biopython.\"\"\"\nimport sys\nfrom Bio import SeqIO\nfrom Bio.SeqUtils import gc_fraction\n\nfor record in SeqIO.parse(sys.argv[1], \"fasta\"):\n    print(f\"{record.id}\\t{len(record.seq)} bp\\tGC {gc_fraction(record.seq) * 100:.1f}%\")\n",
+              "~/proj/gc_content_stdlib.py": "\"\"\"GC content of every sequence in a FASTA file, standard library only.\"\"\"\nimport sys\n\n\ndef records(path):\n    name, seq = None, []\n    for line in open(path):\n        line = line.strip()\n        if line.startswith(\">\"):\n            if name:\n                yield name, \"\".join(seq)\n            name, seq = line[1:], []\n        elif line:\n            seq.append(line)\n    if name:\n        yield name, \"\".join(seq)\n\n\nfor name, seq in records(sys.argv[1]):\n    gc = sum(seq.upper().count(b) for b in \"GC\") / len(seq) * 100\n    print(f\"{name}\\t{len(seq)} bp\\tGC {gc:.1f}%\")\n",
               "~/proj/genes.fasta": ">g1\nATGGCTAGCAAGGAG\n"
             },
             "machines": {
@@ -174,11 +164,12 @@
                 "cwd": "~/proj",
                 "files": {
                   "~/proj/gc_content.py": "\"\"\"GC content of every sequence in a FASTA file, with Biopython.\"\"\"\nimport sys\nfrom Bio import SeqIO\nfrom Bio.SeqUtils import gc_fraction\n\nfor record in SeqIO.parse(sys.argv[1], \"fasta\"):\n    print(f\"{record.id}\\t{len(record.seq)} bp\\tGC {gc_fraction(record.seq) * 100:.1f}%\")\n",
+                  "~/proj/gc_content_stdlib.py": "\"\"\"GC content of every sequence in a FASTA file, standard library only.\"\"\"\nimport sys\n\n\ndef records(path):\n    name, seq = None, []\n    for line in open(path):\n        line = line.strip()\n        if line.startswith(\">\"):\n            if name:\n                yield name, \"\".join(seq)\n            name, seq = line[1:], []\n        elif line:\n            seq.append(line)\n    if name:\n        yield name, \"\".join(seq)\n\n\nfor name, seq in records(sys.argv[1]):\n    gc = sum(seq.upper().count(b) for b in \"GC\") / len(seq) * 100\n    print(f\"{name}\\t{len(seq)} bp\\tGC {gc:.1f}%\")\n",
                   "~/proj/genes.fasta": ">g1\nATGGCTAGCAAGGAG\n"
                 },
                 "pythonRules": [
                   {
-                    "match": "gc_content.py",
+                    "match": "gc_content_stdlib.py",
                     "args": 1,
                     "inputs": [
                       1
@@ -190,51 +181,43 @@
             },
             "tasks": [
               {
-                "text": "Run `python gc_content.py genes.fasta` and read the error",
+                "text": "Run `python3 gc_content.py genes.fasta` and read the error",
                 "check": {
-                  "ran": "python",
+                  "ran": "python3",
                   "argHas": "gc_content.py",
                   "ok": false
                 }
               },
               {
-                "text": "Install the package it is missing",
+                "text": "Run the standard-library version so it works",
                 "check": {
-                  "ran": "pip",
-                  "argHas": "biopython"
-                }
-              },
-              {
-                "text": "Run the script again, now that it works",
-                "check": {
-                  "ran": "python",
-                  "argHas": "gc_content.py",
+                  "ran": "python3",
+                  "argHas": "gc_content_stdlib.py",
                   "ok": true
                 }
               }
             ],
-            "hint": "The import is `Bio`, but the package is called biopython: pip install biopython",
+            "hint": "python3 gc_content.py genes.fasta, then python3 gc_content_stdlib.py genes.fasta",
             "solution": [
-              "python gc_content.py genes.fasta",
-              "pip install biopython",
-              "python gc_content.py genes.fasta"
+              "python3 gc_content.py genes.fasta",
+              "python3 gc_content_stdlib.py genes.fasta"
             ]
           }
         },
         {
-          "warn": "You never need `sudo` for this, and `sudo pip install` is refused on a shared server anyway. Your own environment is writable, so plain `pip install NAME` is enough. What you install is yours alone: it does not appear in anyone else's account, and nobody else's installs appear in yours."
+          "warn": "You cannot `pip install` into the system Python: it is marked externally managed, so pip refuses. Make a virtual environment instead (`python3 -m venv ~/venvs/analysis`), activate it, and install into that."
         },
         {
           "quiz": {
             "q": "A script fails with `ModuleNotFoundError: No module named 'pandas'`. What do you do?",
             "options": [
               "Edit the script to remove the import",
-              "Install it with `pip install pandas`, then run the script again",
+              "Make a virtual environment, install pandas into it, and run the script from there",
               "sudo pip install pandas",
               "module load pandas"
             ],
             "answer": 1,
-            "why": "Your base environment is yours to install into, so pip is all you need. There is no pandas module to load, and sudo is both refused and unnecessary."
+            "why": "There is no system pandas and no module that adds one, and you have no administrator rights. A virtual environment of your own is the way in."
           }
         }
       ]
@@ -246,7 +229,7 @@
       "summary": "Save output, run a script by its name, and run it as a Slurm job.",
       "blocks": [
         {
-          "text": "Everything you learned about commands works for scripts too. `python summarize.py scores.csv > summary.txt` saves what the script prints to a file instead of the screen (`>>` adds to the end). `python loop.py &` runs it in the background so you get your prompt back."
+          "text": "Everything you learned about commands works for scripts too. `python3 summarize.py scores.csv > summary.txt` saves what the script prints to a file instead of the screen (`>>` adds to the end). `python3 loop.py &` runs it in the background so you get your prompt back."
         },
         {
           "text": "A script whose first line is `#!/usr/bin/env python3` (the \"shebang\") can run like any program, once it is marked executable: `chmod +x filter_plddt.py`, then `./filter_plddt.py scores.csv 80`. The `./` means \"the file in this folder\"."
@@ -259,7 +242,7 @@
           }
         },
         {
-          "text": "For anything long, run Python in a batch job like any other command:\n\n`sbatch --wrap=\"python analyze.py scores.csv\"`\n\nor put the python line in a job script. The job starts in the folder you submitted from, and what the script prints goes to `slurm-JOBID.out`."
+          "text": "For anything long, run Python in a batch job like any other command:\n\n`sbatch --wrap=\"python3 analyze.py scores.csv\"`\n\nor put the python3 line in a job script. The job starts in the folder you submitted from, and what the script prints goes to `slurm-JOBID.out`."
         },
         {
           "quiz": {
@@ -271,7 +254,7 @@
               "Python isn't installed"
             ],
             "answer": 1,
-            "why": "./NAME only runs files with the executable bit set. chmod +x filter_plddt.py fixes it (or run python filter_plddt.py)."
+            "why": "./NAME only runs files with the executable bit set. chmod +x filter_plddt.py fixes it (or run python3 filter_plddt.py)."
           }
         }
       ]

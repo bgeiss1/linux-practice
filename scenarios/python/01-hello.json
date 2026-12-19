@@ -16,20 +16,20 @@
   },
   "tasks": [
     {
-      "text": "Run hello.py with python",
+      "text": "Run hello.py with python3",
       "check": {
-        "ran": "python",
+        "ran": "python3",
         "argHas": "hello.py",
         "ok": true
       }
     }
   ],
   "hints": [
-    "Type `python` followed by the name of the script.",
-    "python hello.py",
-    "Type exactly: python hello.py"
+    "Type `python3` followed by the name of the script.",
+    "python3 hello.py",
+    "Type exactly: python3 hello.py"
   ],
   "solution": [
-    "python hello.py"
+    "python3 hello.py"
   ]
 }

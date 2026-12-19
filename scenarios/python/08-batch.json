@@ -57,10 +57,10 @@
     }
   ],
   "hints": [
-    "`sbatch --wrap=\"python round_means.py scores.csv\"` runs one command as a job. Watch it with `squeue --me`, and its output lands in slurm-JOBID.out."
+    "`sbatch --wrap=\"python3 round_means.py scores.csv\"` runs one command as a job. Watch it with `squeue --me`, and its output lands in slurm-JOBID.out."
   ],
   "solution": [
-    "sbatch --wrap=\"python round_means.py scores.csv\"",
+    "sbatch --wrap=\"python3 round_means.py scores.csv\"",
     "squeue --me",
     "squeue --me",
     "squeue --me",
