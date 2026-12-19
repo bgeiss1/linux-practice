@@ -131,7 +131,10 @@ function matchJob(sh, j, v) {
 
 function matchRan(sh, spec, ctx) {
   const v = typeof spec === 'string' ? { ran: spec } : spec;
-  const names = Array.isArray(v.ran) ? v.ran : [v.ran];
+  const names = [...(Array.isArray(v.ran) ? v.ran : [v.ran])];
+  // `python` and `python3` are the same program here, so a check for one
+  // accepts the other.
+  if (names.includes('python') || names.includes('python3')) names.push('python', 'python3');
   const hits = eventsSince(sh, ctx?.since ?? 0).filter(
     (e) =>
       names.includes(e.cmd) &&

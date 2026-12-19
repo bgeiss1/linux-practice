@@ -9,8 +9,8 @@ export const HELP = `Commands on this practice server (try "man NAME" for detail
   Reading           cat  less  head [-n N]  tail [-n N]  wc [-l]  sort  uniq  cut  diff
   Scripts           bash SCRIPT   ./SCRIPT   echo   >  >>  2>  |  &&   NAME=value   $(command)
                     for f in *.pdb; do echo $f; done   basename   nano FILE
-  Python            python3 SCRIPT.py [ARGS]   python3 -h   ./SCRIPT.py (after chmod +x)
-                    python3 is the only Python here: the standard library, no extras
+  Python            python SCRIPT.py [ARGS]   python -h   ./SCRIPT.py (after chmod +x)
+                    pip install NAME   pip list     (your own (base) environment)
   Software          module avail | list | load NAME | purge
   GPUs and jobs     sinfo  nvidia-smi  sbatch SCRIPT  squeue --me  scancel ID
                     sacct  seff ID  srun --gres=gpu:1 --pty bash  exit
@@ -111,13 +111,26 @@ Finished jobs leave the queue; use sacct to see them.`),
   sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', 'bgeissgpu-01 has one partition, compute, with no time limit. -o "%P %m %c" also shows memory and cores.'),
   srun: page('srun - run inside a Slurm allocation', 'srun [OPTIONS] COMMAND', `srun --gres=gpu:1 --pty bash   interactive shell with one GPU
 exit                            leave and give the GPU back`),
-  python3: page('python3 - run a Python script', 'python3 SCRIPT.py [ARGUMENTS...]   python3 -c "CODE"   python3 --version', `/usr/bin/python3 is the only Python on your PATH on bgeissgpu-01, and it
-has the standard library and nothing else. No module adds packages to it, and you
-cannot add your own: this Python has no pip, and python3 -m venv stops on a
-missing system package. A script that imports numpy, pandas or Biopython needs a
-version that sticks to the standard library.
+  python: page('python - run a Python script', 'python SCRIPT.py [ARGUMENTS...]   python -c "CODE"   python --version', `Logging in activates your own conda environment, base, so python and
+python3 are the same program: the one in your home folder. Ubuntu's own
+python3 is still installed further down your PATH ("which -a python3").
+A new account starts with the standard library and little else, so a
+script that imports numpy, pandas or Biopython needs "pip install NAME"
+first. No module adds packages to your Python.
 A traceback is read from the bottom up: the error, then the line that failed.`),
-  python: page('python - run a Python script', 'python SCRIPT.py [ARGUMENTS...]', 'There is no `python` on your PATH here, only `python3`. See "man python3".'),
+  python3: page('python3 - run a Python script', 'python3 SCRIPT.py [ARGUMENTS...]', 'Same program as `python` on this account. See "man python".'),
+  pip3: page('pip3 - install Python packages', 'pip3 install NAME', 'Same program as `pip` on this account. See "man pip".'),
+  pip: page('pip - install Python packages', 'pip install NAME   pip list   pip show NAME   pip uninstall NAME', `Installs into the environment you are in, which on your account is your
+own base. No sudo, no module: the environment is in your home folder.
+What you install is yours alone, and a job you submit runs as you, so it
+sees the same packages.
+The name you install is not always the name you import: "import Bio" comes
+from "pip install biopython", and "import sklearn" from "scikit-learn".`),
+  conda: page('conda - environments and packages', 'conda list   conda install NAME   conda env list   conda --version', `Your account logs in with its own base environment already active, which
+is why the prompt starts with (base). You do not need to activate it.
+"conda install NAME" and "pip install NAME" both add a package to it.
+The design tools are Lmod modules, not conda environments: use
+"module avail" for those.`),
   ps: page('ps - list running processes', 'ps | ps -u USER | ps ux | ps aux | ps -ef | ps -p PID', `ps          processes started from this terminal
 ps -u NAME  every process that NAME owns
 ps ux       all of your processes, with CPU and memory

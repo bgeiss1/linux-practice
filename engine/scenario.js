@@ -161,7 +161,7 @@ export class Session {
     vfs.mkdir(home, { parents: true });
     vfs.mkdir('/tmp');
     vfs.mkdir(`/scratch/${user}`, { parents: true });
-    vfs.writeFile(`${home}/.bashrc`, '# ~/.bashrc\nexport PATH=$HOME/bin:$PATH\nalias ll="ls -la"\n', { mtime: now - 864e5 * 40 });
+    vfs.writeFile(`${home}/.bashrc`, '# ~/.bashrc\nexport PATH=$HOME/bin:$PATH\nalias ll="ls -la"\n\n# >>> conda initialize >>>\n# !! Contents within this block are managed by \'conda init\' !!\n__conda_setup="$(\'$HOME/miniconda/bin/conda\' shell.bash hook 2> /dev/null)"\neval "$__conda_setup"\nunset __conda_setup\n# <<< conda initialize <<<\n', { mtime: now - 864e5 * 40 });
     buildFiles(vfs, machine.files, home, now);
     const cluster = new Cluster({
       user,
@@ -173,6 +173,7 @@ export class Session {
       jobRules: machine.jobRules ?? [],
       liveJobs: !!machine.liveJobs,
       pythonRules: machine.pythonRules ?? [],
+      installed: machine.installed ?? [],
       processes: (machine.processes ?? []).map((p) => ({ ...p, pid: p.pid === undefined ? undefined : Number(p.pid) })),
     });
     this.shell = new Shell({ vfs, user, cwd: vfs.resolve(machine.cwd ?? '~', home, home), cluster });

@@ -94,9 +94,12 @@ test('rm protects / and rm -r removes folders', () => {
   assert.equal(sh.vfs.get('/home/student/proj'), null);
 });
 
-test('there is no conda; jobs move through the queue', () => {
+test('conda is already active, and jobs move through the queue', () => {
   const sh = shell();
-  assert.match(errors(sh.run('conda activate proteinmpnn')), /command not found/);
+  // Logging in puts the student in their own base environment, and it is the
+  // only one they have: the design tools are Lmod modules, not conda envs.
+  assert.match(errors(sh.run('conda activate proteinmpnn')), /Could not find conda environment: proteinmpnn/);
+  assert.match(text(sh.run('conda env list')), /base {2,}\* {2}\/home\/student\/miniconda/);
   sh.run('module load proteinmpnn');
   assert.ok(sh.cluster.modules.includes('proteinmpnn'));
   sh.run('cd proj');
@@ -369,13 +372,12 @@ test('python scripts: arguments, imports, tracebacks and ./script.py', () => {
   assert.equal(text(sh.run('python3 hi.py there')), 'hi\nthere\n');
   assert.match(errors(sh.run('python3 hi.py')), /IndexError: list index out of range/);
   assert.equal(text(sh.run('python3 -c "print(6*7)"')), '42\n');
-  // No Python on bgeissgpu-01 has anything outside the standard library, and no
-  // module adds one, so a third-party import fails whatever you load first.
+  // A fresh base has nothing outside the standard library, and no module adds
+  // one, so a third-party import fails whatever you load first.
   sh.vfs.writeFile('/home/student/bio.py', '#!/usr/bin/env python3\nimport sys\nfrom Bio import SeqIO\n');
-  assert.match(errors(sh.run('python3 bio.py a.fa')), /line 3, in <module>\n    from Bio import SeqIO\nModuleNotFoundError: No module named 'Bio'/);
+  assert.match(errors(sh.run('python bio.py a.fa')), /line 3, in <module>\n    from Bio import SeqIO\nModuleNotFoundError: No module named 'Bio'/);
   sh.run('module load proteinmpnn');
   assert.match(errors(sh.run('python3 bio.py a.fa')), /No module named 'Bio'/);
-  assert.match(errors(sh.run('python bio.py a.fa')), /command not found/);
 
   sh.vfs.writeFile('/home/student/gc.py', '#!/usr/bin/env python3\nimport csv\nimport sys\n');
   sh.cluster.pythonRules = [{ match: 'gc.py', args: 1, usage: 'usage: gc.py FASTA', inputs: [1], out: 'read $1\n' }];
@@ -386,10 +388,11 @@ test('python scripts: arguments, imports, tracebacks and ./script.py', () => {
   sh.run('touch a.fa');
   assert.equal(text(sh.run('./gc.py a.fa')), 'read a.fa\n');
 
-  // A #!/usr/bin/env python line cannot work here: there is no python.
-  sh.vfs.writeFile('/home/student/old.py', '#!/usr/bin/env python\nimport sys\n');
+  // #!/usr/bin/env python reaches the same Python as python3 does.
+  sh.vfs.writeFile('/home/student/old.py', '#!/usr/bin/env python\nimport csv\nimport sys\n');
+  sh.cluster.pythonRules = [{ match: 'old.py', args: 1, inputs: [1], out: 'old $1\n' }];
   sh.run('chmod +x old.py');
-  assert.match(errors(sh.run('./old.py')), /'python': No such file or directory/);
+  assert.equal(text(sh.run('./old.py a.fa')), 'old a.fa\n');
 });
 
 test('squeue -me is an invalid option, as on the real server; squeue --me shows only your jobs', () => {
@@ -401,15 +404,47 @@ test('squeue -me is an invalid option, as on the real server; squeue --me shows 
   assert.ok(users.every((u) => u === 'student'));
 });
 
-test('neither pip nor venv can install anything on this machine', () => {
-  const sh = shell();
-  assert.match(errors(sh.run('python3 -m pip install pandas')), /No module named pip/);
-  const venv = errors(sh.run('python3 -m venv ~/venvs/analysis'));
-  assert.match(venv, /ensurepip is not\navailable/);
-  assert.match(venv, /apt install python3\.12-venv/);
-  assert.match(venv, /Failing command: \/home\/student\/venvs\/analysis\/bin\/python3/);
-  assert.match(errors(sh.run('python3 -m venv')), /the following arguments are required: ENV_DIR/);
-  // Anything else is a stand-in rather than a claim about what is installed.
-  assert.match(text(sh.run('python3 -m json.tool')), /not simulated/);
-  assert.match(text(sh.run('pip install pandas')), /command not found/);
+test('pip install puts a package where your own scripts can import it', () => {
+  const sh = new Shell();
+  sh.vfs.writeFile('/home/student/bio.py', 'from Bio import SeqIO\nimport sys\n');
+  sh.cluster.pythonRules = [{ match: 'bio.py', args: 1, inputs: [1], out: 'read $1\n' }];
+  sh.run('touch a.fa');
+  assert.match(errors(sh.run('python bio.py a.fa')), /No module named 'Bio'/);
+
+  // biopython brings numpy with it, and both land in the student's own base.
+  const out = text(sh.run('pip install biopython'));
+  assert.match(out, /Collecting biopython/);
+  assert.match(out, /Successfully installed numpy-2\.3\.4 biopython-1\.85/);
+  assert.equal(text(sh.run('python bio.py a.fa')), 'read a.fa\n');
+
+  // Asking again says so rather than installing twice.
+  assert.match(text(sh.run('pip install biopython')), /Requirement already satisfied: biopython/);
+  assert.match(text(sh.run('pip list')), /^numpy +2\.3\.4$/m);
+  assert.match(text(sh.run('pip -V')), /^pip 26\.2\.2 from \/home\/student\/miniconda\/lib\/python3\.14\/site-packages\/pip \(python 3\.14\)$/m);
+
+  // conda install is the same thing by another name, and -m pip is the same pip.
+  assert.match(text(sh.run('conda install pandas')), /The following NEW packages will be INSTALLED/);
+  assert.equal(text(sh.run('python -c "print(6*7)"')), '42\n');
+  assert.match(text(sh.run('python -m pip show pandas')), /Version: 2\.3\.3/);
+  assert.match(text(sh.run('pip uninstall pandas')), /Successfully uninstalled pandas/);
+
+  // A venv works, but it is not the route students need here.
+  assert.equal(text(sh.run('python -m venv ~/venvs/analysis')), '');
+  assert.equal(sh.vfs.get('/home/student/venvs/analysis/bin/python')?.type, 'file');
+  assert.match(errors(sh.run('python -m venv')), /the following arguments are required: ENV_DIR/);
+  assert.match(text(sh.run('python -m json.tool')), /not simulated/);
+});
+
+test('python, python3 and pip all come from the student\'s own miniconda', () => {
+  const sh = new Shell();
+  assert.equal(text(sh.run('which python')), '/home/student/miniconda/bin/python\n');
+  assert.equal(text(sh.run('which pip')), '/home/student/miniconda/bin/pip\n');
+  assert.equal(text(sh.run('which conda')), '/home/student/miniconda/condabin/conda\n');
+  // Ubuntu's own python3 is still there, just further down PATH.
+  assert.equal(text(sh.run('which -a python3')),
+    '/home/student/miniconda/bin/python3\n/usr/bin/python3\n/bin/python3\n');
+  assert.equal(text(sh.run('python -V')), 'Python 3.14.10\n');
+  assert.equal(text(sh.run('python3 -V')), 'Python 3.14.10\n');
+  assert.equal(sh.prompt().env, '(base) ');
+  assert.equal(sh.env.CONDA_DEFAULT_ENV, 'base');
 });

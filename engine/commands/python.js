@@ -12,17 +12,23 @@
 //     "error": { "line": 14, "type": "KeyError", "message": "'pLDDT'" }   it crashes
 //   }]
 
+import { importNames } from './packages.js';
+
 const STDLIB = new Set(['sys', 'os', 're', 'csv', 'json', 'math', 'glob', 'argparse', 'pathlib', 'collections', 'random', 'time', 'subprocess', 'shutil', 'itertools', 'statistics', 'string', 'datetime', 'gzip', 'typing', 'functools', 'textwrap', 'io', 'tempfile', 'logging', 'pickle', 'copy', 'operator', 'heapq', 'bisect', 'zipfile', 'tarfile', 'urllib', 'hashlib', '__future__', 'dataclasses', 'enum', 'pprint', 'warnings', 'traceback', 'fnmatch', 'unittest']);
 
-// A student's PATH on bgeissgpu-01 has one Python: /usr/bin/python3 (3.12.3),
-// with the standard library and nothing else. No conda is on their PATH,
-// loading an Lmod module does not change what python3 can import, and there is
-// no pip for this Python at all, while `python3 -m venv` stops because
-// python3-venv is not installed and adding it needs root. So a student who
-// needs numpy or Biopython rewrites around the standard library or asks for an
-// install.
-export function packagesFor() {
-  return new Set();
+// Logging in to bgeissgpu-01 activates the student's own miniconda base
+// (Python 3.14.10), so `python`, `python3` and `pip` all come from their home
+// directory. A fresh base carries the standard library and little else, and
+// loading an Lmod module still does not change what it can import. What does
+// change it is `pip install NAME`, which writes into an environment they own.
+// `import Bio` comes from `pip install biopython`, and a few others differ too.
+const PIP_NAME = { Bio: 'biopython', yaml: 'pyyaml', sklearn: 'scikit-learn', skimage: 'scikit-image', PIL: 'pillow', cv2: 'opencv-python', dateutil: 'python-dateutil', bs4: 'beautifulsoup4' };
+function pipName(mod) {
+  return PIP_NAME[mod] ?? mod;
+}
+
+export function packagesFor(cluster) {
+  return importNames(cluster);
 }
 
 // The modules a script imports, with the line each import is on.
@@ -85,11 +91,11 @@ export function runUserScript(ctx, abs, file, args) {
   const text = sh.vfs.get(abs)?.content ?? '';
 
   // Imports first: that's where a script fails if the wrong Python runs it.
-  const have = packagesFor();
+  const have = packagesFor(cluster);
   for (const imp of importsOf(text)) {
     if (STDLIB.has(imp.module) || have.has(imp.module)) continue;
     traceback(ctx, file, imp.line, imp.text, 'ModuleNotFoundError', `No module named '${imp.module}'`);
-    ctx.coach('py-module', `The only Python on bgeissgpu-01 is \`/usr/bin/python3\`, which has the standard library and nothing else, so it cannot import \`${imp.module}\`. Run a version of the script that sticks to the standard library, or ask for the package to be installed. There is no pip for this Python, and \`python3 -m venv\` needs a system package you cannot add yourself.`);
+    ctx.coach('py-module', `Your base environment does not have \`${imp.module}\` yet, and no \`module load\` will add it. Install it into your own environment with \`pip install ${pipName(imp.module)}\`, then run the script again.`);
     return 1;
   }
 
@@ -160,7 +166,7 @@ function runRule(ctx, rule, file, args) {
 export function runSnippet(ctx, code, args) {
   const simple = simplePrints(code.replace(/;\s*/g, '\n'), args, '-c');
   for (const imp of importsOf(code.replace(/;\s*/g, '\n'))) {
-    if (STDLIB.has(imp.module) || packagesFor().has(imp.module)) continue;
+    if (STDLIB.has(imp.module) || packagesFor(ctx.sh.cluster).has(imp.module)) continue;
     return traceback(ctx, '<string>', 1, '', 'ModuleNotFoundError', `No module named '${imp.module}'`);
   }
   if (simple?.out) { ctx.out(simple.out.map((l) => l + '\n').join('')); return 0; }

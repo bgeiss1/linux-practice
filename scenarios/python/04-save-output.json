@@ -54,9 +54,9 @@
   ],
   "hints": [
     "`>` sends what a command prints into a file: COMMAND > FILE.",
-    "python3 summarize.py scores.csv > summary.txt"
+    "python summarize.py scores.csv > summary.txt"
   ],
   "solution": [
-    "python3 summarize.py scores.csv > summary.txt"
+    "python summarize.py scores.csv > summary.txt"
   ]
 }

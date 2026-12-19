@@ -140,10 +140,12 @@ OUT_OF_MEMORY or TIMEOUT. mdrun saves a checkpoint before a TIMEOUT so `-cpi` ca
 
 #### Python scripts
 
-Students' own Python scripts don't really run. `python3 FILE.py` checks the script's imports
-against what the server's only Python can import: the standard library and nothing else, which
-is what /usr/bin/python3 on bgeissgpu-01 actually has. No module and no environment adds to it
-(see `packagesFor` in engine/commands/python.js). A missing import prints a real-looking
+Students' own Python scripts don't really run. `python FILE.py` checks the script's imports
+against what their environment can import. Every account logs in with its own conda base
+active, and a new one carries the standard library and little else. No `module load` adds to
+it, but `pip install NAME` does: see `PACKAGES` in engine/commands/packages.js for the names it
+knows, and give `machines.cluster` an `"installed": ["numpy"]` list to start a scenario with
+packages already in place. A missing import prints a real-looking
 `ModuleNotFoundError` traceback. A script that only prints string literals, numbers or `sys.argv[N]` prints for
 real. Anything else needs a `pythonRules` entry in `machines.cluster`:
 
@@ -163,7 +165,7 @@ Every key but `match` is optional. Too few arguments gives an argparse-style usa
 the script's `open(` line); `outDir` must be an existing folder; `$1`, `$2` are the script's
 arguments; `error` makes it crash with a traceback at that line. A script starting with
 `#!/usr/bin/env python3` runs as `./script.py` once it is `chmod +x`. Rules also apply inside
-`liveJobs` batch jobs, so `sbatch --wrap="python3 script.py"` writes `out` to the log.
+`liveJobs` batch jobs, so `sbatch --wrap="python script.py"` writes `out` to the log.
 
 #### Running processes
 

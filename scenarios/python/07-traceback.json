@@ -49,7 +49,7 @@
     {
       "text": "Run top_designs.py on scores.csv",
       "check": {
-        "ran": "python3",
+        "ran": "python",
         "argHas": "scores.csv"
       }
     },
@@ -64,7 +64,7 @@
     "Read a traceback from the bottom up: the last line is the error, and the line above names the file and line number."
   ],
   "solution": [
-    "python3 top_designs.py scores.csv",
+    "python top_designs.py scores.csv",
     {
       "answer": "8"
     }

@@ -64,13 +64,14 @@ export class Shell {
       OLDPWD: this.prevCwd ?? '',
       SHELL: '/bin/bash',
       PATH: this.cluster.path(),
-      CONDA_DEFAULT_ENV: this.cluster.condaEnv ?? '',
+      CONDA_DEFAULT_ENV: this.cluster.condaEnv ?? this.cluster.baseEnv ?? '',
       ...this.vars,
     };
   }
 
   prompt() {
-    const env = this.cluster.condaEnv ? `(${this.cluster.condaEnv}) ` : '';
+    const active = this.cluster.condaEnv ?? this.cluster.baseEnv;
+    const env = active ? `(${active}) ` : '';
     return { env, user: `${this.user}@${this.host}`, path: this.displayPath(this.cwd) };
   }
 

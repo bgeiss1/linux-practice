@@ -4,6 +4,7 @@ import * as files from './files.js';
 import * as text from './text.js';
 import * as slurm from './slurm.js';
 import * as misc from './misc.js';
+import * as packages from './packages.js';
 import * as archive from './archive.js';
 import * as transfer from './transfer.js';
 import * as procs from './procs.js';
@@ -69,6 +70,9 @@ export const COMMANDS = {
   exit: misc.exit,
   logout: misc.exit,
   which: misc.which,
+  pip: packages.pip,
+  pip3: packages.pip,
+  conda: packages.conda,
   python: misc.python,
   python3: misc.python,
   sudo: misc.sudo,

@@ -8,6 +8,7 @@ import { endInteractive } from './slurm.js';
 import { MODULES, REPO_SCRIPTS, repoScriptNamed, envForCommand, NODE } from '../cluster.js';
 import { HELP, MANUAL } from './help.js';
 import { runUserScript, runSnippet } from './python.js';
+import { pip } from './packages.js';
 
 export function help(ctx) {
   ctx.out(HELP);
@@ -62,10 +63,11 @@ export function exit(ctx) {
 
 export function which(ctx) {
   const { cluster } = ctx.sh;
+  const all = ctx.args.includes('-a');
   let code = 0;
-  for (const name of ctx.args) {
-    const path = locate(name, cluster);
-    if (path) ctx.out(path + '\n');
+  for (const name of ctx.args.filter((a) => a !== '-a')) {
+    const paths = all ? locateAll(name, cluster) : [locate(name, cluster)].filter(Boolean);
+    if (paths.length) for (const p of paths) ctx.out(p + '\n');
     else {
       ctx.err(`which: no ${name} in (${cluster.path()})\n`);
       code = 1;
@@ -74,10 +76,15 @@ export function which(ctx) {
   return code;
 }
 
+// Logging in activates the student's own miniconda base, so python, python3,
+// pip and conda all come from their home directory, ahead of the system
+// python3 that Ubuntu keeps in /usr/bin.
+const CONDA_BIN = ['python', 'python3', 'pip', 'pip3'];
+
 function locate(name, cluster) {
-  if (name === 'conda' || name === 'micromamba') return null;
-  // Ubuntu 24.04 ships python3 only: plain `python` does not exist.
-  if (name === 'python' || name === 'python3') return name === 'python3' ? '/usr/bin/python3' : null;
+  if (name === 'micromamba' || name === 'mamba') return null;
+  if (name === 'conda') return `/home/${cluster.user}/miniconda/condabin/conda`;
+  if (CONDA_BIN.includes(name)) return `/home/${cluster.user}/miniconda/bin/${name}`;
   for (const m of MODULES) {
     if (m.provides.includes(name)) return cluster.modules.includes(m.name) ? `/opt/modules/${m.name}/${m.version}/bin/${name}` : null;
   }
@@ -86,17 +93,26 @@ function locate(name, cluster) {
   return COMMANDS_ON_PATH.has(name) ? `/usr/bin/${name}` : null;
 }
 
+function locateAll(name, cluster) {
+  const first = locate(name, cluster);
+  if (!first) return [];
+  // Ubuntu's own python3 is still on PATH, just behind the conda one.
+  if (name === 'python3') return [first, '/usr/bin/python3', '/bin/python3'];
+  return [first];
+}
+
 const COMMANDS_ON_PATH = new Set(['ls', 'cat', 'grep', 'find', 'sort', 'head', 'tail', 'wc', 'cut', 'uniq', 'diff', 'cp', 'mv', 'rm', 'mkdir', 'rmdir', 'touch', 'chmod', 'less', 'more', 'sbatch', 'squeue', 'scancel', 'sacct', 'sinfo', 'srun', 'seff', 'nvidia-smi', 'bash', 'ssh', 'scp', 'date', 'hostname', 'whoami', 'which', 'man', 'ps', 'top', 'htop', 'kill', 'pkill', 'pgrep']);
 
 export function python(ctx) {
   const { cluster } = ctx.sh;
-  if (ctx.name === 'python') {
-    ctx.err('bash: python: command not found\n');
-    ctx.coach('python', 'On Ubuntu the command is `python3`, not `python`. Nothing on your PATH here provides a `python`.');
-    return 127;
-  }
+  // `python` and `python3` are the same program here: the one in the student's
+  // own miniconda base, which logging in activates.
   if (ctx.args[0] === '--version' || ctx.args[0] === '-V') {
-    ctx.out('Python 3.12.3\n');
+    ctx.out('Python 3.14.10\n');
+    return 0;
+  }
+  if (ctx.args[0] === '-VV') {
+    ctx.out('Python 3.14.10 | packaged by Anaconda, Inc. | (main, Oct 27 2026, 01:15:40) [GCC 14.3.0]\n');
     return 0;
   }
   const arg = ctx.args[0];
@@ -131,39 +147,24 @@ export function python(ctx) {
   return runUserScript(ctx, path, arg, ctx.args.slice(1));
 }
 
-// The system Python has no pip, and python3-venv is not installed, so neither
-// of the usual ways to add a package gets anywhere on this machine.
-const NO_INSTALL = 'Keep the script inside the standard library, or ask whoever runs the machine to install the package.';
-
+// python -m MODULE. pip is the one students reach for, and it is the same pip
+// as the `pip` command, installing into their own base environment.
 function runModule(ctx, mod, rest) {
   if (mod === undefined) { ctx.err('Argument expected for the -m option\n'); return 2; }
-  if (mod === 'pip') {
-    ctx.err('/usr/bin/python3: No module named pip\n');
-    ctx.coach('py-install', `The system Python has no pip, so there is nothing to install packages with. ${NO_INSTALL}`);
-    return 1;
-  }
+  if (mod === 'pip') return pip({ ...ctx, name: 'pip', args: rest });
   if (mod === 'venv') {
     const target = rest.find((a) => !a.startsWith('-'));
     if (!target) {
       ctx.err('usage: venv [-h] [--system-site-packages] ENV_DIR [ENV_DIR ...]\nvenv: error: the following arguments are required: ENV_DIR\n');
       return 2;
     }
-    ctx.err(`The virtual environment was not created successfully because ensurepip is not
-available.  On Debian/Ubuntu systems, you need to install the python3-venv
-package using the following command.
-
-    apt install python3.12-venv
-
-You may need to use sudo with that command.  After installing the python3-venv
-package, recreate your virtual environment.
-
-Failing command: ${ctx.sh.resolve(target)}/bin/python3
-
-`);
-    ctx.coach('py-install', `\`python3 -m venv\` needs the python3-venv package, which is not installed here and needs administrator rights to add. ${NO_INSTALL}`);
-    return 1;
+    const dir = ctx.sh.resolve(target);
+    ctx.sh.vfs.mkdir(dir + '/bin', { parents: true });
+    for (const f of ['python', 'python3', 'pip', 'activate']) ctx.sh.vfs.writeFile(`${dir}/bin/${f}`, '');
+    ctx.coach('venv', 'That worked, but you rarely need it here. Your own `base` environment is writable, so `pip install NAME` puts a package where your scripts already look for it. A venv is for keeping one project\'s packages apart from the rest.');
+    return 0;
   }
-  ctx.out(`(practice site: \`python3 -m ${mod}\` is not simulated. Only -m pip and -m venv are.)\n`, 'dim');
+  ctx.out(`(practice site: \`python -m ${mod}\` is not simulated. Only -m pip and -m venv are.)\n`, 'dim');
   return 0;
 }
 
@@ -280,16 +281,11 @@ export function script(ctx, name) {
     // #!/usr/bin/env python3 at the top: the system hands the file to that Python.
     if (!(node.mode & 0o100)) {
       ctx.err(`bash: ${name}: Permission denied\n`);
-      ctx.coach('noexec', `The file isn't marked as runnable. Either run \`python3 ${name}\`, or make it executable with \`chmod +x ${name}\` first.`);
+      ctx.coach('noexec', `The file isn't marked as runnable. Either run \`python ${name}\`, or make it executable with \`chmod +x ${name}\` first.`);
       return 126;
     }
-    const py = shebang[1];
-    if (py === 'python') {
-      ctx.err("/usr/bin/env: 'python': No such file or directory\n");
-      ctx.coach('python-env', 'The first line asks for `python`, which does not exist on bgeissgpu-01. Change it to `#!/usr/bin/env python3`.');
-      return 127;
-    }
-    return python({ ...ctx, name: py, args: [name, ...ctx.args] });
+    // #!/usr/bin/env python and python3 both reach the same conda Python.
+    return python({ ...ctx, name: shebang[1], args: [name, ...ctx.args] });
   }
   return runScript(ctx, name, ctx.args, true);
 }

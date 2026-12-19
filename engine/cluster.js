@@ -41,8 +41,9 @@ export const MODULES = [
   { name: 'rosetta', version: '1.0.0', provides: ['relax.linuxgccrelease', 'rosetta_scripts.linuxgccrelease'] },
 ];
 
-// bgeissgpu-01 has no conda and no micromamba for students: every tool comes
-// from an Lmod module. These stay as empty stubs so the shell keeps compiling.
+// Student accounts get their own miniconda, already active at login, but no
+// shared tool environments: every design tool comes from an Lmod module.
+// These stay as empty stubs so the shell keeps compiling.
 export const CONDA_ENVS = {};
 
 export const REPO_SCRIPTS = Object.fromEntries(
@@ -55,7 +56,7 @@ export const envForCommand = (name) => Object.keys(CONDA_ENVS).find((env) => CON
 const MINUTE = 60_000;
 
 export class Cluster {
-  constructor({ user = 'student', now = Date.now(), modules = [], conda = null, jobs = [], gpusBusy = 2, jobRules = [], liveJobs = false, processes = [], pythonRules = [] } = {}) {
+  constructor({ user = 'student', now = Date.now(), modules = [], conda = null, jobs = [], gpusBusy = 2, jobRules = [], liveJobs = false, processes = [], pythonRules = [], installed = [] } = {}) {
     // Output and errors for students' own Python scripts (see commands/python.js).
     this.pythonRules = pythonRules;
     // jobRules let a scenario decide how a submitted script behaves, e.g.
@@ -69,6 +70,11 @@ export class Cluster {
     this.step = 0;
     this.modules = [...modules];
     this.condaEnv = conda;
+    // Logging in activates each student's own miniconda base, so the prompt
+    // shows (base) and python, python3 and pip all come from their home
+    // directory. Packages they install with pip or conda land here.
+    this.baseEnv = 'base';
+    this.pipInstalled = new Set(installed);
     this.nextJobId = 48213;
     this.jobs = [];
     this.background = [];
@@ -151,7 +157,7 @@ export class Cluster {
   }
 
   path() {
-    const bins = ['/usr/local/bin', '/usr/bin', '/bin'];
+    const bins = [`/home/${this.user}/miniconda/bin`, `/home/${this.user}/miniconda/condabin`, '/usr/local/bin', '/usr/bin', '/bin'];
     for (const m of this.modules) bins.unshift(`/opt/modules/${m}/${this.findModule(m)?.version}/bin`);
     if (this.condaEnv) bins.unshift(`/opt/conda/envs/${this.condaEnv}/bin`);
     return bins.join(':');
@@ -163,8 +169,7 @@ export class Cluster {
   }
 
   missingCommandTip(cmd) {
-    if (cmd === 'pip' || cmd === 'pip3') return 'There is no pip on your PATH here, and the system Python has none either. Keep a script inside the standard library, or ask for the package to be installed.';
-    if (cmd === 'conda' || cmd === 'micromamba' || cmd === 'mamba') return 'There is no conda on your PATH on bgeissgpu-01. Every tool comes from an Lmod module: run `module avail` to see them, then `module load NAME`.';
+    if (cmd === 'micromamba' || cmd === 'mamba') return 'Your account has conda, not micromamba. The design tools themselves come from Lmod modules: run `module avail`, then `module load NAME`.';
     const mod = MODULES.find((m) => m.provides.includes(cmd));
     if (mod) return `\`${cmd}\` comes from a module. Try \`module avail\`, then \`module load ${mod.name}\`.`;
     const script = repoScriptNamed(cmd);

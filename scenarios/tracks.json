@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "term": "Spring 2027",
   "tracks": [
     {
@@ -170,9 +170,10 @@
     {
       "id": "python",
       "title": "Run Python scripts",
-      "blurb": "Run Python scripts with arguments, read tracebacks, save output, and run scripts as programs and Slurm jobs.",
+      "blurb": "Run Python scripts with arguments, install what they import, read tracebacks, save output, and run scripts as programs and Slurm jobs.",
       "commands": [
-        "python3",
+        "python",
+        "pip install",
         "chmod +x",
         "./script.py",
         ">",
