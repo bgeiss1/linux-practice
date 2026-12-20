@@ -5,10 +5,10 @@
       "id": "batch",
       "title": "Batch jobs and sbatch",
       "before": "slurm-01-submit",
-      "summary": "Write the job down once, hand it to Slurm, and walk away.",
+      "summary": "How to automate Slurm jobs.",
       "blocks": [
         {
-          "text": "An interactive session (srun --pty bash) is good for trying things. Real work, like designing 1,000 sequences or folding 50 structures, takes hours, and you don't want to sit and watch. Instead you write a job script and submit it as a batch job: Slurm queues it, runs it when resources are free, writes everything it prints to a log file, and frees the GPU when it finishes. You can log out in the meantime."
+          "text": "An interactive session (srun --pty bash) is good for trying things out, but real work (like designing 1,000 sequences or folding 50 structures) takes hours and multiple repeated commands. Slurm lets you write a job script and submit it to run commands in a batch. Slurm queues the job(s), runs them when resources are free, writes everything your job prints to a log file and frees up the GPU when your job is done. Since this is happening automatically, your job runs even if you close your terminal, making it really handy for long or complicated projects."
         },
         {
           "example": {
@@ -22,7 +22,7 @@
             "name": "sbatch",
             "stands": "Slurm batch",
             "syntax": "sbatch SCRIPT",
-            "what": "Submits the script as a batch job and prints its job ID: `Submitted batch job 48213`. The job runs later, on its own."
+            "what": "`sbatch` submits your script as a batch job and prints a new job ID for each job. For example, once you run `sbatch` on a script you'll get an output like `Submitted batch job 48213`. Once you see this output your job is running and you can go get a sandwich."
           }
         },
         {
@@ -30,7 +30,7 @@
             "name": "squeue",
             "stands": "Slurm queue",
             "syntax": "squeue --me",
-            "what": "Shows your jobs that are waiting or running. The ST (state) column says PD (pending, waiting for resources) or R (running). A finished job drops off the list."
+            "what": "`squeue` shows what jobs are waiting or running, and `squeue --me` shows your jobs specifically. The ST (state) column tells you what the status of each job is.  PD (pending, waiting for resources) or R (running) are common, although there are a few other status labels you may see."
           }
         },
         {
@@ -82,7 +82,7 @@
           }
         },
         {
-          "text": "Everything the job prints goes to `slurm-JOBID.out` in the folder you submitted from (the `--output` line sets the name; `%j` becomes the job ID). When the job leaves the queue, read the log with `cat` or `tail`."
+          "text": "Everything the job prints goes to `slurm-JOBID.out` in the folder you submitted from (the `--output` line in the script sets the name; `%j` becomes the job ID). When the job finishes and leaves the queue, read the log with `cat` or `tail`."
         },
         {
           "try": {
@@ -169,12 +169,12 @@
     },
     {
       "id": "requests",
-      "title": "Reading a job's requests",
+      "title": "What are all these \"#sbatch --\" options for?",
       "before": "slurm-03-read-request",
-      "summary": "What each #SBATCH line asks for.",
+      "summary": "Learning what each #SBATCH line is for",
       "blocks": [
         {
-          "text": "The `#SBATCH` lines take the same options as srun. Each asks for something; leave one out and you get the default."
+          "text": "The `#SBATCH` lines take the same options as srun. Each asks for something, but if you leave one out you'll get the default value. "
         },
         {
           "flags": [
@@ -255,7 +255,7 @@
           }
         },
         {
-          "tip": "Options given to sbatch on the command line override the script: `sbatch --time=03:00:00 run_mpnn.sh` asks for 3 hours whatever the script says."
+          "tip": "Options given to sbatch on the command line override the script, so `sbatch --time=03:00:00 run_mpnn.sh` asks for 3 hours whatever time constraints the script says."
         },
         {
           "quiz": {
