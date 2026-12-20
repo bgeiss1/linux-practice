@@ -283,7 +283,7 @@
             "name": "scancel",
             "stands": "Slurm cancel",
             "syntax": "scancel JOBID   |   scancel -n NAME",
-            "what": "Stops a job, waiting or running. Use it when you submitted the wrong thing, so it doesn't hold a GPU for nothing."
+            "what": "`scancel` stops a job that's waiting or running. Use it when you submitted the wrong thing or want to restart a job so it doesn't hold a GPU for nothing."
           }
         },
         {
@@ -346,7 +346,7 @@
             "name": "sacct",
             "stands": "Slurm accounting",
             "syntax": "sacct [-j JOBID]",
-            "what": "Lists your recent jobs, including finished ones, with their final State: COMPLETED, FAILED, TIMEOUT, OUT_OF_MEMORY or CANCELLED. squeue forgets a job once it ends; sacct remembers."
+            "what": "`sacct` lists your recent jobs (including finished ones) and reports their final State, such as COMPLETED, FAILED, TIMEOUT, OUT_OF_MEMORY or CANCELLED. squeue forgets a job once it ends, whereas sacct remembers all your jobs."
           }
         },
         {
@@ -354,7 +354,7 @@
             "name": "seff",
             "stands": "Slurm efficiency",
             "syntax": "seff JOBID",
-            "what": "For a finished job: how much of the requested memory and time it actually used. Use it to size the next request."
+            "what": "`seff` tells you how much of the requested memory and time a finished job actually used. You can use this information to determine the best parameters for your next request."
           }
         },
         {
@@ -374,19 +374,19 @@
     },
     {
       "id": "processes",
-      "title": "Running programs: htop, ps and kill",
+      "title": "Using htop, ps and kill to see what's running and kill programs",
       "before": "slurm-04a-runaway",
       "summary": "See what is running on the server, and stop a program that isn't a Slurm job.",
       "blocks": [
         {
-          "text": "Every program running on bgeissgpu-01 is a process: your login shell, a Python script, each program inside a Slurm job. The system gives every process a number, its PID (process ID). Slurm jobs have a different number, the JOBID.\n\nTwo numbers, two tools. A Slurm job is stopped with `scancel JOBID`, which stops everything in the job and gives its GPUs and memory back. A program you ran yourself, straight from the command line (for example `python3 score.py &`, or something you left running and forgot), is not a Slurm job. squeue doesn't list it and scancel can't touch it. You find it with `htop` or `ps` and stop it with `kill PID`."
+          "text": "Every program running on bgeissgpu-01 is a process, including your login shell, a Python script and each program inside a Slurm job. The system gives every process a number, its PID (process ID) that you can use to examine or kill it with. Slurm jobs have a different number, the JOBID.\n\nA Slurm job is stopped with `scancel JOBID`, which stops everything in the job and gives its GPUs and memory back. A program you ran yourself, straight from the command line (for example `python3 score.py &`, or something you left running and forgot) is not a Slurm job and needs to be handled differently since squeue won't list it and scancel can't stop it. You can find non-Slurm processes with `htop` or `ps` commands and stop non-Slurm processes with the `kill PID` command."
         },
         {
           "command": {
             "name": "htop",
             "stands": "an improved top",
             "syntax": "htop   |   htop -u USER",
-            "what": "A live table of processes, busiest first, under bars for CPU and memory. The columns that matter: PID, USER (whose process it is), CPU%, MEM%, and Command. It redraws every couple of seconds until you press q. Arrow keys pick a row, and F9 (or k) sends the highlighted process a kill signal. `top` is the older version and is on every Linux machine."
+            "what": "`htop` is a live table of running processes, busiest first, under bars for CPU and memory. The columns that you'll want to look at include PID, USER (whose process it is), CPU%, MEM%, and Command. `htop` redraws every couple of seconds until you press q. Arrow keys pick a row, and F9 (or k) sends the highlighted process a kill signal. `top` is the older version and is on every Linux machine. If you want to just see your running processes, use `htop -u USER`."
           }
         },
         {
@@ -394,7 +394,7 @@
             "name": "ps",
             "stands": "process status",
             "syntax": "ps   |   ps ux   |   ps aux | grep python",
-            "what": "Prints the process list once. Plain `ps` shows only what you started from this terminal. `ps ux` shows all of your processes, and `ps aux` shows everyone's, which is handy with `grep`."
+            "what": "`ps` prints the process list once. Plain `ps` shows only what you started from this terminal, not other terminals. `ps ux` shows all of your processes, and `ps aux` shows everyone's, which is handy with `grep`."
           }
         },
         {
@@ -487,7 +487,7 @@
           }
         },
         {
-          "warn": "You can only kill your own processes; anyone else's gives \"Operation not permitted\". Check the USER column before you kill. And if a program belongs to a Slurm job, use scancel, not kill: killing the job's processes just makes the job fail."
+          "warn": "You can only kill your own processes; anyone else's gives \"Operation not permitted\". Check the USER column before you kill. And if a program belongs to a Slurm job, use scancel, not kill. Killing the job's processes just makes the job fail."
         },
         {
           "tip": "`pgrep -a python` lists your Python processes with their PIDs, and `pkill -f score.py` kills by name. Run the pgrep version first so you know exactly what pkill will hit."
@@ -524,10 +524,10 @@
       "id": "failures",
       "title": "Why jobs fail",
       "before": "slurm-05-no-gpu",
-      "summary": "The three classic failures, how to recognize them, and the fix.",
+      "summary": "We'll look  atthree classic failures, how to recognize them and how to fix 'em.",
       "blocks": [
         {
-          "text": "When a job ends badly, check `sacct` for the State and `tail` the log for the last message. Most failures are one of three, and each comes from a request that was too small."
+          "text": "When a slurm job ends badly, check `sacct` for the State and `tail` the log for the last message. Most failures are one of three types that usually come from resource requests that were too small."
         },
         {
           "flags": [
@@ -538,12 +538,12 @@
             ],
             [
               "TIMEOUT",
-              "State TIMEOUT; log stops mid-run, 'DUE TO TIME LIMIT'",
+              "State shows TIMEOUT; log stops mid-run, 'DUE TO TIME LIMIT'",
               "Raise --time (check how far it got first)"
             ],
             [
               "OUT_OF_MEMORY",
-              "State OUT_OF_MEMORY; log ends with 'oom-kill' or 'Killed'",
+              "State shows OUT_OF_MEMORY; log ends with 'oom-kill' or 'Killed'",
               "Raise --mem; seff shows what it used"
             ]
           ]
@@ -612,12 +612,12 @@
     },
     {
       "id": "wrap",
-      "title": "Quick jobs with --wrap",
+      "title": "Running quick jobs with --wrap",
       "before": "slurm-06-wrap",
-      "summary": "Submit one command as a batch job without writing a script.",
+      "summary": "sbatch --wrap let's you submit one command as a batch job without writing a script.",
       "blocks": [
         {
-          "text": "For a single command, writing a script is overkill. `sbatch --wrap=\"COMMAND\"` wraps the command in a script for you. Add any other options as usual."
+          "text": "For a single command, writing a script is overkill. Running `sbatch --wrap=\"COMMAND\"` wraps the command in a script for you. Add any other options as usual."
         },
         {
           "example": {
@@ -679,7 +679,7 @@
     },
     {
       "id": "arrays",
-      "title": "Many inputs: arrays and dependencies",
+      "title": "Arrays and dependencies",
       "before": "slurm-09-array",
       "summary": "One script for many targets, and jobs that wait for other jobs.",
       "blocks": [
