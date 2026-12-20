@@ -4,7 +4,7 @@
   "order": 4,
   "tier": 2,
   "title": "Keep what it prints",
-  "story": "`summarize.py` prints a short summary of scores.csv. You want to keep that summary: save what it prints to a file called summary.txt, without changing the script.",
+  "story": "`summarize.py` prints a short summary of scores.csv. You want to keep that summary, so save what it prints to a file called summary.txt, without changing the script.",
   "vars": {
     "project": [
       "binder_design",
