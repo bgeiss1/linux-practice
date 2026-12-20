@@ -130,16 +130,16 @@
       "id": "which-python",
       "title": "Which Python? Packages and imports",
       "before": "python-03-which-python",
-      "summary": "Why imports fail on the server, and what to do about it.",
+      "summary": "Why imports fail on the server and what to do about it.",
       "blocks": [
         {
-          "text": "A script's `import` lines name the packages it needs: `import pandas`, `from Bio import SeqIO`. A script only runs if the Python running it has everything it imports.\n\nbgeissgpu-01 has one Python, `/usr/bin/python3`, and it carries Python's standard library and nothing else: csv, json, os, sys, math and friends. It has no numpy, no pandas, no Biopython. Loading a module does not change this, because the design-tool modules bring their own private Pythons for their own commands, not for yours. So an `import` of anything outside the standard library fails, and the fix is either a version of the script that stays inside the standard library, or a virtual environment of your own that you install the packages into."
+          "text": "A script's `import` lines name the packages it needs, and look like `import pandas` or `from Bio import SeqIO`. A script only runs if the Python running it has all the packages it needs available, and if not will fail.\n\nPython on bgeissgpu-01 has the standard library such as csv, json, os, sys, and math, but does not have packages we'll use such as numpy, pandas or Biopython. Loading a module does not change this, because the design-tool modules bring their own private Pythons for their own commands, not for yours. So an `import` of anything outside the standard library fails, and the fix is either a version of the script that stays inside the standard library, or a virtual environment of your own that you install the packages into."
         },
         {
           "example": {
             "cmd": "python3 gc_content.py genes.fasta",
             "out": "Traceback (most recent call last):\n  File \"gc_content.py\", line 3, in <module>\n    from Bio import SeqIO\nModuleNotFoundError: No module named 'Bio'",
-            "note": "Nothing is wrong with the script. This Python just doesn't have Biopython, and no `module load` will add it."
+            "note": "Nothing is wrong with the script, this Python just doesn't have Biopython and no `module load` will add it."
           }
         },
         {
@@ -224,15 +224,15 @@
     },
     {
       "id": "scripts-programs",
-      "title": "Scripts as programs: ./, > and jobs",
+      "title": "Using ./, > on python outputs and running scripts in Slurm jobs",
       "before": "python-04-save-output",
-      "summary": "Save output, run a script by its name, and run it as a Slurm job.",
+      "summary": "You can use linux commands on python scripts",
       "blocks": [
         {
-          "text": "Everything you learned about commands works for scripts too. `python3 summarize.py scores.csv > summary.txt` saves what the script prints to a file instead of the screen (`>>` adds to the end). `python3 loop.py &` runs it in the background so you get your prompt back."
+          "text": "Everything you learned about commands works for scripts too. `python3 summarize.py scores.csv > summary.txt` saves what the script prints to a file instead of the screen (`>>` adds to the end). `python3 loop.py &` runs the script in the background so you get your prompt back so you can run multiple scripts concurrently."
         },
         {
-          "text": "A script whose first line is `#!/usr/bin/env python3` (the \"shebang\") can run like any program, once it is marked executable: `chmod +x filter_plddt.py`, then `./filter_plddt.py scores.csv 80`. The `./` means \"the file in this folder\"."
+          "text": "A script whose first line is `#!/usr/bin/env python3` (the \"shebang\") can run like any program and can be made executable with `chmod +x`. For example, `chmod +x filter_plddt.py` allows you to run the script as `./filter_plddt.py scores.csv 80`. The `./` means \"the file in this folder\"."
         },
         {
           "example": {
@@ -242,7 +242,7 @@
           }
         },
         {
-          "text": "For anything long, run Python in a batch job like any other command:\n\n`sbatch --wrap=\"python3 analyze.py scores.csv\"`\n\nor put the python3 line in a job script. The job starts in the folder you submitted from, and what the script prints goes to `slurm-JOBID.out`."
+          "text": "For anything long, you can run Python in a Slurm batch job like any other command:\n\n`sbatch --wrap=\"python3 analyze.py scores.csv\"`\n\nor put the python3 line in a job script. The job starts in the folder you submitted from and the script output goes to `slurm-JOBID.out`."
         },
         {
           "quiz": {
