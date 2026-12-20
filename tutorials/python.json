@@ -242,7 +242,7 @@
           }
         },
         {
-          "text": "For anything long, you can run Python in a Slurm batch job like any other command:\n\n`sbatch --wrap=\"python3 analyze.py scores.csv\"`\n\nor put the python3 line in a job script. The job starts in the folder you submitted from and the script output goes to `slurm-JOBID.out`."
+          "text": "For anything long, you can run Python in a Slurm batch job like any other command:\n\n`sbatch --wrap=\"python3 analyze.py scores.csv\"`\n\n`sbatch --wrap=[command]` tells linux to run the command through Slurm without using a separate script. This is useful for very simple Slurm jobs or quick tests, but harder with more complicated jobs.\n\nThe job starts in the folder you submitted from and the script output goes to `slurm-JOBID.out`. The .out file won't appear until your job is done.  "
         },
         {
           "quiz": {
