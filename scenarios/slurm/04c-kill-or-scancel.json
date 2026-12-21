@@ -4,7 +4,7 @@
   "order": 7,
   "tier": 3,
   "title": "Process or Slurm job?",
-  "story": "Before the weekend, clean up two things of yours. Your Slurm job {{job}} is still running and holding a GPU. And `plot_scores.py`, which you ran straight from the command line, is still going. Each one needs a different command. mlee is running a plot_scores.py too, so leave theirs alone.",
+  "story": "Being a good server citizen, you want to kill off your zombie processes before leaving for the weekend. Your Slurm job {{job}} is still running and holding a GPU. And `plot_scores.py`, which you ran from the command line, is still chugging along in a loop. Stop each process without interfering with other users work. ",
   "vars": {
     "project": [
       "binder_design",

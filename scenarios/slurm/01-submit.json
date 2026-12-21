@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Submit your first job",
-  "story": "run_mpnn.sh is a job script: the #SBATCH lines at the top ask for a GPU, and the rest runs ProteinMPNN. Hand it to Slurm, then look at the queue.",
+  "story": "run_mpnn.sh is a job script that can be executed in Slurm with the command `sbatch run_mpnn.sh`. the #SBATCH lines at the top of the script ask for a GPU, and the rest runs ProteinMPNN. Start the script with Slurm, then look at the queue to see if it's running.",
   "lesson": {
     "title": "Reading a job script's #SBATCH lines",
     "lines": true,

@@ -4,7 +4,7 @@
   "order": 11,
   "tier": 3,
   "title": "Killed for memory",
-  "story": "relax_all.sh keeps dying a few minutes in. Submit it, work out what went wrong, fix it, and get a run that completes.",
+  "story": "Your script relax_all.sh keeps dying a few minutes into its run. Submit the script, work out what went wrong, fix it, and get a run that completes. ",
   "lesson": {
     "title": "How --mem works",
     "parts": [

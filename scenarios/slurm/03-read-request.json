@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "What does it ask for?",
-  "story": "Before you submit someone else's script, check what it asks Slurm for. How many GPUs does {{script}} request?",
+  "story": "Before you submit someone else's script, always read it to make sure you know how it works and what resources are needed. How many GPUs does {{script}} request?",
   "lesson": {
     "title": "How --gres counts GPUs",
     "parts": [

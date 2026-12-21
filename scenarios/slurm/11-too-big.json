@@ -4,7 +4,7 @@
   "order": 14,
   "tier": 4,
   "title": "A job that can never start",
-  "story": "You tried to submit {{jname}}.sh an hour ago and nothing is running. bgeissgpu-01 is a single node: 64 cores, 188 GB of memory and 8 GPUs, and Slurm refuses at submit time anything the node could never satisfy. Find what {{jname}}.sh asks for that does not exist, fix it, and get the job to run.",
+  "story": "You tried to submit {{jname}}.sh an hour ago and nothing is running. bgeissgpu-01 has 64 cores, 188 GB of memory and 8 GPUs, and Slurm refuses at submit time anything the system could never satisfy. Find what {{jname}}.sh asks for, fix the problem and get the {{jname}}.sh job to run.",
   "lesson": {
     "title": "Asking for more than the node has",
     "parts": [

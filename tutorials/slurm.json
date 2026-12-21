@@ -30,7 +30,7 @@
             "name": "squeue",
             "stands": "Slurm queue",
             "syntax": "squeue --me",
-            "what": "`squeue` shows what jobs are waiting or running, and `squeue --me` shows your jobs specifically. The ST (state) column tells you what the status of each job is.  PD (pending, waiting for resources) or R (running) are common, although there are a few other status labels you may see."
+            "what": "`squeue` shows what jobs are waiting or running, and `squeue --me` shows your jobs specifically. The ST (state) column tells you what the status of each job is.  PD (pending, waiting for resources) or R (running) are common, although there are a few other status labels you may see. \n\n\n(Hint: There is no real time on this practice server, so running `squeue` repeatedly will allow you to quickly complete `sbatch` runs.) "
           }
         },
         {

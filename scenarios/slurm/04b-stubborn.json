@@ -3,8 +3,8 @@
   "track": "slurm",
   "order": 6,
   "tier": 2,
-  "title": "It won't stop",
-  "story": "You tested `train_loop.py` outside Slurm and left it running. It catches the polite stop signal that plain `kill` sends, prints nothing, and carries on. Find it and make sure it is really gone. (Plain `ps` won't list it, because you started it from a terminal you have since closed.)",
+  "title": "It won't stop!",
+  "story": "You tested `train_loop.py` outside Slurm and left it running. Plain `kill` doesn't seem to be able to stop it. Find the offending process and make sure it is really gone. (hint: Plain `ps` won't list it, because you started it from a terminal you have since closed.)",
   "vars": {
     "project": [
       "binder_design",

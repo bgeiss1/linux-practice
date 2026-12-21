@@ -4,7 +4,7 @@
   "order": 5,
   "tier": 1,
   "title": "Something is hogging the CPU",
-  "story": "bgeissgpu-01 feels slow today. Yesterday you started `python3 score_designs.py` straight from the command line (not through Slurm), closed your laptop, and it never finished: it is stuck in a loop, burning a whole CPU core. Find it with `htop` and stop it with `kill`. Leave everyone else's work alone.",
+  "story": "bgeissgpu-01 feels slow today. Yesterday you started `python3 score_designs.py` straight from the command line (not through Slurm), closed your laptop, and it seems to be stuck in a loop that won't finish. Find the file with `htop` and stop it with `kill`. Leave everyone else's work alone.",
   "vars": {
     "project": [
       "binder_design",
@@ -53,13 +53,13 @@
       }
     },
     {
-      "text": "Type the PID of your score_designs.py in the answer box",
+      "text": "Type the PID of your `score_designs.py in the answer box",
       "check": {
         "answer": "{{pid}}"
       }
     },
     {
-      "text": "Stop it with kill",
+      "text": "Stop score_designs.py with `kill`",
       "check": {
         "processGone": "score_designs.py"
       }
