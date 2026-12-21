@@ -108,7 +108,10 @@ scp target.pdb student@bgeissgpu-01:~/project/inputs/      upload
 Finished jobs leave the queue; use sacct to see them.`),
   scancel: page('scancel - cancel jobs', 'scancel ID | -n NAME | -u USER', 'You can only cancel your own jobs.'),
   sacct: page('sacct - finished and running jobs', 'sacct [-j ID] [--format=JobID,State,Elapsed,MaxRSS,ReqMem]', 'Shows State and ExitCode for your jobs. --format picks the columns.'),
-  sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', 'bgeissgpu-01 has one partition, compute, with no time limit. -o "%P %m %c" also shows memory and cores.'),
+  sinfo: page('sinfo - partitions and nodes', 'sinfo [-o "%P %G"]', `bgeissgpu-01 has one partition, compute, with no time limit. -o picks
+the columns, e.g. -o "%P %G" for the GPU column. Not every column is
+filled in on this server, so check the node's size in the server's own
+documentation rather than here.`),
   srun: page('srun - run inside a Slurm allocation', 'srun [OPTIONS] COMMAND', `srun --gres=gpu:1 --pty bash   interactive shell with one GPU
 exit                            leave and give the GPU back`),
   python: page('python - run a Python script', 'python SCRIPT.py [ARGUMENTS...]   python -c "CODE"   python --version', `Logging in activates your own conda environment, base, so python and

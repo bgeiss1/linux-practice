@@ -4,7 +4,7 @@
   "order": 15,
   "tier": 4,
   "title": "Write the whole job",
-  "story": "Write fold.sh from scratch. It should predict {{seq}}.fasta with Boltz-2 (module boltz-2, command `boltz predict {{seq}}.fasta --out_dir results --use_msa_server`). Boltz-2 needs 1 GPU, at least 32 GB of memory and about an hour. Submit it, and when it is done read the confidence file it wrote.",
+  "story": "Write fold.sh from scratch. It should predict {{seq}}.fasta with Boltz-2 (module boltz-2, command `boltz predict {{seq}}.fasta --out_dir results --use_msa_server`). Boltz-2 needs 1 GPU, at least 32 GB of memory and about an hour. Submit it, and when it is done read the job's log and report the confidence score it printed.",
   "machines": {
     "cluster": {
       "cwd": "~/{{project}}",
@@ -45,15 +45,15 @@
       }
     },
     {
-      "text": "Read the confidence file",
+      "text": "Read the job's log and type the confidence score it reports",
       "check": {
-        "ran": "cat",
-        "lineHas": "confidence_{{seq}}_model_0.json"
+        "answer": "0.83"
       }
     }
   ],
   "hints": [
-    "Start from `#!/bin/bash`, then #SBATCH lines for --gres, --mem and --time, then the module load and the command."
+    "Start from `#!/bin/bash`, then #SBATCH lines for --gres, --mem and --time, then the module load and the command.",
+    "With no `--output` line the log is `slurm-JOBID.out` in the folder you submitted from. `cat slurm-*.out` reads it, and the score is on the `Best sample` line."
   ],
   "solution": [
     {
@@ -66,7 +66,10 @@
     "squeue --me",
     "squeue --me",
     "squeue --me",
-    "cat results/boltz_results_{{seq}}/predictions/{{seq}}/confidence_{{seq}}_model_0.json"
+    "cat slurm-*.out",
+    {
+      "answer": "0.83"
+    }
   ],
   "vars": {
     "project": [

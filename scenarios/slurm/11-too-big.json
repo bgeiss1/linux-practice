@@ -9,16 +9,20 @@
     "title": "Asking for more than the node has",
     "parts": [
       {
-        "code": "sinfo -o \"%P %m %c\"",
-        "note": "Ask sinfo for the memory and core columns. bgeissgpu-01 reports 193106 MB and 64 CPUs. Slurm keeps 16 GB of that for the system, so a job can ask for at most 174 GB."
+        "code": "sbatch {{jname}}.sh",
+        "note": "Answers `Requested node configuration is not available`. Slurm checked the request before queueing it, so there is nothing in `squeue` to look at."
+      },
+      {
+        "code": "cat {{jname}}.sh",
+        "note": "Read what the script asks for. The #SBATCH lines are the request, and one of them is the problem."
       },
       {
         "code": "#SBATCH --mem=256G",
-        "note": "This job asks for 256 GB..."
+        "note": "This job asks for 256 GB, and bgeissgpu-01 has 188 GB in total."
       },
       {
         "code": "#SBATCH --mem=64G",
-        "note": "...which no node here could ever give it. Ask for what fits."
+        "note": "Ask for what fits. Slurm keeps some memory for the system, so a job can have at most 174 GB."
       }
     ],
     "why": "Slurm checks a request against the partition's nodes at submit time. If no node could ever satisfy it, `sbatch` refuses the job outright rather than queueing it.",
@@ -66,9 +70,30 @@
       }
     },
     {
-      "text": "Find out what the node actually has",
+      "text": "Find what the script asks for",
       "check": {
-        "ran": "sinfo"
+        "any": [
+          {
+            "ran": "cat",
+            "argHas": "{{jname}}.sh"
+          },
+          {
+            "ran": "grep",
+            "argHas": "{{jname}}.sh"
+          },
+          {
+            "ran": "less",
+            "argHas": "{{jname}}.sh"
+          },
+          {
+            "ran": "head",
+            "argHas": "{{jname}}.sh"
+          },
+          {
+            "ran": "nano",
+            "argHas": "{{jname}}.sh"
+          }
+        ]
       }
     },
     {
@@ -92,11 +117,10 @@
     }
   ],
   "hints": [
-    "`sinfo -o \"%P %m %c\"` adds the memory and core columns. `man sinfo` shows the format."
+    "`cat {{jname}}.sh` shows its #SBATCH lines. Compare each one with what the story says the node has."
   ],
   "solution": [
     "sbatch {{jname}}.sh",
-    "sinfo -o \"%P %m %c\"",
     "cat {{jname}}.sh",
     {
       "nano": "{{jname}}.sh",
