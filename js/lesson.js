@@ -31,7 +31,7 @@ function blockHTML(block, bi) {
       </table></div>`;
     case 'example':
       return `<figure class="lz-example">
-        <pre class="bd-cmd">${v.cmd ? `<span class="lz-prompt">$</span> ${esc(v.cmd)}${v.out ? '\n' : ''}` : ''}${v.out ? `<span class="lz-out">${esc(v.out)}</span>` : ''}</pre>
+        <pre class="bd-cmd">${v.cmd ? `<span class="lz-cmdline"><span class="lz-prompt">$</span> ${esc(v.cmd)}</span>${v.out ? '\n' : ''}` : ''}${v.out ? `<span class="lz-out">${esc(v.out)}</span>` : ''}</pre>
         ${v.note ? `<figcaption>${fmt(v.note)}</figcaption>` : ''}
       </figure>`;
     case 'try': {

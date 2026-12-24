@@ -72,7 +72,7 @@
   "solution": [
     "tar -czf {{run}}.tar.gz {{run}}",
     {
-      "laptop": "scp student@bgeissgpu-01:~/{{project}}/runs/{{run}}.tar.gz ~/Downloads/"
+      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/runs/{{run}}.tar.gz ~/Downloads/"
     }
   ]
 }

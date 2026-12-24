@@ -73,7 +73,7 @@
     "squeue --me",
     "squeue --me",
     {
-      "laptop": "scp -r student@bgeissgpu-01:~/{{project}}/results ~/Desktop/"
+      "laptop": "scp -r student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/results ~/Desktop/"
     }
   ]
 }

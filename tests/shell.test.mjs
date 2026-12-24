@@ -270,6 +270,9 @@ test('scp copies between the laptop and bgeissgpu-01', () => {
   assert.ok(laptop.vfs.get('/Users/student/Downloads/proj/inputs/b.pdb'));
   laptop.run('scp ~/Downloads/a.pdb bgeissgpu-01:copy.pdb');
   assert.ok(server.vfs.get('/home/student/copy.pdb'));
+  // the address the lessons teach
+  laptop.run('scp student@bgeissgpu-01.cvmbs.colostate.edu:~/proj/inputs/b.pdb ~/Downloads/full.pdb');
+  assert.ok(laptop.vfs.get('/Users/student/Downloads/full.pdb'));
   assert.match(errors(laptop.run('scp bob@bgeissgpu-01:x .')), /Permission denied/);
   assert.match(errors(server.run('scp a.pdb laptop:')), /Connection refused/);
   assert.match(errors(laptop.run('sbatch run.sh')), /command not found/);

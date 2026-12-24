@@ -22,7 +22,8 @@ export const HELP = `Commands on this practice server (try "man NAME" for detail
                     rfd4-generate inputs=X.yaml out_dir=DIR       (module load rfd4)
                     gmx pdb2gmx | editconf | solvate | grompp | genion | mdrun | energy
                     relax.linuxgccrelease   rosetta_scripts.linuxgccrelease   (module load rosetta)
-  Your laptop       scp [-r] student@bgeissgpu-01:PATH LOCAL   scp LOCAL student@bgeissgpu-01:PATH
+  Your laptop       scp [-r] student@bgeissgpu-01.cvmbs.colostate.edu:PATH LOCAL
+                    scp [-r] LOCAL student@bgeissgpu-01.cvmbs.colostate.edu:PATH
   Also              clear   history
 
 Tab completes names. Up and down arrows bring back earlier commands.
@@ -92,9 +93,9 @@ f   the archive file name; must come last, right before the name
   nano: page('nano - edit a text file', 'nano FILE', `Opens FILE (or a new, empty one) in the editor.
 Ctrl+O   save ("write out")
 Ctrl+X   exit (asks to save if you changed something)`),
-  scp: page('scp - copy files between computers', 'scp [-r] SOURCE... DESTINATION', `Run it on your laptop. A path on bgeissgpu-01 looks like student@bgeissgpu-01:~/project/file.pdb
-scp student@bgeissgpu-01:~/results.tar.gz ~/Downloads/   download
-scp target.pdb student@bgeissgpu-01:~/project/inputs/      upload
+  scp: page('scp - copy files between computers', 'scp [-r] SOURCE... DESTINATION', `Run it on your laptop. A path on bgeissgpu-01 looks like student@bgeissgpu-01.cvmbs.colostate.edu:~/project/file.pdb
+scp student@bgeissgpu-01.cvmbs.colostate.edu:~/results.tar.gz ~/Downloads/   download
+scp target.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/project/inputs/      upload
 -r   copy a whole folder`),
   du: page('du - disk usage', 'du [-s] [-h] [--max-depth=N] [PATH...]', `-s   one total per PATH
 -h   human-readable sizes (K, M, G)

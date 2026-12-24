@@ -45,13 +45,13 @@
     }
   ],
   "hints": [
-    "In the Laptop tab, `scp SERVER:PATH DESTINATION` copies from the server. The server part is `student@bgeissgpu-01:`.",
-    "`scp student@bgeissgpu-01:~/{{project}}/results/{{file}} ~/Downloads/`",
-    "Switch to the Laptop tab and run `scp student@bgeissgpu-01:~/{{project}}/results/{{file}} ~/Downloads/`, then `ls ~/Downloads`."
+    "In the Laptop tab, `scp SERVER:PATH DESTINATION` copies from the server. The server part is `student@bgeissgpu-01.cvmbs.colostate.edu:`.",
+    "`scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/results/{{file}} ~/Downloads/`",
+    "Switch to the Laptop tab and run `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/results/{{file}} ~/Downloads/`, then `ls ~/Downloads`."
   ],
   "solution": [
     {
-      "laptop": "scp student@bgeissgpu-01:~/{{project}}/results/{{file}} ~/Downloads/"
+      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/results/{{file}} ~/Downloads/"
     }
   ]
 }

@@ -18,14 +18,14 @@
             "name": "scp",
             "stands": "secure copy",
             "syntax": "scp SOURCE DESTINATION",
-            "what": "Copies SOURCE to DESTINATION, like cp, except either one can be on another computer. A path on bgeissgpu-01 is written `student@bgeissgpu-01:PATH`: user, @, computer name, a colon, then the path there."
+            "what": "Copies SOURCE to DESTINATION, like cp, except either one can be on another computer. A path on bgeissgpu-01 is written `student@bgeissgpu-01.cvmbs.colostate.edu:PATH`: user, @, computer name, a colon, then the path there. `student` is your user name on this practice site only. On the real server, use the account IT set up for you: `YOURUSERNAME@bgeissgpu-01.cvmbs.colostate.edu:PATH`."
           }
         },
         {
           "example": {
-            "cmd": "scp student@bgeissgpu-01:~/project/results/design_3.pdb ~/Downloads/",
+            "cmd": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/results/design_3.pdb ~/Downloads/",
             "out": "design_3.pdb                    100%   48KB   1.2MB/s   00:00",
-            "note": "Source: the file on bgeissgpu-01. Destination: the Downloads folder on the laptop. The colon is what marks the remote side; forget it and scp copies to a local file named student@bgeissgpu-01."
+            "note": "Source: the file on bgeissgpu-01. Destination: the Downloads folder on the laptop. The colon is what marks the remote side; forget it and scp copies to a local file named student@bgeissgpu-01.cvmbs.colostate.edu."
           }
         },
         {
@@ -63,25 +63,25 @@
                 "exists": "~/Downloads/design_3.pdb"
               }
             },
-            "hint": "scp student@bgeissgpu-01:~/project/results/design_3.pdb ~/Downloads/",
+            "hint": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/results/design_3.pdb ~/Downloads/",
             "solution": [
               {
-                "laptop": "scp student@bgeissgpu-01:~/project/results/design_3.pdb ~/Downloads/"
+                "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/results/design_3.pdb ~/Downloads/"
               }
             ]
           }
         },
         {
-          "tip": "`.` as the destination means \"the folder I'm in\": `scp student@bgeissgpu-01:~/project/results/scores.csv .`"
+          "tip": "`.` as the destination means \"the folder I'm in\": `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/results/scores.csv .`"
         },
         {
           "quiz": {
             "q": "Which is the correct way to write a file on bgeissgpu-01 for scp?",
             "options": [
-              "bgeissgpu-01/~/a.pdb",
-              "student@bgeissgpu-01:~/a.pdb",
-              "student@bgeissgpu-01~/a.pdb",
-              "~/a.pdb@bgeissgpu-01"
+              "bgeissgpu-01.cvmbs.colostate.edu/~/a.pdb",
+              "student@bgeissgpu-01.cvmbs.colostate.edu:~/a.pdb",
+              "student@bgeissgpu-01.cvmbs.colostate.edu~/a.pdb",
+              "~/a.pdb@bgeissgpu-01.cvmbs.colostate.edu"
             ],
             "answer": 1,
             "why": "user@computer, then a colon, then the path on that computer."
@@ -131,10 +131,10 @@
             "check": {
               "exists": "~/project/inputs/target_clean.pdb"
             },
-            "hint": "scp target_clean.pdb student@bgeissgpu-01:~/project/inputs/",
+            "hint": "scp target_clean.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/project/inputs/",
             "solution": [
               {
-                "laptop": "scp target_clean.pdb student@bgeissgpu-01:~/project/inputs/"
+                "laptop": "scp target_clean.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/project/inputs/"
               }
             ]
           }
@@ -144,7 +144,7 @@
         },
         {
           "quiz": {
-            "q": "`scp student@bgeissgpu-01:~/a.pdb b.pdb` run on your laptop. What happens?",
+            "q": "`scp student@bgeissgpu-01.cvmbs.colostate.edu:~/a.pdb b.pdb` run on your laptop. What happens?",
             "options": [
               "Uploads b.pdb",
               "Downloads a.pdb and saves it as b.pdb on the laptop",
@@ -212,10 +212,10 @@
                 "exists": "~/Downloads/run1/a.pdb"
               }
             },
-            "hint": "scp -r student@bgeissgpu-01:~/project/runs/run1 ~/Downloads/",
+            "hint": "scp -r student@bgeissgpu-01.cvmbs.colostate.edu:~/project/runs/run1 ~/Downloads/",
             "solution": [
               {
-                "laptop": "scp -r student@bgeissgpu-01:~/project/runs/run1 ~/Downloads/"
+                "laptop": "scp -r student@bgeissgpu-01.cvmbs.colostate.edu:~/project/runs/run1 ~/Downloads/"
               }
             ]
           }
@@ -332,10 +332,10 @@
                 "exists": "~/Downloads/run1.tar.gz"
               }
             },
-            "hint": "scp student@bgeissgpu-01:~/project/run1.tar.gz ~/Downloads/",
+            "hint": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/run1.tar.gz ~/Downloads/",
             "solution": [
               {
-                "laptop": "scp student@bgeissgpu-01:~/project/run1.tar.gz ~/Downloads/"
+                "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/project/run1.tar.gz ~/Downloads/"
               }
             ]
           }

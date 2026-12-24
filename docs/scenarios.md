@@ -250,7 +250,7 @@ random draws and fails if the scenario doesn't finish. Besides plain command lin
 | Step | Does |
 | --- | --- |
 | `{ "nano": "run.sh", "text": "#!/bin/bash\n..." }` | opens the editor on run.sh and saves that text |
-| `{ "laptop": "scp student@bgeissgpu-01:~/a.pdb ~/Downloads/" }` | runs the line in the Laptop tab |
+| `{ "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/a.pdb ~/Downloads/" }` | runs the line in the Laptop tab |
 | `{ "answer": "{{count}}" }` | types that value in the answer box |
 
 Slurm jobs need a few commands to pass before they finish, so follow `sbatch` with a few

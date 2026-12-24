@@ -79,7 +79,7 @@
       "laptop": "mkdir top"
     },
     {
-      "laptop": "scp student@bgeissgpu-01:~/{{project}}/designs/{{w.0}}.pdb student@bgeissgpu-01:~/{{project}}/designs/{{w.1}}.pdb student@bgeissgpu-01:~/{{project}}/designs/{{w.2}}.pdb top/"
+      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/designs/{{w.0}}.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/designs/{{w.1}}.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/designs/{{w.2}}.pdb top/"
     }
   ]
 }

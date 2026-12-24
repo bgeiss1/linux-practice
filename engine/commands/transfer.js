@@ -1,5 +1,5 @@
 // scp between the student's laptop and bgeissgpu-01. Remote paths look like
-// student@bgeissgpu-01:~/project/file.pdb; a relative remote path starts in the
+// student@bgeissgpu-01.cvmbs.colostate.edu:~/project/file.pdb; a relative remote path starts in the
 // remote home folder, as with real scp.
 
 import { VFS, basename } from '../vfs.js';
@@ -41,12 +41,12 @@ export function scp(ctx) {
   const args = ctx.args.filter((a) => !/^-[a-zA-Z]+$/.test(a));
   if (args.length < 2) {
     ctx.err('usage: scp [-r] source ... target\n');
-    ctx.coach('scp-args', 'scp needs a source and a destination, for example `scp student@bgeissgpu-01:~/results.tar.gz .`');
+    ctx.coach('scp-args', 'scp needs a source and a destination, for example `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/results.tar.gz .`');
     return 1;
   }
   const specs = args.map((a) => parseSpec(ctx, a));
   if (specs.every((s) => s.local)) {
-    ctx.coach('scp-colon', 'Neither path names a server. A remote path needs a colon: `student@bgeissgpu-01:path/on/server`.');
+    ctx.coach('scp-colon', 'Neither path names a server. A remote path needs a colon: `student@bgeissgpu-01.cvmbs.colostate.edu:path/on/server`.');
   }
   const dest = locate(ctx, specs.pop());
   if (!dest) return 1;
@@ -59,7 +59,7 @@ export function scp(ctx) {
   for (const spec of specs) {
     const src = locate(ctx, spec);
     if (!src) return 1;
-    // A remote glob like student@bgeissgpu-01:~/run/*.pdb is expanded on the server.
+    // A remote glob like student@bgeissgpu-01.cvmbs.colostate.edu:~/run/*.pdb is expanded on the server.
     const matches = /[*?]/.test(spec.path) && !spec.local ? globOn(src.sh, spec.path) : [src.abs];
     if (!matches.length) {
       ctx.err(`scp: ${spec.path}: No such file or directory\n`);

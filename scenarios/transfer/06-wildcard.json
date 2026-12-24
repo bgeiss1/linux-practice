@@ -74,14 +74,14 @@
   ],
   "hints": [
     "A wildcard in the server path is expanded on the server. Make the folder first with `mkdir`.",
-    "`mkdir designs`, then `scp student@bgeissgpu-01:~/{{project}}/out/*.pdb designs/`"
+    "`mkdir designs`, then `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/out/*.pdb designs/`"
   ],
   "solution": [
     {
       "laptop": "mkdir designs"
     },
     {
-      "laptop": "scp student@bgeissgpu-01:~/{{project}}/out/*.pdb designs/"
+      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/out/*.pdb designs/"
     }
   ]
 }

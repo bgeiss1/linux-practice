@@ -50,12 +50,12 @@
   ],
   "hints": [
     "In the bgeissgpu-01 tab, `find . -name {{file}}` shows where it is.",
-    "Then in the Laptop tab: `scp student@bgeissgpu-01:~/{{project}}/{{deep}}/{{file}} ~/Downloads/`"
+    "Then in the Laptop tab: `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/{{deep}}/{{file}} ~/Downloads/`"
   ],
   "solution": [
     "find . -name {{file}}",
     {
-      "laptop": "scp student@bgeissgpu-01:~/{{project}}/{{deep}}/{{file}} ~/Downloads/"
+      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/{{deep}}/{{file}} ~/Downloads/"
     }
   ]
 }

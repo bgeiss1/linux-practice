@@ -229,6 +229,7 @@ a.guide-link:hover { border-color: var(--accent); }
 .table-scroll { overflow-x: auto; }
 .lz-example { margin: 0; display: grid; gap: 6px; }
 .lz-example pre { white-space: pre; overflow-x: auto; }
+.lz-example .lz-cmdline { white-space: pre-wrap; overflow-wrap: anywhere; } /* long commands wrap, output keeps its columns */
 .lz-prompt { color: var(--term-prompt); }
 .lz-out { color: var(--term-dim); }
 .lz-example figcaption { font-size: 14.5px; color: var(--muted); }
