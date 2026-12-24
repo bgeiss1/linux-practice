@@ -85,7 +85,7 @@
       "laptop": "tar -xzf {{bundle}}.tar.gz"
     },
     {
-      "laptop": "scp {{bundle}}/{{target}}_relaxed.pdb student@bgeissgpu-01:~/{{project}}/inputs/"
+      "laptop": "scp {{bundle}}/{{target}}_relaxed.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/"
     }
   ]
 }

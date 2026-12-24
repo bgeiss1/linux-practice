@@ -59,11 +59,11 @@
   ],
   "hints": [
     "Folders need `-r`, like `cp -r`.",
-    "`scp -r student@bgeissgpu-01:~/{{project}}/runs/{{run}} ~/Downloads/`"
+    "`scp -r student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/runs/{{run}} ~/Downloads/`"
   ],
   "solution": [
     {
-      "laptop": "scp -r student@bgeissgpu-01:~/{{project}}/runs/{{run}} ~/Downloads/"
+      "laptop": "scp -r student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/runs/{{run}} ~/Downloads/"
     }
   ]
 }
