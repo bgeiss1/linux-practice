@@ -65,11 +65,11 @@
   ],
   "hints": [
     "Upload with the local folder first and `-r`.",
-    "`scp -r new_targets student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/`"
+    "`scp -r new_targets student@bgeissgpu-01:~/{{project}}/inputs/`"
   ],
   "solution": [
     {
-      "laptop": "scp -r new_targets student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/"
+      "laptop": "scp -r new_targets student@bgeissgpu-01:~/{{project}}/inputs/"
     }
   ]
 }

@@ -63,7 +63,7 @@
   ],
   "solution": [
     {
-      "laptop": "scp {{script}} student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/"
+      "laptop": "scp {{script}} student@bgeissgpu-01:~/{{project}}/"
     },
     "sbatch {{script}}"
   ]

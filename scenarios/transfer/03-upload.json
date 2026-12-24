@@ -49,12 +49,12 @@
   ],
   "hints": [
     "Uploading is the same command the other way round: the local file first, the server path last.",
-    "`scp {{target}}_clean.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/`",
-    "In the Laptop tab run `scp {{target}}_clean.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/`, then check with `ls inputs` in the bgeissgpu-01 tab."
+    "`scp {{target}}_clean.pdb student@bgeissgpu-01:~/{{project}}/inputs/`",
+    "In the Laptop tab run `scp {{target}}_clean.pdb student@bgeissgpu-01:~/{{project}}/inputs/`, then check with `ls inputs` in the bgeissgpu-01 tab."
   ],
   "solution": [
     {
-      "laptop": "scp {{target}}_clean.pdb student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/inputs/"
+      "laptop": "scp {{target}}_clean.pdb student@bgeissgpu-01:~/{{project}}/inputs/"
     }
   ]
 }

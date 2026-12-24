@@ -41,12 +41,12 @@
   ],
   "hints": [
     "Use the Laptop tab. `.` as the destination means the folder you're in.",
-    "`scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/scores.csv .`",
-    "In the Laptop tab run `scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/scores.csv .` and then `ls`."
+    "`scp student@bgeissgpu-01:~/{{project}}/scores.csv .`",
+    "In the Laptop tab run `scp student@bgeissgpu-01:~/{{project}}/scores.csv .` and then `ls`."
   ],
   "solution": [
     {
-      "laptop": "scp student@bgeissgpu-01.cvmbs.colostate.edu:~/{{project}}/scores.csv ."
+      "laptop": "scp student@bgeissgpu-01:~/{{project}}/scores.csv ."
     }
   ]
 }
