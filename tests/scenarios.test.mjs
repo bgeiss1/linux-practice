@@ -65,23 +65,7 @@ test('tracks open and close by date', async () => {
   assert.equal(trackOpen({ available: false, opens: '2026-11-04' }, day), false);
 });
 
-test('the tools shown in Fold Lab are open there and stay off this site', async () => {
-  globalThis.location = { search: '', origin: 'http://x', hash: '' };
-  const here = await import('../js/host.js');
-  globalThis.location = { search: '?in=fold-lab', origin: 'http://x', hash: '' };
-  const there = await import('../js/host.js?in-fold-lab');
-  delete globalThis.location;
-  const moved = manifest.tracks.filter((t) => t.site === 'fold-lab');
-  assert.deepEqual(moved.map((t) => t.id), ['boltz', 'chai', 'mpnn']);
-  for (const t of manifest.tracks) {
-    assert.equal(here.belongsHere(t), !moved.includes(t), `${t.id} on Linux Practice`);
-    assert.equal(there.belongsHere(t), moved.includes(t), `${t.id} in Fold Lab`);
-  }
-});
-
-test('every rule in the Fold Lab stylesheet applies only inside Fold Lab', () => {
-  const css = readFileSync(new URL('../css/in-fold-lab.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const selectors = [...css.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith('@')).flatMap((s) => s.split(','));
-  assert.ok(selectors.length > 40);
-  for (const s of selectors) assert.match(s.trim(), /^\.in-fold-lab /, s);
+test('Boltz-2, Chai-1 and ProteinMPNN are taught in Fold Lab, not here', () => {
+  // The simulated programs stay, because the Slurm lessons submit jobs that run them.
+  for (const id of ['boltz', 'chai', 'mpnn']) assert.ok(!manifest.tracks.some((x) => x.id === id), id);
 });

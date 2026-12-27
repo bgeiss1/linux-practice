@@ -1,5 +1,5 @@
 {
-  "version": 39,
+  "version": 40,
   "term": "Spring 2027",
   "tracks": [
     {
@@ -243,81 +243,6 @@
         "transfer/10-upload-submit",
         "transfer/11-top-designs",
         "transfer/12-job-results"
-      ]
-    },
-    {
-      "id": "boltz",
-      "title": "Predict structures with Boltz-2",
-      "group": "tools",
-      "site": "fold-lab",
-      "blurb": "Predict structures with Boltz-2: single chains, complexes, whole folders, and the batch jobs that run them.",
-      "commands": [
-        "module load boltz-2",
-        "boltz predict",
-        "sbatch",
-        "squeue"
-      ],
-      "scenarios": [
-        "boltz/01-help",
-        "boltz/02-first-fold",
-        "boltz/03-samples",
-        "boltz/04-confidence",
-        "boltz/05-quick-test",
-        "boltz/06-script",
-        "boltz/07-complex",
-        "boltz/08-loop",
-        "boltz/09-oom",
-        "boltz/10-override"
-      ]
-    },
-    {
-      "id": "chai",
-      "title": "Predict complexes with Chai-1",
-      "group": "tools",
-      "site": "fold-lab",
-      "blurb": "Fold proteins with ligands, fix FASTA headers, use MSAs, and run array jobs.",
-      "commands": [
-        "module load chai-1",
-        "chai-lab fold",
-        "srun",
-        "sbatch"
-      ],
-      "scenarios": [
-        "chai/01-env",
-        "chai/02-headers",
-        "chai/03-fold",
-        "chai/04-count",
-        "chai/05-not-empty",
-        "chai/06-ligand",
-        "chai/07-msa",
-        "chai/08-batch",
-        "chai/09-samples",
-        "chai/10-array"
-      ]
-    },
-    {
-      "id": "mpnn",
-      "title": "Design sequences with ProteinMPNN",
-      "group": "tools",
-      "site": "fold-lab",
-      "blurb": "Run the ProteinMPNN scripts, choose chains and temperatures, fix residues, and pick designs.",
-      "commands": [
-        "module load proteinmpnn",
-        "proteinmpnn",
-        "proteinmpnn-helper",
-        "sbatch"
-      ],
-      "scenarios": [
-        "mpnn/01-find",
-        "mpnn/02-first",
-        "mpnn/03-count",
-        "mpnn/04-temperature",
-        "mpnn/05-chains",
-        "mpnn/06-best",
-        "mpnn/07-many",
-        "mpnn/08-fixed",
-        "mpnn/09-batch",
-        "mpnn/10-pipeline"
       ]
     },
     {

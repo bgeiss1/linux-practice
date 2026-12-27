@@ -275,7 +275,7 @@ function availabilityCard() {
     <div class="table-scroll"><table class="scen-table av-table">
       <thead><tr><th scope="col">Track</th><th scope="col">Students</th><th scope="col">Opens on</th></tr></thead>
       <tbody>${work.manifest.tracks
-        .map((t) => `<tr><td>${esc(t.title)}${t.site === 'fold-lab' ? ' <span class="muted small">(shown in Fold Lab)</span>' : ''}</td>
+        .map((t) => `<tr><td>${esc(t.title)}</td>
           <td><select data-av="${esc(t.id)}" aria-label="Who can open ${esc(t.title)}">
             <option value="open"${trackState(t) === 'open' ? ' selected' : ''}>Open</option>
             <option value="closed"${trackState(t) === 'closed' ? ' selected' : ''}>Closed</option>

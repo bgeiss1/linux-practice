@@ -33,14 +33,6 @@ solution doesn't finish the scenario.
 }
 ```
 
-## Tracks shown in Fold Lab
-
-A track with `"site": "fold-lab"` in `tracks.json` (boltz, chai and mpnn) is edited and run here,
-but students meet it in Fold Lab, whose `tool.html` frames this site as `?in=fold-lab`. In that
-view `js/host.js` hides every other track, and `css/in-fold-lab.css` gives the page Fold Lab's
-layout. The dashboard still opens and closes these tracks, and Fold Lab follows it. To see one on
-its own, use `?preview`.
-
 ## Tiers
 
 | Tier | Name | Hints shown | Coach tips |
