@@ -62,7 +62,7 @@
           "binary": "npz",
           "size": "3K"
         },
-        "~/{{project}}/{{seq.0}}_chai/msas/{{seq.0}}.aligned.pqt": {
+        "~/{{project}}/{{seq.0}}_chai/msas/8c1f0a6be2d94735a0c7f5b1196e3d284b7a9f60c25de8137f4a6b90d3e15c72.aligned.pqt": {
           "binary": "parquet",
           "size": "96K"
         }

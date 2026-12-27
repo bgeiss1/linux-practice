@@ -14,7 +14,7 @@
       },
       {
         "code": "module load chai-1",
-        "note": "Switch on the environment that has `chai-lab` (after `module avail`)."
+        "note": "Load the module that has `chai-lab`."
       },
       {
         "code": "chai-lab fold",
@@ -103,7 +103,7 @@
   "hints": [
     "`srun --gres=gpu:1 --mem=32G --pty bash` first.",
     "Inside: `module load chai-1`, then `chai-lab fold {{seq.0}}.fasta {{seq.0}}_chai`.",
-    "Type `exit` when it says it wrote the structures."
+    "Type `exit` when it has written the last structure."
   ],
   "solution": [
     "srun --gres=gpu:1 --mem=32G --pty bash",

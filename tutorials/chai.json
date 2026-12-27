@@ -11,7 +11,7 @@
           "text": "Chai-1 is a structure prediction model from Chai Discovery, in the same family as AlphaFold3. Besides proteins, it predicts complexes with small molecules (ligands), DNA, RNA and modified residues. Instead of refining one answer, it uses diffusion: it starts from random noise and refines it into a structure, several times over, so you get several samples."
         },
         {
-          "text": "It's a Python package, so on bgeissgpu-01 it lives in the `chai` module, like everything else here."
+          "text": "On bgeissgpu-01 it comes from the `chai-1` module, and the command it gives you is `chai-lab`."
         },
         {
           "command": {
@@ -23,14 +23,14 @@
         },
         {
           "try": {
-            "text": "Activate Chai-1's environment and read the fold command's help.",
+            "text": "Load the Chai-1 module and read the fold command's help.",
             "cwd": "~/chai",
             "files": {
               "~/chai/binder_01.fasta": ">protein|name=binder_01\nMLEPPKKADEKLDIVLVDADELKVLIRAALVKLLEEAKEELKKAEREEPLRLELIARKEVERDI\n"
             },
             "tasks": [
               {
-                "text": "Activate the chai environment",
+                "text": "Load the chai-1 module",
                 "check": {
                   "moduleLoaded": "chai-1"
                 }
@@ -53,12 +53,12 @@
         },
         {
           "quiz": {
-            "q": "How is a Chai-1 FASTA different from a ColabFold one?",
+            "q": "Your FASTA file has three records. What does Chai-1 make of them?",
             "options": [
-              "It isn't",
-              "Each record is a separate molecule of the same complex, with its type in the header",
-              "It needs PDB files instead",
-              "It only takes one sequence"
+              "Three separate predictions, one for each record",
+              "One complex of three molecules, each with its type in the header",
+              "An error, because it wants PDB files",
+              "A prediction of the first record only"
             ],
             "answer": 1,
             "why": "Chai-1 folds every record in the file together, and each header says what kind of molecule it is."
@@ -83,7 +83,7 @@
           }
         },
         {
-          "warn": "A plain ColabFold-style header like `>binder_01` stops Chai-1 with an error. Every header needs the type and name."
+          "warn": "A plain header like `>binder_01` stops Chai-1 with an error: `binder_01 is not a valid entity type`. Every header needs the type first, then the name, and every name in the file must be different."
         },
         {
           "try": {
@@ -141,7 +141,7 @@
         {
           "example": {
             "cmd": "srun --gres=gpu:1 --mem=32G --pty bash\nmodule load chai-1\nchai-lab fold binder_01.fasta binder_01_chai\nexit",
-            "note": "Activate the environment inside the job: a new job starts with nothing loaded."
+            "note": "Load the module inside the job, then fold. A new output folder is made for you."
           }
         },
         {
@@ -149,7 +149,7 @@
             [
               "--num-diffn-samples 5",
               "diffusion samples",
-              "How many structures to generate (default 5)"
+              "How many structures to make (default 5)"
             ],
             [
               "--seed N",
@@ -159,7 +159,7 @@
             [
               "--use-msa-server",
               "MSA server",
-              "Search for related sequences online, which usually improves protein predictions"
+              "Fetch an alignment of related sequences from the ColabFold server, which usually improves protein predictions. It sends your sequence off campus"
             ],
             [
               "--num-trunk-recycles 3",
@@ -169,7 +169,7 @@
           ]
         },
         {
-          "text": "Outputs are mmCIF files, the modern replacement for PDB format, `pred.model_idx_0.cif` to `pred.model_idx_4.cif`, plus a `scores.model_idx_N.npz` for each with its pTM, ipTM and aggregate score. Open .cif files in PyMOL or ChimeraX like PDBs."
+          "text": "Outputs are mmCIF files, the modern replacement for PDB format, `pred.model_idx_0.cif` to `pred.model_idx_4.cif`, plus a `scores.model_idx_N.npz` for each with its pTM, ipTM and aggregate score. Chai-1 also prints the aggregate score of each model as it writes it. The score is 0.2 times pTM plus 0.8 times ipTM, so a single chain, which has no ipTM, never gets above 0.2. Compare scores only between runs of the same complex. Open .cif files in PyMOL or ChimeraX like PDBs."
         },
         {
           "warn": "Chai-1 refuses to write into a folder that already has files in it. Give each run a new output folder name, like binder_01_run2."

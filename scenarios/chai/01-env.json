@@ -15,7 +15,7 @@
   },
   "tasks": [
     {
-      "text": "Activate the chai environment",
+      "text": "Load the chai-1 module",
       "check": {
         "moduleLoaded": "chai-1"
       }
@@ -35,7 +35,7 @@
     }
   ],
   "hints": [
-    "`module avail` gives you `module`. `module load chai-1` switches the environment on.",
+    "`module avail` lists the modules. `module load chai-1` loads this one.",
     "`chai-lab --help` lists the subcommands. `chai-lab fold --help` lists the options for folding.",
     "Look at `--num-diffn-samples`."
   ],

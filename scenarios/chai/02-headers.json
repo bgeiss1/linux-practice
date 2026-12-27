@@ -26,7 +26,7 @@
       }
     ],
     "why": "Chai-1 folds mixtures of molecules, so it can't guess what a sequence is. For a ligand, the line under the header is a SMILES string instead of a sequence.",
-    "without": "A plain header like `>{{seq.0}}` stops Chai-1 with \"Could not parse FASTA header\"."
+    "without": "A plain header like `>{{seq.0}}` stops Chai-1 with \"{{seq.0}} is not a valid entity type\"."
   },
   "vars": {
     "project": [

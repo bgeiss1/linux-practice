@@ -16,9 +16,9 @@
         {
           "command": {
             "name": "boltz predict",
-            "stands": "Boltz-2, batch mode",
-            "syntax": "boltz predict [OPTIONS] INPUT RESULTS",
-            "what": "INPUT is a FASTA file (one query per record) or a folder of FASTA files. RESULTS is a folder for the output; it's created if needed. Available after `module load boltz-2`."
+            "stands": "Boltz-2, predict command",
+            "syntax": "boltz predict [OPTIONS] DATA --out_dir RESULTS",
+            "what": "DATA is a FASTA file, with every record in it folded together as one structure, or a folder of FASTA files. RESULTS is the folder for the output, and it is made if needed. Available after `module load boltz-2`."
           }
         },
         {
@@ -62,7 +62,7 @@
               "Writing the PDB files"
             ],
             "answer": 2,
-            "why": "The neural network predictions run on the GPU. The MSA search runs on the Boltz-2 server."
+            "why": "The neural network predictions run on the GPU. The MSA search runs on the ColabFold server."
           }
         }
       ]
@@ -257,7 +257,7 @@
           "example": {
             "cmd": "cat fold.sh",
             "out": "#!/bin/bash\n#SBATCH --job-name=fold\n#SBATCH --partition=compute\n#SBATCH --gres=gpu:1\n#SBATCH --mem=32G\n#SBATCH --time=03:00:00\n#SBATCH --output=fold-%j.out\n\nmodule load boltz-2\nboltz predict designs/ --out_dir designs_out --use_msa_server --diffusion_samples 3",
-            "note": "A batch job for a folder of designs. If it is killed for memory (State OUT_OF_MEMORY), raise --mem; if it times out, submit it again and the finished ones are skipped."
+            "note": "A batch job for a folder of designs. If it is killed for memory (State OUT_OF_MEMORY), raise --mem. If it times out, submit it again and the finished ones are skipped."
           }
         },
         {

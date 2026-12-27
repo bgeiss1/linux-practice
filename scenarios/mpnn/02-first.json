@@ -55,7 +55,7 @@
   },
   "tasks": [
     {
-      "text": "Activate the proteinmpnn environment",
+      "text": "Load the proteinmpnn module",
       "check": {
         "moduleLoaded": "proteinmpnn"
       }

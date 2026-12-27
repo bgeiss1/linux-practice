@@ -197,7 +197,7 @@ test('chai-lab needs Chai-1 headers and an empty output folder', () => {
   assert.match(errors(sh.run('chai-lab fold x.fasta out')), /command not found/);
   sh.run('module load chai-1');
   sh.run('srun --gres=gpu:1 --mem=32G --pty bash');
-  assert.match(errors(sh.run('chai-lab fold x.fasta out')), /Could not parse FASTA header/);
+  assert.match(errors(sh.run('chai-lab fold x.fasta out')), /binder is not a valid entity type/);
   sh.vfs.writeFile('/home/student/proj/x.fasta', '>protein|name=binder\nMSEELLKK\n');
   sh.run('chai-lab fold x.fasta out');
   assert.ok(sh.vfs.get('/home/student/proj/out/pred.model_idx_4.cif'));

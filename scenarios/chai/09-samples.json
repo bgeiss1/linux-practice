@@ -81,7 +81,7 @@
     }
   ],
   "hints": [
-    "`chai-lab fold --num-diffn-samples 10 --seed {{seed}} {{seq.0}}.fasta {{seq.0}}_s{{seed}}`, in a GPU job with the chai environment."
+    "`chai-lab fold --num-diffn-samples 10 --seed {{seed}} {{seq.0}}.fasta {{seq.0}}_s{{seed}}`, in a GPU job with the chai-1 module loaded."
   ],
   "solution": [
     "srun --gres=gpu:1 --mem=32G --pty bash",

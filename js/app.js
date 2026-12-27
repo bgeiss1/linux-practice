@@ -6,6 +6,7 @@ import { Terminal, esc, fmt, h, lessonHTML } from './terminal.js';
 import { guideHTML } from './guide.js';
 import { ladder, tryDef, trackOpen } from '../engine/tutorial.js';
 import { lessonPageHTML, wireLesson } from './lesson.js';
+import { host, HOST_HOME, belongsHere, tellHost } from './host.js';
 import { emptyProgress, progressFile, readProgressFile, mergeProgress, progressCounts } from './progress.js';
 
 const app = document.getElementById('app');
@@ -64,6 +65,7 @@ const scenarios = new Map(); // id -> def
 async function loadData() {
   const res = await fetch('scenarios/tracks.json', { cache: 'no-cache' });
   manifest = await res.json();
+  if (host) manifest.tracks = manifest.tracks.filter(belongsHere);
   const v = encodeURIComponent(manifest.version ?? '');
   await Promise.all(
     manifest.tracks.flatMap((t) =>
@@ -90,7 +92,7 @@ async function loadData() {
 
 // ?preview on the address shows every track, open or not, for instructors.
 const preview = new URLSearchParams(location.search).has('preview');
-const isOpen = (t) => preview || trackOpen(t);
+const isOpen = (t) => preview || (belongsHere(t) && trackOpen(t));
 const lessonsRequired = () => manifest.lessonsRequired !== false;
 
 const lessonKey = (t, lesson) => `${t.id}/${lesson.id}`;
@@ -126,6 +128,7 @@ function starsHTML(n) {
 // ---------- home ----------
 
 function renderHome() {
+  if (host) return renderNotHere();
   // Laid out like VMD Lab's front page: the intro, the numbered cards, the extra cards, and the
   // progress file controls in small print at the bottom.
   app.replaceChildren(
@@ -206,6 +209,11 @@ const GUIDE_LINK = `<a class="guide-link" href="#/guide">
   <span aria-hidden="true">→</span>
 </a>`;
 
+// Inside Fold Lab there is no home page of ours to fall back on.
+function renderNotHere() {
+  app.replaceChildren(h(`<section class="track"><h1>Not open yet</h1><p>These exercises are not open yet.</p><p><a class="btn" href="${HOST_HOME}" target="_top">Back to Fold Lab</a></p></section>`));
+}
+
 // ---------- track ----------
 
 function renderTrack(trackId) {
@@ -271,13 +279,24 @@ function lessonGroup(t, i) {
   return all.slice(a, b).map((s, k) => ({ s, i: a + k }));
 }
 
+// Fold Lab opens every lesson page with a small line of context and the lesson's title, so the
+// exercises shown there do too. It is also the way back to the list of lessons.
+function hostIntroHTML(t, i) {
+  const lessons = steps(t).filter((s) => s.kind === 'lesson');
+  const at = lessonGroup(t, i)[0].s;
+  const n = at.kind === 'lesson' ? lessons.findIndex((s) => s.lesson.id === at.lesson.id) + 1 : 0;
+  return `<section class="intro"><p class="eyebrow"><a href="#/track/${esc(t.id)}">${esc(t.title)}</a>${n ? ` · Lesson ${n} of ${lessons.length}` : ''}</p><h1>${esc(n ? at.lesson.title : t.title)}</h1></section>`;
+}
+
 function exTabsHTML(t, i) {
   let n = 0;
-  const tabs = lessonGroup(t, i).filter(({ s }) => s.kind !== 'lesson').map(({ s, i: j }) => {
+  const tabs = lessonGroup(t, i).filter(({ s }) => host || s.kind !== 'lesson').map(({ s, i: j }) => {
     const open = stepOpen(t, j);
     const done = stepDone(t, s);
     const on = j === i;
-    const badge = s.kind === 'lesson' ? '' : `<span class="n">${++n}</span>`;
+    if (s.kind !== 'lesson') n++;
+    // Fold Lab ticks a finished exercise and leaves its number off.
+    const badge = host && done ? '<span class="n">✓</span>' : s.kind === 'lesson' ? '' : `<span class="n">${n}</span>`;
     const text = s.kind === 'lesson' ? 'Lesson' : esc(s.def.title);
     const cls = `${done ? 'done' : ''}${s.kind === 'lesson' ? ' lesson-tab' : ''}`;
     return open
@@ -299,7 +318,13 @@ function renderLesson(trackId, lessonId) {
   const n = all.slice(0, i + 1).filter((s) => s.kind === 'lesson').length;
   const next = all[i + 1];
   app.replaceChildren(h(lessonPageHTML(t, lesson, n, { done: lessonDone(t, lesson) })));
-  app.querySelector('.lz').insertAdjacentHTML('afterbegin', exTabsHTML(t, i));
+  if (host) {
+    // Fold Lab's order: the title, the reading under it, then the tabs and the work.
+    app.querySelector('.lz-head').outerHTML = hostIntroHTML(t, i) + exTabsHTML(t, i);
+    const reading = app.querySelector('.lz > .reading');
+    if (reading) app.querySelector('.lz > .intro').append(reading);
+  }
+  else app.querySelector('.lz').insertAdjacentHTML('afterbegin', exTabsHTML(t, i));
   const finish = () => {
     if (!lessonDone(t, lesson)) {
       progress.lessons[lessonKey(t, lesson)] = { at: new Date().toISOString() };
@@ -367,7 +392,10 @@ function renderScenario(id) {
       </div>
     </div>`),
   );
-  if (t) app.querySelector('.bench').insertAdjacentHTML('beforebegin', exTabsHTML(t, steps(t).findIndex((s) => s.def === def)));
+  if (t) {
+    const at = steps(t).findIndex((s) => s.def === def);
+    app.querySelector('.bench').insertAdjacentHTML('beforebegin', (host ? hostIntroHTML(t, at) : '') + exTabsHTML(t, at));
+  }
   const opts = { session: current.session, afterRun };
   const term = new Terminal(document.getElementById('screen-cluster'), { ...opts, machine: 'cluster' });
   renderPanel();
@@ -406,14 +434,14 @@ function renderPanel(coach = null) {
     const finishedTrack = trackDone(track);
     doneCard = `<div class="done-card" role="status">
       <strong>Scenario complete</strong> ${starsHTML(session.stars)}
-      ${finishedTrack ? `<p>That finishes ${esc(track.title)}.</p><a class="btn" href="#/">See your progress</a>` : ''}
+      ${finishedTrack ? `<p>That finishes ${esc(track.title)}.</p>${host ? `<a class="btn" href="${HOST_HOME}" target="_top">Back to Fold Lab</a>` : '<a class="btn" href="#/">See your progress</a>'}` : ''}
       ${next ? `<a class="btn primary" href="${stepHref(track, next)}">Next: ${esc(stepTitle(next))}</a>` : track ? `<a class="btn" href="#/track/${esc(track.id)}">Back to ${esc(track.title)}</a>` : ''}
     </div>`;
   }
   panel.replaceChildren(
     h(`
     <div style="display:grid;gap:6px">
-      ${track ? `<div class="row"><span class="label">${index + 1} of ${track.defs.length}</span></div>` : ''}
+      ${track ? `<div class="row"><span class="label">${host ? 'Exercise ' : ''}${index + 1} of ${track.defs.length}</span></div>` : ''}
       <h2>${esc(session.def.title)}</h2>
     </div>
     <p class="story">${fmt(session.def.story)}</p>
@@ -531,14 +559,19 @@ function trackBar(currentId) {
 function route() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [kind, id, sub] = hash.split('/');
-  trackBar(kind === 'track' || kind === 'learn' ? id : kind === 's' ? scenarios.get(id)?.track : null);
+  if (!host) trackBar(kind === 'track' || kind === 'learn' ? id : kind === 's' ? scenarios.get(id)?.track : null);
   if (kind === 'track') renderTrack(id);
   else if (kind === 'learn') renderLesson(id, sub);
   else if (kind === 's') renderScenario(id);
   else if (kind === 'sandbox') renderScenario('sandbox');
-  else if (kind === 'guide') app.replaceChildren(h(guideHTML()));
+  else if (kind === 'guide') {
+    app.replaceChildren(h(guideHTML()));
+    // The practice the guide points to is on Linux Practice's own pages.
+    if (host) for (const a of app.querySelectorAll('a[href^="#/"]')) { a.target = '_top'; a.href = `./${a.getAttribute('href')}`; }
+  }
   else renderHome();
   window.scrollTo(0, 0);
+  tellHost();
 }
 
 loadData()

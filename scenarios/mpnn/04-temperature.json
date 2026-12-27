@@ -76,7 +76,7 @@
     }
   ],
   "hints": [
-    "The environment is already active. `proteinmpnn --pdb_path inputs/{{target}}.pdb --out_folder out_t01 --num_seq_per_target 8 --sampling_temp 0.1`",
+    "The module is already loaded. `proteinmpnn --pdb_path inputs/{{target}}.pdb --out_folder out_t01 --num_seq_per_target 8 --sampling_temp 0.1`",
     "Run it again with `--sampling_temp 0.3` and `--out_folder out_t03`."
   ],
   "solution": [
