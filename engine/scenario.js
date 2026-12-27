@@ -12,8 +12,8 @@ import { signalFromScreen } from './commands/procs.js';
 export const TIERS = {
   1: { name: 'Guided', maxHints: 3, gated: false, coach: 'all' },
   2: { name: 'Practice', maxHints: 2, gated: false, coach: 'all' },
-  3: { name: 'Applied', maxHints: 1, gated: false, coach: 'errors' },
-  4: { name: 'Independent', maxHints: 1, gated: true, coach: 'none' },
+  3: { name: 'Applied', maxHints: 2, gated: false, coach: 'errors' },
+  4: { name: 'Independent', maxHints: 2, gated: true, coach: 'none' },
 };
 
 // Coach messages that explain something rather than react to a mistake.
@@ -266,6 +266,11 @@ export class Session {
 
   get maxHints() {
     return Math.min(TIERS[this.tier].maxHints, this.hints.length);
+  }
+
+  // The hints taken so far, so the page can keep them in view.
+  get shownHints() {
+    return this.hints.slice(0, this.hintsUsed);
   }
 
   // Returns { text } for the next hint, or { message } explaining why not.

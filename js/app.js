@@ -428,8 +428,16 @@ function renderPanel(coach = null) {
     ${doneCard}
     <div style="display:grid;gap:6px">
       <span class="label">Coach</span>
-      <div class="coach ${coach?.hint ? 'hint' : ''}" id="coach" aria-live="polite">${coach ? coach.html : session.complete ? 'Nice work.' : defaultCoach(session)}</div>
+      <div class="coach" id="coach" aria-live="polite">${coach ? coach.html : session.complete ? 'Nice work.' : defaultCoach(session)}</div>
     </div>
+    ${
+      session.shownHints.length
+        ? `<div style="display:grid;gap:6px">
+      <span class="label">Hints</span>
+      <ol class="coach hint hint-list" id="hints" aria-live="polite">${session.shownHints.map((h) => `<li>${fmt(h)}</li>`).join('')}</ol>
+    </div>`
+        : ''
+    }
     <div class="row">
       ${session.tasks.length ? `<button type="button" id="hint-btn">Hint (${session.hintsUsed}/${session.maxHints})</button>` : ''}
       <button type="button" id="restart-btn" title="Start over with new names and files">Restart</button>
@@ -475,9 +483,11 @@ function defaultCoach(session) {
   return 'Work through the tasks in order.';
 }
 
+// Hints stay listed under the coach. The coach box changes with every tip, so a hint shown
+// there was gone for good after the next one.
 function showHint() {
   const r = current.session.nextHint();
-  renderPanel(r.text ? { html: `<strong>Hint:</strong> ${fmt(r.text)}`, hint: true } : { html: fmt(r.message) });
+  renderPanel({ html: r.text ? 'Give that hint a try.' : fmt(r.message) });
 }
 
 // Update the lesson panel after a command or an editor save.

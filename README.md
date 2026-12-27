@@ -12,7 +12,7 @@ break anything.
 - **No memorizing:** file names, folders, and numbers are drawn fresh on every attempt,
   and tasks check the result (where you are, what exists, what's in the queue), not the
   exact command typed.
-- **Hints get shorter** as students climb: up to three at tier 1, one terse nudge at tier 4.
+- **Hints get shorter** as students climb: up to three at tier 1, one or two terse nudges at tier 4.
 - **Progress stays in the browser:** the home page shows how far each track has got, and
   a progress file can be saved and restored.
 

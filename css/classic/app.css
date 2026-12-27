@@ -133,6 +133,7 @@ a.scen:hover { border-color: var(--accent); }
 .answer-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .coach { font-size: 13.5px; line-height: 1.5; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 3em; overflow-wrap: anywhere; }
 .coach.hint { border-color: var(--amber); }
+.hint-list { margin: 0; padding-left: 2.2em; min-height: 0; display: grid; gap: 6px; }
 .coach strong { color: var(--amber); }
 .done-card { background: var(--good-soft); border: 1px solid var(--good); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
 .done-card .word { font-family: var(--f-mono); font-weight: 600; color: var(--good); font-size: 1.1rem; }

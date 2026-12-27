@@ -466,3 +466,17 @@ test('quick checks shuffle their answers and still know which one is right', asy
   assert.deepEqual([...places].sort(), [0, 1, 2, 3]); // the right answer turns up in every place
   assert.deepEqual(options, ['alpha', 'bravo', 'charlie', 'delta']); // the lesson itself is untouched
 });
+
+test('a second hint is reachable in the upper tiers, and used hints stay listed', async () => {
+  const { Session } = await import('../engine/scenario.js');
+  for (const tier of [3, 4]) {
+    const s = new Session({ id: 'x', tier, title: 'T', story: 'S', tasks: [{ text: 't', check: { ran: 'pwd' } }], hints: ['first', 'second'], solution: ['pwd'] }, { seed: 1 });
+    assert.deepEqual(s.shownHints, []);
+    if (tier === 4) assert.match(s.nextHint().message, /try first/); // the last tier still asks for a try
+    assert.equal(s.nextHint().text, 'first');
+    assert.equal(s.nextHint().text, 'second');
+    assert.match(s.nextHint().message, /last hint/);
+    s.run('ls'); // neither the last click nor a command takes them away
+    assert.deepEqual(s.shownHints, ['first', 'second']);
+  }
+});

@@ -39,10 +39,10 @@ solution doesn't finish the scenario.
 | --- | --- | --- | --- |
 | 1 | Guided | up to 3; the last can give the full command | every tip |
 | 2 | Practice | up to 2 | every tip |
-| 3 | Applied | 1, naming the command | only tips about mistakes |
-| 4 | Independent | 1 terse nudge, only after a mistake or a second click | none |
+| 3 | Applied | up to 2, naming the command | only tips about mistakes |
+| 4 | Independent | up to 2 terse nudges, the first only after a mistake or a second click | none |
 
-Write hints from vague to specific. Stars: 3 with no hints, 2 with one, 1 with more.
+Hints a student has taken stay listed on the page. Write hints from vague to specific. Stars: 3 with no hints, 2 with one, 1 with more.
 
 ## Variables
 
