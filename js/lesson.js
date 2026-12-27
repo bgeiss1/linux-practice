@@ -12,6 +12,17 @@ const paras = (text) =>
     .map((p) => `<p>${fmt(p.trim())}</p>`)
     .join('');
 
+// A fresh order every time a question is drawn, so the right answer has no usual place. The
+// lessons file keeps its own order, and grading goes by the option, not where it sits.
+function shuffled(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 function blockHTML(block, bi) {
   const type = blockType(block);
   const v = block[type];
@@ -55,7 +66,7 @@ function blockHTML(block, bi) {
       return `<div class="lz-quiz" data-quiz="${bi}" role="group" aria-label="Quick check">
         <span class="label">Quick check</span>
         <p><strong>${fmt(v.q)}</strong></p>
-        <div class="lz-options">${v.options.map((o, i) => `<button type="button" data-opt="${i}">${fmt(o)}</button>`).join('')}</div>
+        <div class="lz-options">${shuffled(v.options.map((o, i) => `<button type="button" data-opt="${i}">${fmt(o)}</button>`)).join('')}</div>
         <p class="lz-why" aria-live="polite"></p>
       </div>`;
     case 'tip':

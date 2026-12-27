@@ -451,3 +451,18 @@ test('python, python3 and pip all come from the student\'s own miniconda', () =>
   assert.equal(sh.prompt().env, '(base) ');
   assert.equal(sh.env.CONDA_DEFAULT_ENV, 'base');
 });
+
+test('quick checks shuffle their answers and still know which one is right', async () => {
+  const { lessonPageHTML } = await import('../js/lesson.js');
+  const options = ['alpha', 'bravo', 'charlie', 'delta'];
+  const lesson = { title: 'T', blocks: [{ quiz: { q: 'Q?', options, answer: 1, why: 'W' } }] };
+  const places = new Set();
+  for (let n = 0; n < 200; n++) {
+    const drawn = [...lessonPageHTML({}, lesson, 1).matchAll(/data-opt="(\d)">(\w+)</g)].map((m) => [Number(m[1]), m[2]]);
+    assert.equal(drawn.length, 4);
+    for (const [i, text] of drawn) assert.equal(text, options[i]); // the button still names its own option
+    places.add(drawn.findIndex(([i]) => i === 1));
+  }
+  assert.deepEqual([...places].sort(), [0, 1, 2, 3]); // the right answer turns up in every place
+  assert.deepEqual(options, ['alpha', 'bravo', 'charlie', 'delta']); // the lesson itself is untouched
+});
