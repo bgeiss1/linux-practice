@@ -4,7 +4,7 @@
   "order": 3,
   "tier": 1,
   "title": "Send a target up",
-  "story": "You made {{target}}_clean.pdb on your laptop. It's in Documents. Upload it to ~/{{project}}/inputs on bgeissgpu-01.",
+  "story": "You made {{target}}_clean.pdb on your laptop and saved it in Documents. Upload it to ~/{{project}}/inputs on bgeissgpu-01.",
   "vars": {
     "project": [
       "binder_design",
