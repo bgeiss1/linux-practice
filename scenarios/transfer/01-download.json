@@ -4,7 +4,7 @@
   "order": 1,
   "tier": 1,
   "title": "Bring a file home",
-  "story": "Your ColabFold model {{file}} is on bgeissgpu-01 in ~/{{project}}/results. Copy it to the Downloads folder on your laptop. scp always runs on your laptop, so use the Laptop tab above the terminal.",
+  "story": "Your ColabFold model {{file}} is on bgeissgpu-01 in ~/{{project}}/results. Copy it to the Downloads folder on your laptop. In these exercises you can switch back and forth between the server and your laptop by clicking the `bgeissgpu-01` or `Laptop` tabs on the top of the terminal. `scp` should always run from your local computer (Laptop in this case).",
   "vars": {
     "project": [
       "binder_design",

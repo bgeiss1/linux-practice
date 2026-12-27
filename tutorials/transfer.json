@@ -96,7 +96,7 @@
       "summary": "Same command, sides swapped.",
       "blocks": [
         {
-          "text": "To send a file up, put the laptop file first and the bgeissgpu-01 location second. Order is always SOURCE then DESTINATION."
+          "text": "You can also use `scp` to transfer files from your computer to bgeissgpu-01. To send a file, put your local file first and the bgeissgpu-01 location second (or whatever server you're sending to). `scp` order is always SOURCE then DESTINATION."
         },
         {
           "try": {
@@ -161,7 +161,7 @@
       "id": "folders",
       "title": "Whole folders and many files",
       "before": "transfer-05-folder",
-      "summary": "-r for folders, wildcards for sets of files.",
+      "summary": "You can use the -r flag to transfer entire folders, or use wildcards such as * to only transfer particular types of files.",
       "blocks": [
         {
           "flags": [
@@ -242,7 +242,7 @@
       "summary": "Thousands of small files transfer far faster as one archive.",
       "blocks": [
         {
-          "text": "Copying a run with thousands of small files one by one is slow. Bundle it on bgeissgpu-01 with tar, copy the single archive, and unpack it on your laptop. The Manage files track covers tar's letters."
+          "text": "Copying a run with thousands of small files one by one is slow. Bundle it on bgeissgpu-01 with tar, copy the single archive, and unpack it on your laptop. As a reminder, `tar -czf TARNAME.tar.gz SOURCE` will pack a directory up into a nice single file for you."
         },
         {
           "try": {
