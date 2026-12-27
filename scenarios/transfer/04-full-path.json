@@ -4,7 +4,7 @@
   "order": 4,
   "tier": 2,
   "title": "Where exactly is it?",
-  "story": "Somewhere under ~/{{project}} on bgeissgpu-01 is {{file}}. Find where it is, then download it to Downloads on your laptop.",
+  "story": "Somewhere under ~/{{project}} on bgeissgpu-01 is {{file}}. Use the `find` command to find where it is, then download the file to Downloads on your laptop.",
   "vars": {
     "project": [
       "binder_design",
