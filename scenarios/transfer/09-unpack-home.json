@@ -4,7 +4,7 @@
   "order": 9,
   "tier": 3,
   "title": "Open it on your laptop",
-  "story": "You downloaded {{bundle}}.tar.gz to your laptop's Downloads last week but never opened it. Unpack it there, then upload just its {{target}}_relaxed.pdb to ~/{{project}}/inputs on bgeissgpu-01.",
+  "story": "You downloaded {{bundle}}.tar.gz to your laptop's Downloads last week but never opened it. Unpack it there, then upload just its {{target}}_relaxed.pdb to ~/{{project}}/inputs on bgeissgpu-01. Hint: don't use -czf, use -xzf. \"c\" means compress, \"x\" means expand, \"-z\" means use gzip, and \"-f\" means a file name will be provided after the flag. ",
   "vars": {
     "project": [
       "binder_design",
