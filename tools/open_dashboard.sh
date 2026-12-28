@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Opens the instructor dashboard. Starts the local server first if it isn't running, using
 # VS Code's Node (or node, if installed). The "Linux Practice Dashboard" app on the Desktop
-# runs this. Same shape as the GROMACS and RFD4 visualizers' tools/open_dashboard.sh.
+# runs this. Same shape as the GROMACS and RFD4 labs' tools/open_dashboard.sh.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"   # apps start with a short PATH, and Publish needs git
 site=$(cd "$(dirname "$0")/.." && pwd)
 log="$HOME/Library/Logs/linux-practice.log"

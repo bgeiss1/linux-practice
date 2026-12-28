@@ -133,7 +133,7 @@ function renderHome() {
     <section class="home">
       <div class="intro">
         <h1>Practice the command line without breaking anything</h1>
-        <p class="lede">Each track mixes short lessons, which explain what each command means and how its options work, with practice on a pretend copy of bgeissgpu-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way.</p>
+        <p class="lede">Each lesson mixes short explanations of what each command means and how its options work with practice on a pretend copy of bgeissgpu-01. Early practice walks you through every step. Later practice gives you a goal and gets out of the way.</p>
         <div class="row"><a class="btn" href="#/sandbox">Free play terminal</a></div>
       </div>
 

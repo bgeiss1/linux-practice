@@ -4,7 +4,7 @@
   "order": 2,
   "tier": 1,
   "title": "From PDB to topology",
-  "story": "This track follows the classic lysozyme-in-water tutorial. 1aki.pdb is hen lysozyme with its crystal waters. First save a copy without the waters (lines with HOH) as 1AKI_clean.pdb. Then build the GROMACS files with pdb2gmx: coordinates 1AKI_processed.gro and a topology, using the AMBER99SB-ILDN force field and SPC/E water.",
+  "story": "This lesson follows the classic lysozyme-in-water tutorial. 1aki.pdb is hen lysozyme with its crystal waters. First save a copy without the waters (lines with HOH) as 1AKI_clean.pdb. Then build the GROMACS files with pdb2gmx: coordinates 1AKI_processed.gro and a topology, using the AMBER99SB-ILDN force field and SPC/E water.",
   "lesson": {
     "title": "pdb2gmx: describe the protein",
     "parts": [

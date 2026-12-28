@@ -103,7 +103,7 @@
       "summary": "Topology, box, water and ions: the steps before any simulation.",
       "blocks": [
         {
-          "text": "The Practice track follows the classic lysozyme-in-water tutorial. Before simulating, you build the system step by step. Each step reads the previous step's output."
+          "text": "The practice in this lesson follows the classic lysozyme-in-water tutorial. Before simulating, you build the system step by step. Each step reads the previous step's output."
         },
         {
           "flags": [
